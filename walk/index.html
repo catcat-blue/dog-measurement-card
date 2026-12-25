@@ -45,7 +45,7 @@ ranges.forEach(([lo,hi],i)=>{
  fill(p,[['','Skip / already own'],...data.slice(lo,hi).map((d,j)=>[lo+j,d.name])]);
  function variants(id){const vs=(data[p.value]?.vs||[]).filter(r=>r[4]===s.value);fill(v,vs.map(r=>[r[0],r[1]+' · '+money(r[2])]));if(id)v.value=id;v.parentElement.hidden=!vs.length}
  function choose(idx,id){p.value=idx;const vs=data[p.value]?.vs||[],sizes=[...new Set(vs.map(r=>r[4]))];fill(s,sizes.map(t=>[t,t]));s.parentElement.hidden=sizes.length<2;if(id)s.value=vs.find(r=>r[0]==id)[4];variants(id)}
- p.onchange=()=>{choose(p.value);render()};s.onchange=()=>{variants();render()};v.onchange=render;choose('');cards.push({p,row,choose})
+ p.onchange=()=>{choose(p.value);render()};s.onchange=()=>{variants();render()};v.onchange=render;choose('');cards.push({p,row,choose,box})
 });
 function example(a,plan){cards.forEach((c,i)=>c.choose(a[i]??'',a[i]===1?data[1].vs.find(r=>r[1].includes('Harness + Lead'))[0]:null));$('plan').value=plan;$('cost').value='';render()}
 $('kit').onclick=()=>example([1,null,10],'unknown');$('light').onclick=()=>example([0,null,8],'own');$('reset').onclick=()=>example([],'unknown');$('print').onclick=()=>window.print();
