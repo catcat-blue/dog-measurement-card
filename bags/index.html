@@ -25,11 +25,17 @@
 @media(max-width:500px){.dn-pets>:is(a,span){flex:1;min-width:0;padding:6px 3px;font-size:13px;gap:4px}.dn-pets svg{width:20px;height:20px}}
 .embed .dn-pets,.dn-embedded .dn-pets{display:none!important}
 @media print{.dn-pets{display:none!important}}
+</style><style id="dn-scroll-summary">
+@media screen and (max-width:790px){
+ html{scroll-padding-top:94px}
+ #strip{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+}
+@media screen and (max-height:520px){#strip{position:static}}
 </style></head><body><main><header><img alt="Green dispenser" src="https://cdn.shopify.com/s/files/1/0855/9824/0877/files/au18-green-waste-bag-dispenser-150-bags-08-5c1b22cdbbf0.png?v=1796018345&width=270"><a href="../">DiaNook · Walks together</a><h1>Printable dog poo bag refill calendar</h1><p>Count the bags you have, then see when to restock.</p></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div id="strip"></div><div id="grid"><div><section><h2>Your walking routine</h2><p>Count the whole household together. Include any spare bags you normally use.</p>
 <div class="fields"><label>Walks per day<input id="walks" type="number" min="1" max="30" value="2" required></label>
 <label>Bags per walk<input id="use" type="number" min="1" max="30" value="1" required></label>
-<label>Bags left today<input id="stock" type="number" min="0" max="100000" value="30" required></label>
+<label>Bags on the start date<input id="stock" type="number" min="0" max="100000" value="30" required></label>
 <label>Months to cover<input id="months" type="number" min="1" max="12" value="3" required></label>
 <label>Start date<input type="date" id="start" min="2000-01-01" max="2099-12-31" required></label>
 <label>Order ahead (days)<input id="buffer" type="number" min="0" max="90" value="7" required></label></div>
@@ -51,20 +57,22 @@ function calc(w,u,s,m,date,b){
  return {full,span,need,short,packs,rate,due:new Date(+start+full*day),order:new Date(+start+(full-b)*day),end,spare:s+packs*150-need}
 }
 if(src){document.body.className='embed';$('open').hidden=true}
+$('open').dataset.initialUrl=$('open').href;
 function render(){
  const valid=fields.every(k=>$(k).validity.valid&&$(k).value!=='')
  $('options').hidden=!valid;$('open').hidden=!!src||!valid;$('print').disabled=!valid
  for(const id of ['due','remind','usage','brief','total','days','strip'])$(id).textContent=''
- if(!valid){$('strip').textContent=$('days').textContent='Check the highlighted fields.';return}
+ if(!valid){$('open').removeAttribute('href');$('strip').textContent=$('days').textContent='Check the highlighted fields.';return}
  const [w,u,s,m,date,b]=fields.map(k=>k==='start'?$(k).value:Number($(k).value))
  const {full,span,need,short,packs,rate,due,order,end,spare}=calc(w,u,s,m,date,b)
- $('days').textContent=full+' full day'+(full===1?'':'s')+' left'
- $('strip').textContent=full+' days left · '+(short?short+' bags short':'Enough bags')
+ const past=date<today,base=new Date(date+'T00:00:00Z')
+ $('days').textContent=full+' full day'+(full===1?'':'s')+(date===today?' left':' from '+fmt(base))
+ $('strip').textContent=past?'Earlier plan · Check today’s stock':full+(date===today?' days left · ':' days from '+fmt(base)+' · ')+(short?short+' bags short':'Enough bags')
  $('due').textContent='First day short of bags · '+fmt(due)
- $('remind').textContent=short?'Order reminder · '+(iso(order)<=today?'Now':fmt(order)):'Your supply covers this plan. No top-up needed.'
- $('usage').textContent=rate+' per day × '+span+' days = '+need+' bags through '+fmt(new Date(+end-day))+'. You have '+s+'.'
+ $('remind').textContent=past?'Earlier estimate. Count your bags again and use today’s date before ordering.':short?'Order reminder · '+(iso(order)<=today?'Now':fmt(order)):'Your supply covers this plan. No top-up needed.'
+ $('usage').textContent=rate+' per day × '+span+' days = '+need+' bags through '+fmt(new Date(+end-day))+'. Starting stock · '+s+'.'
  $('brief').textContent=short?short+(short===1?' more bag needed. ':' more bags needed. ')+packs+' × 150-bag set'+(packs===1?'':'s')+' would leave '+spare+' spare.':spare+' bags left at the end.'
- $('total').textContent=git?'Pack one spare roll before a longer walk.':packs?'Green sets · '+money(packs*data[0].vs[0][2])+' before shipping. Select quantity '+packs+' on the product page. Each set includes a dispenser.':'Estimated top-up · A$0.00'
+ $('total').textContent=past?'Update the start date and bag count for a current top-up.':git?'Pack one spare roll before a longer walk.':packs?'Green sets · '+money(packs*data[0].vs[0][2])+' before shipping. Select quantity '+packs+' on the product page. Each set includes a dispenser.':'Estimated top-up · A$0.00'
  const params=new URLSearchParams(fields.map(k=>[k,$(k).value]))
  $('open').href='https://dianook.com/blogs/news/dog-poo-bag-holders-pouch-or-dispenser?utm_source=github&utm_medium=referral&utm_campaign=bags08&utm_content=plan&'+params+'#bag-plan'
  $('cards').replaceChildren()
@@ -82,7 +90,7 @@ load(fields.map((k,i)=>q.get(k)||defaults[i]))
 (()=>{
  if(document.body.classList.contains('embed'))return;
  const result=document.getElementById('open');
- const original=new URL(result.href),fields='walks use stock months start buffer'.split(' ');
+ const original=new URL(result.dataset.initialUrl),fields='walks use stock months start buffer'.split(' ');
  function sameGuide(url){
   return url.origin==='https://dianook.com' && url.pathname===original.pathname &&
    (['utm_source','utm_medium','utm_campaign'].every(k=>url.searchParams.get(k)===original.searchParams.get(k)) ||
@@ -92,9 +100,13 @@ load(fields.map((k,i)=>q.get(k)||defaults[i]))
  const links=Array.from(document.querySelectorAll('a[href^="https://dianook.com/"]'))
   .filter(a=>a!==result&&sameGuide(new URL(a.href))).map(a=>[a,a.href]);
  function sync(){
-  const current=new URL(result.href);
+  const current=new URL(result.href||original.href);
   const ready=!result.hidden&&sameGuide(current)&&fields.every(k=>current.searchParams.has(k));
   for(const [link,base] of links){
+   if(!result.hasAttribute('href')){
+    link.removeAttribute('href');link.setAttribute('aria-disabled','true');continue
+   }
+   link.removeAttribute('aria-disabled');
    const target=new URL(base);
    if(ready){
     for(const k of fields)target.searchParams.set(k,current.searchParams.get(k));

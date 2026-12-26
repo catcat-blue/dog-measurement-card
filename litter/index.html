@@ -463,11 +463,13 @@ const Litter14 = (() => {
       const stock=sealed*bag+left;
       const fullDays=Math.floor(stock*days/bag);
       const when=fullDays-lead-buffer;
+      const now=civil(today());
+      const orderDay=Math.max(asof>now?now:asof,asof+when);
       const deficit=bag*horizon-stock*days;
       const packs=Math.ceil(Math.max(0,deficit)/(bag*days));
       Object.assign(out,{stock,sealed,left,fullDays,when,packs,
         cash:price===null?null:packs*price,
-        short:iso(asof+fullDays),buy:iso(asof+Math.max(0,when)),
+        short:iso(asof+fullDays),buy:iso(orderDay),
         end:iso(asof+horizon-1),margin:fullDays-lead,
         after:(stock+packs*bag)-bag*horizon/days,
         coverage:Math.min(100,stock*days*100/(bag*horizon))})
@@ -619,6 +621,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Litter14;
  function action(p){
    if(p.asof<E.today())return 'This stock check was on '+date(p.asof)+'. Recheck today’s supply before ordering.';
    if(p.stock===null)return '';
+   if(p.asof>E.today()&&p.when<0){
+     const time=E.civil(p.asof)-E.civil(E.today());
+     if(p.margin+time<0)return 'Even an order today may arrive too late. Check for a quicker option.';
+     if(p.when+time<0)return 'Order today to cover the shopping time. You may have fewer spare days than planned.';
+     return 'This order date comes before your planned stock check to allow time for shopping and spare days.'
+   }
    if(p.fullDays===0)return 'Less than a full day is covered. Check what you can get '+(p.asof===E.today()?'today.':'by that date.');
    if(p.margin<0)return 'Your usual shopping time is longer than your supply will last. Look for a quicker option.';
    if(p.when<0)return 'You can still cover your shopping time, but may have less spare time than planned.';
@@ -627,7 +635,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Litter14;
  function timeline(p){
    show('orderBlock',p.stock!==null);show('noStock',p.stock===null);
    if(p.stock===null)return;
-   const start=p.asof===E.today(),past=p.asof<E.today();
+   const start=p.buy===E.today(),past=p.asof<E.today();
    put('buyTitle',past?'Earlier projection':p.when<=0&&start?'Time to restock':'Plan to order by');
    put('buy',p.when<=0&&start?'Order today':date(p.buy));
    const days=count(p.fullDays);

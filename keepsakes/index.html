@@ -44,16 +44,19 @@ function matches(kind,place,max){
  return vs.length?{...d,vs}:null
  }).filter(Boolean).sort((a,b)=>a.vs[0][2]-b.vs[0][2])
 }
+$('open').dataset.initialUrl=$('open').href;
 function render(){
  const kind=$('kind').value,place=kind==='photo'?'any':$('place').value,budget=$('budget'),cap=budget.value===''?Infinity:Math.round(Number(budget.value)*100)
  $('where').hidden=kind==='photo'
  const box=$('result');box.replaceChildren()
- const good=budget.validity.valid,all=matches(kind,place,Infinity),list=good?matches(kind,place,cap):[]
+ const good=budget.validity.valid&&(budget.value===''||/^(?:\d{1,10}(?:\.\d{1,2})?|\.\d{1,2})$/.test(budget.value));
+ budget.setAttribute('aria-invalid',String(!good));$('print').disabled=!good;
+ const all=matches(kind,place,Infinity),list=good?matches(kind,place,cap):[]
  $('open').hidden=!!src||!good
- $('open').href='https://dianook.com/blogs/news/cat-keepsake-ideas-for-shed-whiskers-fur-and-photos?utm_source=github&utm_medium=referral&utm_campaign=keep10&utm_content=guide&'+new URLSearchParams({kind,place,budget:good&&isFinite(cap)?String(cap/100):''})+'#keepsake-plan'
+ if(!good)$('open').removeAttribute('href');else $('open').href='https://dianook.com/blogs/news/cat-keepsake-ideas-for-shed-whiskers-fur-and-photos?utm_source=github&utm_medium=referral&utm_campaign=keep10&utm_content=guide&'+new URLSearchParams({kind,place,budget:good&&isFinite(cap)?String(cap/100):''})+'#keepsake-plan'
  $('label').textContent=list.length?list.length+' matched · lowest price first':''
  $('match').textContent=!good?'Enter a positive amount or zero':!all.length?'No matching storage':!list.length?'Over budget':list[0].name
- $('why').textContent=!good?'Use up to two decimal places.':!all.length?'Choose “Show all options” to see other ways to keep this treasure.':!list.length?'The lowest match is A$'+(all[0].vs[0][2]/100).toFixed(2)+'. Try a different display option or budget.':list[0].note
+ $('why').textContent=!good?'Enter up to 10 digits and two decimal places, or leave the budget blank.':!all.length?'Choose “Show all options” to see other ways to keep this treasure.':!list.length?'The lowest match is A$'+(all[0].vs[0][2]/100).toFixed(2)+'. Try a different display option or budget.':list[0].note
  list.forEach((d,i)=>{
  if(i){let title=document.createElement('h3');title.textContent=d.name;box.append(title)}
  if(git){let p=document.createElement('p');p.textContent='From A$'+(d.vs[0][2]/100).toFixed(2)+' · '+d.vs.map(v=>v[1]).slice(0,2).join(', ');box.append(p)}
@@ -71,7 +74,7 @@ render()
 (()=>{
  if(document.body.classList.contains('embed'))return;
  const result=document.getElementById('open');
- const original=new URL(result.href),fields='kind place budget'.split(' ');
+ const original=new URL(result.dataset.initialUrl),fields='kind place budget'.split(' ');
  function sameGuide(url){
   return url.origin==='https://dianook.com' && url.pathname===original.pathname &&
    (['utm_source','utm_medium','utm_campaign'].every(k=>url.searchParams.get(k)===original.searchParams.get(k)) ||
@@ -81,9 +84,13 @@ render()
  const links=Array.from(document.querySelectorAll('a[href^="https://dianook.com/"]'))
   .filter(a=>a!==result&&sameGuide(new URL(a.href))).map(a=>[a,a.href]);
  function sync(){
-  const current=new URL(result.href);
+  const current=new URL(result.href||original.href);
   const ready=!result.hidden&&sameGuide(current)&&fields.every(k=>current.searchParams.has(k));
   for(const [link,base] of links){
+   if(!result.hasAttribute('href')){
+    link.removeAttribute('href');link.setAttribute('aria-disabled','true');continue
+   }
+   link.removeAttribute('aria-disabled');
    const target=new URL(base);
    if(ready){
     for(const k of fields)target.searchParams.set(k,current.searchParams.get(k));

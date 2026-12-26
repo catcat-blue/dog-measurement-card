@@ -25,6 +25,12 @@
 @media(max-width:500px){.dn-pets>:is(a,span){flex:1;min-width:0;padding:6px 3px;font-size:13px;gap:4px}.dn-pets svg{width:20px;height:20px}}
 .embed .dn-pets,.dn-embedded .dn-pets{display:none!important}
 @media print{.dn-pets{display:none!important}}
+</style><style id="dn-scroll-summary">
+@media screen and (max-width:790px){
+ html{scroll-padding-top:94px}
+ #strip{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+}
+@media screen and (max-height:520px){#strip{position:static}}
 </style></head><body><main><header><img alt="" src="https://cdn.shopify.com/s/files/1/0855/9824/0877/files/au18-webbing-dog-harness-02-fe31f57cb4be.png?v=1796018321&width=270"><a href="https://dianook.com/pages/dog-walking-kit-budget-planner?utm_source=github&utm_medium=referral&utm_campaign=walk07&utm_content=planner" target="_top">DiaNook · Walks together</a><h1>Printable dog walking gear budget worksheet</h1><p>Start with what you own. Price only what you still need.</p></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div id="strip"></div><div id="grid"><div><section><h2>Plan a little outing</h2><label>My budget (AUD)<input id="budget" type="number" min="0" max="100000" step="0.01" value="80"></label><button id="kit">Try a lead bundle</button><button class="alt" id="light">I own a lead</button><button class="alt" id="reset">Clear kit</button><small>Examples use sample sizes. Check your dog's measurements before buying.</small></section>
 <div id="cards"></div><section><h2>04 · Lead</h2><label id="leadLabel">Lead plan<select id="plan"><option value="unknown">Still need a price</option><option value="own">Already have one</option><option value="extra">Buying elsewhere</option></select></label><label id="costLabel" hidden>Other shop's price (AUD)<input id="cost" type="number" min="0" max="100000" step=".01"></label><p id="lead"></p></section></div>
@@ -35,18 +41,24 @@ const data=[{"name":"Webbing","key":"web","handle":"webbing-dog-harness","vs":[[
 if(embed)document.body.className='embed';
 const cats=['Harness','Collar','Clean-up'],ranges=[[0,3],[3,8],[8,12]],cards=[];
 function fill(s,pairs){s.replaceChildren();for(const [v,t] of pairs)s.add(new Option(t,v))}
-function cents(e){return e.value!==''&&e.validity.valid?Math.round(Number(e.value)*100):null}
+function cents(e){return e.validity.valid&&/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(e.value)?Math.round(Number(e.value)*100):null}
 function calc(rows,plan,cost,budget){
  const bundle=rows.some(r=>r&&r[1].includes('Harness + Lead')),extra=bundle||plan==='own'?0:plan==='extra'?cost:null,shop=rows.reduce((n,r)=>n+(r?r[2]:0),0),total=shop+(extra??0);
  return {bundle,extra,shop,total,left:budget===null?null:budget-total}
 }
+$('guide').dataset.initialUrl=$('guide').href;
 function render(){
  const rows=cards.map(c=>c.row()),budget=cents($('budget')),{bundle,extra,shop,total,left}=calc(rows,$('plan').value,cents($('cost')),budget);
+ const badPrice=!bundle&&$('plan').value==='extra'&&extra===null;
+ const invalid=budget===null||badPrice;
+ $('budget').setAttribute('aria-invalid',String(budget===null));
+ $('cost').setAttribute('aria-invalid',String(badPrice));
+ $('print').disabled=invalid;
  $('leadLabel').hidden=bundle;$('costLabel').hidden=bundle||$('plan').value!=='extra';
- $('lead').textContent=bundle?'1.5 m lead included. No second lead charged.':extra===null?'Enter a separate price or select an existing lead.':$('plan').value==='own'?'Using your own lead.':'Added to the plan only, outside DiaNook.';
+ $('lead').textContent=bundle?'1.5 m lead included. No second lead charged.':badPrice?'Enter a lead price from A$0 to A$100,000 with up to two decimals, or choose another lead plan.':extra===null?'Enter a separate price or select an existing lead.':$('plan').value==='own'?'Using your own lead.':'Added to the plan only, outside DiaNook.';
  $('caption').textContent=extra===null?'Subtotal without a lead':'Planned spend';$('sum').textContent=money(total);
- $('delta').textContent=left===null?'Enter a valid budget.':left<0?money(-left)+' over budget':extra===null?money(left)+' available for a lead':left===0?'Exactly on budget':money(left)+' left';
- $('delta').style.color=left<0?'#953d25':'';$('strip').textContent=money(total)+' · '+$('delta').textContent;
+ $('delta').textContent=left===null?'Enter a budget from A$0 to A$100,000 with up to two decimals.':badPrice?'Check the lead price.':left<0?money(-left)+' over budget':extra===null?money(left)+' available for a lead':left===0?'Exactly on budget':money(left)+' left';
+ $('delta').style.color=invalid||left<0?'#953d25':'';$('strip').textContent=money(total)+' · '+$('delta').textContent;
  $('meter').value=budget?Math.min(100,total*100/budget):total?100:0;
  $('list').replaceChildren();const line=t=>{let li=document.createElement('li');li.textContent='□ '+t;$('list').append(li)};
  const ids=[];cards.forEach((c,i)=>{const r=rows[i],d=data[c.p.value];ids.push(r?r[0]:0);c.box.replaceChildren();if(!r)return;
@@ -60,7 +72,7 @@ function render(){
  const r=rows[0],other=r&&data[cards[0].p.value].vs.find(v=>v[1]===r[1].replace(bundle?'Harness + Lead':'Harness Only',bundle?'Harness Only':'Harness + Lead')&&v!==r);
  $('compare').textContent=other?'Same colour and size · adding the bundled lead costs '+money(Math.abs(other[2]-r[2]))+'.':'';
  const pass=new URLSearchParams({kit:ids.join(','),limit:budget??'',plan:$('plan').value,extra:cents($('cost'))??''});
- $('guide').hidden=!!embed;$('guide').href='https://dianook.com/pages/dog-walking-kit-budget-planner?utm_source=github&utm_medium=referral&utm_campaign=walk07&utm_content=planner'+'&'+pass;
+ $('guide').hidden=!!embed||invalid;if(invalid)$('guide').removeAttribute('href');else $('guide').href='https://dianook.com/pages/dog-walking-kit-budget-planner?utm_source=github&utm_medium=referral&utm_campaign=walk07&utm_content=planner'+'&'+pass;
 }
 ranges.forEach(([lo,hi],i)=>{
  const card=document.createElement('section');card.innerHTML='<h2>0'+(i+1)+' · '+cats[i]+'</h2><label>'+cats[i]+' style<select></select></label><label>'+cats[i]+' size<select></select></label><label>'+cats[i]+' option<select></select></label><div></div>';
@@ -75,13 +87,13 @@ $('kit').onclick=()=>example([1,null,10],'unknown');$('light').onclick=()=>examp
 for(const id of ['budget','plan','cost'])$(id).oninput=render;
 (q.get('kit')||'').split(',').slice(0,3).forEach((id,i)=>{const k=data.findIndex(d=>d.vs.some(r=>r[0]===id));if(k>=ranges[i][0]&&k<ranges[i][1])cards[i].choose(k,id)});
 if(['own','extra'].includes(q.get('plan')))$('plan').value=q.get('plan');
-for(const [param,id] of [['limit','budget'],['extra','cost']])if(/^\d{1,8}$/.test(q.get(param)))$(id).value=Number(q.get(param))/100;
+for(const [param,id] of [['limit','budget'],['extra','cost']])if(q.has(param))$(id).value=/^\d{1,8}$/.test(q.get(param))?String(Number(q.get(param))/100):'';
 render()
 </script><script id="dn-guide-state">
 (()=>{
  if(document.body.classList.contains('embed'))return;
  const result=document.getElementById('guide');
- const original=new URL(result.href),fields='kit limit plan extra'.split(' ');
+ const original=new URL(result.dataset.initialUrl),fields='kit limit plan extra'.split(' ');
  function sameGuide(url){
   return url.origin==='https://dianook.com' && url.pathname===original.pathname &&
    (['utm_source','utm_medium','utm_campaign'].every(k=>url.searchParams.get(k)===original.searchParams.get(k)) ||
@@ -91,9 +103,13 @@ render()
  const links=Array.from(document.querySelectorAll('a[href^="https://dianook.com/"]'))
   .filter(a=>a!==result&&sameGuide(new URL(a.href))).map(a=>[a,a.href]);
  function sync(){
-  const current=new URL(result.href);
+  const current=new URL(result.href||original.href);
   const ready=!result.hidden&&sameGuide(current)&&fields.every(k=>current.searchParams.has(k));
   for(const [link,base] of links){
+   if(!result.hasAttribute('href')){
+    link.removeAttribute('href');link.setAttribute('aria-disabled','true');continue
+   }
+   link.removeAttribute('aria-disabled');
    const target=new URL(base);
    if(ready){
     for(const k of fields)target.searchParams.set(k,current.searchParams.get(k));

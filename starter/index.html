@@ -46,6 +46,15 @@ footer{margin:20px 2px 4px;color:#53665d;font-size:14px}footer strong{color:var(
 @media(max-width:500px){.dn-pets>:is(a,span){flex:1;min-width:0;padding:6px 3px;font-size:13px;gap:4px}.dn-pets svg{width:20px;height:20px}}
 .embed .dn-pets,.dn-embedded .dn-pets{display:none!important}
 @media print{.dn-pets{display:none!important}}
+</style><style id="dn-mobile-budget">
+@media screen and (max-width:790px){
+  html{scroll-padding-bottom:88px}
+  body.dn-budget-visible .mini:not(:focus){display:none}
+  .mini{padding-bottom:max(13px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+  .mini b,.mini span{min-width:0;overflow-wrap:anywhere}
+  .mini span{text-align:right}
+  #budgetBox:focus{outline:2px solid #1d4c40;outline-offset:2px}
+}
 </style></head>
 <body><main>
 <header><b>DiaNook <span aria-hidden="true">·</span> Paw Notes</b><a href="#budgetBox">My budget ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><span aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</span></nav>
@@ -103,7 +112,7 @@ $('sample').onclick=()=>{const t=initial();for(const [k,value] of Object.entries
 
 const statuses={u:'Still to price',o:'Already have',l:'Later / skip',m:'My estimate',d:site==='github'?'Compare a price':'DiaNook option'};
 const money=n=>'A$'+(n/100).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
-const cents=el=>el.validity.valid&&/^\d{1,6}(?:\.\d{1,2})?$/.test(el.value)&&Number(el.value)<=100000?Math.round(Number(el.value)*100):null;
+const cents=el=>el.validity.valid&&/^(?:\d{1,6}(?:\.\d{1,2})?|\.\d{1,2})$/.test(el.value)&&Number(el.value)<=100000?Math.round(Number(el.value)*100):null;
 
 const element=(tag,text,cl)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cl)n.className=cl;return n};
 const byKey=k=>rows.find(r=>r.key===k);
@@ -177,7 +186,7 @@ function draw(tokens=initial(),limit='',sample=false,cats=1,owned=0){
    const v=r.variant=element('select');v.id='variant-'+r.key;v.setAttribute('aria-label',r.title+' option');
    v.add(new Option('Choose an option',''));
    p.vs.forEach(o=>v.add(new Option(short(o)+' · '+money(o.price),o.id)));
-   v.value=t[0]==='d'&&t.length>1?t.slice(1):p.vs.length===1?p.vs[0].id:'';
+   v.value=t[0]==='d'?t.slice(1):p.vs.length===1?p.vs[0].id:'';
    v.onchange=()=>{detailView(r);render()};
   }
   choice.onchange=()=>{detailView(r);render()};
@@ -290,4 +299,17 @@ if(embedded){
 })();
 
 </script>
-</body></html>
+<script id="dn-budget-shortcut">
+(()=>{
+ const total=document.getElementById('budgetBox'),body=document.body;
+ if(!total||body.classList.contains('embed')||window!==window.top)return;
+ const sync=()=>body.classList.toggle('dn-budget-visible',total.getBoundingClientRect().top<=window.innerHeight);
+ sync();
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(sync).observe(total);
+  new IntersectionObserver(sync).observe(document.getElementById('groups'));
+ }else window.addEventListener('scroll',sync,{passive:true});
+ window.addEventListener('pageshow',sync);
+ window.addEventListener('resize',sync);
+})();
+</script></body></html>
