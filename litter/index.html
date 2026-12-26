@@ -252,6 +252,7 @@ footer{margin:18px 4px;color:var(--note);font-size:14px}
 <button type="button" id="blank">Print blank log</button>
 <button type="button" id="reset" class="quiet">Start over</button>
 </div>
+<div id="undoBar" class="actions alert" hidden><span id="undoText" role="status"></span><button type="button" id="undo">Undo</button><button type="button" class="quiet" id="discard">Dismiss</button></div>
 <div id="exampleNote" class="alert" hidden><b>Example plan</b> · Try changing the numbers. Start over for a blank plan.</div>
 <button type="button" id="seeQuick" hidden>See result ↓</button>
 <div id="restoreNotice" role="status" hidden></div>
@@ -549,6 +550,27 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Litter14;
    lastUnit=v.unit;render();
  }
  function status(s=''){notice=s;put('restoreNotice',s);show('restoreNotice',!!s)}
+ // Keep one in-memory draft for changes initiated by the shopper. Never put it in a URL or saved plan.
+ let previous=null;
+ function dismiss(){
+   previous=null;show('undoBar',false);put('undoText','')
+ }
+ function swap(next,label){
+   const v=inputs(),blank=E.initial(),price=$('altPrice').value,days=$('altDays').value;
+   if(price||days||E.fields.some(k=>v[k]!==blank[k])){
+     previous={v,price,days,expanded:$('compare').open};
+     show('undoBar',true);put('undoText',label)
+   }
+   status();write(next)
+ }
+ $('undo').onclick=()=>{
+   if(!previous)return;
+   const {v,price,days,expanded}=previous;
+   dismiss();write(v);
+   $('altPrice').value=price;$('altDays').value=days;$('compare').open=expanded;
+   render();status('Your earlier entries are back.');$('bag').focus({preventScroll:true})
+ };
+ $('discard').onclick=()=>{dismiss();$('bag').focus({preventScroll:true})};
  const menu=all('[data-mode]'),shares=all('[data-share]');
  const errors={};
  for(const key of inputIds){
@@ -694,7 +716,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Litter14;
      put('announce',$('waitingText').textContent);
    }else{
      timeline(p);costs(p);compare(p);
-     put('seeQuick',(p.stock===null?'':date(p.buy,false)+' · ')+(p.price===null?amount(p.usage,p.unit):money(p.budget))+' / '+count(p.horizon)+' ↓');
+     const oldStock=p.stock!==null&&p.asof<E.today();
+     const withDate=p.stock===null?'':date(p.buy,p.buy.slice(0,4)!==E.today().slice(0,4))+' · ';
+     put('seeQuick',oldStock?'Recheck stock · View earlier plan ↓':withDate+(p.price===null?amount(p.usage,p.unit):money(p.budget))+' / '+count(p.horizon)+' ↓');
      put('announce',(p.stock===null?'':$('buy').textContent+'. ')+count(p.horizon)+' usage cost '+money(p.budget))
    }
    put('periodHelp',p?'From '+date(p.asof)+' for '+count(p.horizon)+(v.period==='month'?', the length of the stock check month.':'.'):'Starts on the stock check date.');
@@ -725,10 +749,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Litter14;
    const r=render(),focus=r.plan?$('result'):$('inputs').querySelector('[aria-invalid="true"]');
    if(focus){focus.focus({preventScroll:true});focus.scrollIntoView({block:r.plan?'start':'center'})}
  };
- $('quickDemo').onclick=$('example').onclick=()=>{status();write(E.example())};
+ $('quickDemo').onclick=$('example').onclick=()=>swap(E.example(),'Switched to the example.');
  $('seeQuick').onclick=()=>{$('result').focus({preventScroll:true});$('result').scrollIntoView({block:'start'})};
  $('editTop').onclick=()=>{$('bag').focus({preventScroll:true});$('inputs').scrollIntoView({block:'start'})};
- $('reset').onclick=()=>{status();write(E.initial());$('bag').focus()};
+ $('reset').onclick=()=>{swap(E.initial(),'Cleared this form.');$('bag').focus()};
  $('calendar').onclick=()=>{
    const p=E.estimate(inputs()).plan;
    if(!p||sample==='1'||p.asof<E.today())return;
@@ -750,7 +774,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Litter14;
  };
  $('load').onclick=()=>{
    const v=saved();
-   if(v){savedState=E.encode(v);write(v);status('Loaded the plan from '+date(v.asof)+'. Recheck the amount left if it has changed.');put('saveHint','Loaded the saved plan from '+date(v.asof)+'.')}
+   if(v){savedState=E.encode(v);swap(v,'Switched to your saved plan.');status('Loaded the plan from '+date(v.asof)+'. Recheck the amount left if it has changed.');put('saveHint','Loaded the saved plan from '+date(v.asof)+'.')}
    else{savedState='';show('saved',false);put('saveHint','No saved plan found.')}
  };
  $('forget').onclick=()=>{
