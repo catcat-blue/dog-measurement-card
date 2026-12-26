@@ -180,7 +180,8 @@ function restore(raw){
  if(!parts||parts.length!==5)return;
  const [v,k,p,w,e]=parts;
  if(v!=='1'||!(k==='none'||Object.hasOwn(labels,k))||![...$('issue').options].some(o=>o.value===p)||!(w==='_'||/^[1-9]\d{0,4}$/.test(w)&&Number(w)<=10000)||!['0','1'].includes(e))return;
- kind=k==='none'?'':k;$('issue').value=p;$('width').value=w==='_'?'':String(Number(w)/100);demo=e==='1'
+ kind=k==='none'?'':k;$('issue').value=p;$('width').value=w==='_'?'':String(Number(w)/100);
+ demo=e==='1'&&k==='blend'&&p==='caught'&&w==='700'
 }
 function printCard(res,w,blank=false){
  const out=$('paper'), row=(key,value)=>{const p=el('p',key+(blank?'':value));p.className='write';out.append(p)};
@@ -188,7 +189,7 @@ function printCard(res,w,blank=false){
  if(demo&&!blank)out.append(el('p','SAMPLE ONLY · Replace these example details.'));
  row('Litter type     ',labels[kind]||'Not selected');
  row('When I sift     ',$('issue').selectedOptions[0].textContent);
- row('Width across a clean grain (mm)     ',w===null?'Not measured':String(w));
+ row('Width across a clean grain (mm)     ',Number.isNaN(w)?'Check measurement':w===null?'Not measured':String(w));
  out.append(el('h3','Three openings to compare'));
  const ul=el('ul');
  for(const k of sizes)ul.append(el('li',products[k].title+'   ·   '+reasons[k]));
