@@ -84,17 +84,24 @@ function reset(){
  $('last').style.display=['clip','compare'].includes(g)?'block':'none';
  $('game').hidden=g!=='board'||$('pet').value==='cat';
  $('game').style.display=$('game').hidden?'none':'block';
- $('note').innerHTML=$('tools').innerHTML='';
+ if(ready)showOptions();
 }
-$('pick').onchange=reset;reset();
+let ready=false,displayed='';
+$('pick').onchange=reset;reset();ready=true;
 $('pick').onsubmit=e=>{
- e.preventDefault();
+ e.preventDefault();showOptions();
+ $('note').focus({preventScroll:true});$('note').scrollIntoView({block:'start',behavior:'instant'});
+};
+function showOptions(){
  const vals=['pet','goal','profile','play'].map(k=>$(k).value),[title,why,ids]=choose(...vals);
+ const signature=JSON.stringify(vals);
+ if(signature===displayed)return;
+ displayed=signature;
  const list=vals[1]==='clip'?['Species and claw capacity checked','Comfortable grip and clear view','Storage lock or protective cover checked']:['Compare the tool dimensions','Check the grip or board position','Check what comes in the pack'];
  $('note').innerHTML='<small>'+vals[0]+' · '+vals[1]+'</small><h2>'+title+'</h2><p>'+why+'</p>'+list.map(x=>'<label><input type="checkbox"> '+x+'</label>').join('')+'<button onclick="window.print()">Print checklist</button>';
  $('tools').innerHTML='';
  
- $('note').focus();$('note').scrollIntoView({block:'start'});
+
 };
 </script><script id="dn-return">
 (()=>{if(window.top!==window)return;
