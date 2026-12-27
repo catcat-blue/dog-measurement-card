@@ -388,8 +388,13 @@ function render(){
  printCard(res,w)
 }
 function edit(){demo=false;back='';render()}
-for(const b of buttons)b.onclick=()=>{kind=b.dataset.kind;edit()};
-$('issue').onchange=edit;$('width').oninput=edit;
+for(const b of buttons)b.onclick=()=>{
+ if(demo&&kind===b.dataset.kind)return;
+ if(demo){$('width').value='';$('issue').value='new'}
+ kind=b.dataset.kind;edit()
+};
+$('issue').onchange=()=>{if(demo)$('width').value='';edit()};
+$('width').oninput=edit;
 $('example').onclick=()=>{back='';demo=true;kind='blend';$('issue').value='caught';$('width').value='7';render()};
 $('reset').onclick=()=>{clearTen();kind='';$('issue').value='new';$('width').value='';edit()};
 $('print').onclick=()=>{render();window.print()};

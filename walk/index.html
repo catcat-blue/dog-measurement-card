@@ -61,14 +61,15 @@ $('guide').dataset.initialUrl=$('guide').href;
 function render(){
  const rows=cards.map(c=>c.row()),budget=cents($('budget')),{bundle,extra,shop,total,left}=calc(rows,$('plan').value,cents($('cost')),budget);
  const badPrice=!bundle&&$('plan').value==='extra'&&extra===null;
- const invalid=budget===null||badPrice;
+ const missing=cards.findIndex(c=>c.pending());
+ const invalid=budget===null||badPrice||missing!==-1;
  $('budget').setAttribute('aria-invalid',String(budget===null));
  $('cost').setAttribute('aria-invalid',String(badPrice));
  $('print').disabled=invalid;
  $('leadLabel').hidden=bundle;$('costLabel').hidden=bundle||$('plan').value!=='extra';
  $('lead').textContent=bundle?'1.5 m lead included. No second lead charged.':badPrice?'Enter a lead price from A$0 to A$100,000 with up to two decimals, or choose another lead plan.':extra===null?'Enter a separate price or select an existing lead.':$('plan').value==='own'?'Using your own lead.':'Added to the plan only, outside DiaNook.';
- $('caption').textContent=extra===null?'Subtotal without a lead':'Planned spend';$('sum').textContent=money(total);
- $('delta').textContent=left===null?'Enter a budget from A$0 to A$100,000 with up to two decimals.':badPrice?'Check the lead price.':left<0?money(-left)+' over budget':extra===null?money(left)+' available for a lead':left===0?'Exactly on budget':money(left)+' left';
+ $('caption').textContent=missing!==-1?'Subtotal · option missing':extra===null?'Subtotal without a lead':'Planned spend';$('sum').textContent=money(total);
+ $('delta').textContent=missing!==-1?'Choose a listed '+cats[missing].toLowerCase()+' option.':left===null?'Enter a budget from A$0 to A$100,000 with up to two decimals.':badPrice?'Check the lead price.':left<0?money(-left)+' over budget':extra===null?money(left)+' available for a lead':left===0?'Exactly on budget':money(left)+' left';
  $('delta').style.color=invalid||left<0?'#953d25':'';$('strip').textContent=money(total)+' · '+$('delta').textContent;
  $('meter').value=budget?Math.min(100,total*100/budget):total?100:0;
  $('list').replaceChildren();const line=t=>{let li=document.createElement('li');li.textContent='□ '+t;$('list').append(li)};
@@ -79,7 +80,7 @@ function render(){
  c.box.append(link)
  });
  line(bundle?'Lead included':extra===null?'Lead price pending':$('plan').value==='own'?'Bring own lead':'Other shop · '+money(extra));
- $('brief').textContent='DiaNook items · '+money(shop)+'. '+(!rows[0]?'Bring your own harness if needed. ':'')+(!rows[2]||cards[2].p.value==='8'?'Remember waste bags. ':'')+'Pack water and check ID.';
+ $('brief').textContent=missing!==-1?'The subtotal leaves out any item waiting for an option.':'DiaNook items · '+money(shop)+'. '+(!rows[0]?'Bring your own harness if needed. ':'')+(!rows[2]||cards[2].p.value==='8'?'Remember waste bags. ':'')+'Pack water and check ID.';
  const r=rows[0],other=r&&data[cards[0].p.value].vs.find(v=>v[1]===r[1].replace(bundle?'Harness + Lead':'Harness Only',bundle?'Harness Only':'Harness + Lead')&&v!==r);
  $('compare').textContent=other?'Same colour and size · adding the bundled lead costs '+money(Math.abs(other[2]-r[2]))+'.':'';
  const pass=new URLSearchParams({kit:ids.join(','),limit:budget??'',plan:$('plan').value,extra:cents($('cost'))??''});
@@ -89,9 +90,37 @@ ranges.forEach(([lo,hi],i)=>{
  const card=document.createElement('section');card.innerHTML='<h2>0'+(i+1)+' · '+cats[i]+'</h2><label>'+cats[i]+' style<select></select></label><label>'+cats[i]+' size<select></select></label><label>'+cats[i]+' option<select></select></label><div></div>';
  $('cards').append(card);const [p,s,v]=card.querySelectorAll('select'),box=card.querySelector('div'),row=()=>data[p.value]?.vs.find(r=>r[0]==v.value);
  fill(p,[['','Skip / already own'],...data.slice(lo,hi).map((d,j)=>[lo+j,d.name])]);
- function variants(id){const vs=(data[p.value]?.vs||[]).filter(r=>r[4]===s.value);fill(v,vs.map(r=>[r[0],r[1]+' · '+money(r[2])]));if(id)v.value=id;v.parentElement.hidden=!vs.length}
- function choose(idx,id){p.value=idx;const vs=data[p.value]?.vs||[],sizes=[...new Set(vs.map(r=>r[4]))];fill(s,sizes.map(t=>[t,t]));s.parentElement.hidden=sizes.length<2;if(id)s.value=vs.find(r=>r[0]==id)[4];variants(id)}
- p.onchange=()=>{choose(p.value);render()};s.onchange=()=>{variants();render()};v.onchange=render;choose('');cards.push({p,row,choose,box})
+ const note=document.createElement('p');
+ note.id='dn-option-'+i;note.setAttribute('role','status');note.hidden=true;
+ v.parentElement.after(note);v.setAttribute('aria-describedby',note.id);
+ let wanted='';
+ function optionKey(r){
+  const end=' / '+r[4];
+  return r[4]&&r[1].endsWith(end)?r[1].slice(0,-end.length):r[1]
+ }
+ function clearNotice(){
+  note.hidden=true;note.textContent='';v.removeAttribute('aria-invalid')
+ }
+ function sizeChanged(){
+  const previous=row();
+  if(previous)wanted=optionKey(previous);
+  const match=(data[p.value]?.vs||[]).find(r=>r[4]===s.value&&optionKey(r)===wanted);
+  variants(match?.[0]);
+  if(wanted&&!match){
+   v.add(new Option('Choose another option',''),0);v.value='';
+   v.setAttribute('aria-invalid','true');note.hidden=false;
+   note.textContent=wanted+' is not listed in this size. Choose another option or go back to your previous size.'
+  }
+  render()
+ }
+ function variants(id){clearNotice();const vs=(data[p.value]?.vs||[]).filter(r=>r[4]===s.value);fill(v,vs.map(r=>[r[0],r[1]+' · '+money(r[2])]));if(id)v.value=id;v.parentElement.hidden=!vs.length}
+ function choose(idx,id){wanted='';p.value=idx;const vs=data[p.value]?.vs||[],sizes=[...new Set(vs.map(r=>r[4]))];fill(s,sizes.map(t=>[t,t]));s.parentElement.hidden=sizes.length<2;if(id)s.value=vs.find(r=>r[0]==id)[4];variants(id)}
+ p.onchange=()=>{choose(p.value);render()};s.onchange=sizeChanged;
+ v.onchange=()=>{
+  if(v.value){wanted=optionKey(row());clearNotice();v.querySelector('option[value=""]')?.remove()}
+  render()
+ };
+ choose('');cards.push({p,row,choose,box,pending:()=>!!p.value&&!v.value})
 });
 function example(a,plan){cards.forEach((c,i)=>c.choose(a[i]??'',a[i]===1?data[1].vs.find(r=>r[1].includes('Harness + Lead'))[0]:null));$('plan').value=plan;$('cost').value='';render()}
 $('kit').onclick=()=>example([1,null,10],'unknown');$('light').onclick=()=>example([0,null,8],'own');$('reset').onclick=()=>example([],'unknown');$('print').onclick=()=>window.print();

@@ -219,6 +219,11 @@ footer{text-align:center;margin:20px 0}.sr{position:absolute;clip-path:inset(50%
 <div id="layouts" hidden><h3>Try both directions</h3><div id="directions"></div></div>
 <p id="checkNote" class="note"></p>
 <div id="compareStand" hidden></div>
+<div class="notice" id="sampleCheck" hidden>
+<strong>Trying the example?</strong>
+<p id="sampleHint">Check the mat size, gaps and shelf height. You can print a labelled example now. Confirm your measurements before saving or including them in links.</p>
+<button type="button" id="confirmExample" class="honey wide" aria-describedby="sampleHint">Use these as my measurements</button>
+</div>
 <div class="actions"><button type="button" id="print">Print my layout</button><button type="button" id="save">Save on device</button></div>
 <button type="button" class="quiet" id="edit">Edit measurements ↑</button>
 <label class="carry" id="carryRow"><input id="carry" type="checkbox" checked>Include measurements in DiaNook links so I can return to this plan.</label>
@@ -359,7 +364,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
  $('undo').onclick=()=>{if(!prior)return;write(prior.v);sample=prior.sample;cleanDraft();note('Your previous measurements are back.');render();$('spaceW').focus({preventScroll:true})}
  $('discard').onclick=()=>{cleanDraft();$('spaceW').focus({preventScroll:true})}
  function links(v,p){
-   const state=p&&$('carry').checked?E.encode(v):''
+   const state=p&&!sample&&$('carry').checked?E.encode(v):''
    const u=new URL('/pages/cat-bowl-space-planner',shop)
    if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
    u.hash='bowl-plan'+(state?'~'+state:'')
@@ -471,7 +476,14 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    show('details',!!p);show('quick',!!p);show('startNote',!p);show('picture',!!p||!bad);show('saved',!!saved)
    document.querySelector('.legend').hidden=bad
    put('badge',sample?'Example':p?phrase(p.best.layout):'Top view')
-   if(saved)put('saveNote',E.encode(saved)===E.encode(v)?'Saved on this device.':'Your saved layout is different. Load it or save to replace it.')
+   show('sampleCheck',sample&&!!p)
+   $('confirmExample').disabled=!sample||!p
+   $('save').disabled=sample||!p
+   $('carry').disabled=sample||!p
+   show('carryRow',!sample)
+   put('print',sample?'Print example':'Print my layout')
+   if(sample)put('saveNote',saved?'Your saved layout is unchanged.':'')
+   else if(saved)put('saveNote',E.encode(saved)===E.encode(v)?'Saved on this device.':'Your saved layout is different. Load it or save to replace it.')
    if(p){
      const o=p.best,t=verdict(p)
      $('result').dataset.state=o.fit?(o.edgeMatch?'edge':'fits'):'short'
@@ -481,8 +493,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      put('need',pair(o.needW,o.needD,unit));put('area',pair(p.spaceW,p.spaceD,unit))
      put('verdict',t.room);put('vertical',t.vertical)
      put('checkNote',t.hint+(p.recommended!==o&&p.recommended.fit&&!o.fit?' Try '+names[p.recommended.layout].toLowerCase()+' instead.':''))
-     put('quick',t.title+' · '+$('need').textContent+' ↓')
-     put('announce',t.title+'. '+$('need').textContent+'. '+t.room+' '+t.vertical)
+     put('quick',(sample?'Example · ':'')+t.title+' · '+$('need').textContent+' ↓')
+     put('announce',(sample?'Example only. ':'')+t.title+'. '+$('need').textContent+'. '+t.room+' '+t.vertical)
      sketch(p,false);showLayouts(p)
      show('compareStand',p.model==='own')
      const base=p.base.best
@@ -513,7 +525,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      }
      unit=target
    }
-   sample=false;note();render()
+   note();render()
  }
  $('inputs').oninput=edit;$('inputs').onchange=edit
  $('carry').onchange=()=>links(entries(),active)
@@ -529,7 +541,13 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
  $('blank').onclick=()=>{paper(null);window.print()}
  $('print').onclick=()=>{if(active){paper(active);window.print()}}
  window.addEventListener('afterprint',()=>paper(active))
+ $('confirmExample').onclick=()=>{
+   if(!sample||!E.check(entries()).result)return
+   sample=false;note();render()
+   $('save').focus()
+ }
  $('save').onclick=()=>{
+   if(sample)return
    const state=E.encode(entries());if(!state)return
    try{
      localStorage.setItem(storeKey,state);saved=validState()
