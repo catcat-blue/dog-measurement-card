@@ -94,7 +94,54 @@ label{display:block;font-weight:680;margin:16px 0 7px}.widthrow{display:flex;ali
 #dn-field-note a:focus-visible{outline:3px solid #9d451d;outline-offset:3px;border-radius:3px}
 .embed #dn-field-note,.dn-embedded #dn-field-note{display:none!important}
 @media print{#dn-field-note{display:none!important}}
-</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"></head>
+</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"><style id="worksheet-27">
+#clean-test{margin:16px 0;scroll-margin-top:14px}
+#clean-test h2{max-width:28ch}
+#clean-test #ten-intro{margin:9px 0 16px;max-width:78ch}
+.ten-grid,.corner-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ten-grid>div{border-radius:18px;background:#f0f5eb;padding:16px;display:flex;flex-direction:column;gap:5px}
+.ten-grid>div+div{background:#fcf0e1}
+#clean-test label{font-size:17px;line-height:1.4;display:block;margin:0;font-weight:700}
+#clean-test .ten-grid p{font-size:15px;flex:1}
+.ten-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:7px 0 4px}
+#clean-test .ten-row input{width:82px;font-size:18px;text-align:center;color:var(--pine);font-weight:bold}
+#clean-test input[aria-invalid=true]{border-color:#9d3921;outline-color:#9d3921}
+.ten-dots{display:flex;gap:clamp(3px,1vw,6px);padding:4px 0}
+.ten-dots i{width:min(16px,7%);aspect-ratio:1;border:1px solid #6a7a6e;border-radius:55% 35% 55% 40%;transform:rotate(15deg);background:#fffefa}
+.ten-dots i.on{background:#245744;border-color:#245744}
+.ten-grid>div+div .ten-dots i.on{background:#964825;border-color:#964825}
+#clean-test #ten-error{margin-top:12px;color:#8d3217;font-weight:650}
+#ten-result{display:block;line-height:1.5;font-weight:650;margin:12px 0}
+.corner-entry{align-items:start;border-top:1px dashed #abbaa8;margin-top:16px;padding:16px 0}
+.corner-entry h3,.corner-entry p{margin:0 0 6px}
+#tray-angle{margin-top:6px}
+#tray-hint{margin-top:6px}
+.ten-action small{max-width:60ch;flex:1 1 260px}
+#print-ten{background:#204f40;color:#fff}#print-ten:disabled{opacity:.62;cursor:default}
+.try-count{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+@media screen{header a{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:640px){.ten-grid,.corner-entry{grid-template-columns:minmax(0,1fr);gap:10px}#clean-test h2{font-size:24px}.ten-grid>div{padding:13px}.ten-action #print-ten{width:100%}.ten-row{font-size:15px}}
+@media print{
+ @page{size:A4;margin:13mm}
+ #paper{font:10.5pt/1.33 system-ui;color:#162d27}
+ #paper h2{margin:0 0 2mm;font-size:19pt}
+ #paper h3{margin:3mm 0 1.5mm;font-size:13.5pt}
+ #paper p{margin:1.5mm 0}
+ #paper .write{padding:1mm 0 3mm}
+ #paper li{margin:1.5mm 0}
+ #paper ul{margin:1.5mm 0;padding-left:6mm}
+ #paper .ten-pair{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:2mm}
+ #paper .ten-pair div{padding:2mm 3mm;border:1px solid #789085;border-radius:2mm}
+ #paper .ten-pair strong{display:block;margin-bottom:2mm}
+ #paper small{font-size:9.5pt}
+}
+@media print{
+ #paper .write{padding:1mm 0 5mm}
+ #paper .write strong{display:inline-block;margin-right:3mm}
+ #paper .ten-pair div{padding:3mm}
+ #paper small:first-of-type{margin-top:3mm}
+}
+</style></head>
 <body><main>
 <header><b>DiaNook · Paw Notes</b><a href="#comparison">Compare slots ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <section class="hero"><div><strong class="kicker">Cat care · Australian guide</strong><h1>Litter scoop worksheet</h1><p>Take the guesswork out of your next shop. Print a blank sheet, or compare the openings and keep a copy of your result.</p></div><svg viewBox="0 0 220 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -131,15 +178,35 @@ label{display:block;font-weight:680;margin:16px 0 7px}.widthrow{display:flex;ali
 <div id="buy"></div>
 <div id="continue"><a class="go" href="https://dianook.com/pages/cat-litter-scoop-finder?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=guide#scoop-plan" id="open" target="_top">See my result on DiaNook →</a><small>Opens your choices on DiaNook. The link includes your selections and measurement.</small></div>
 <div class="printset"><button type="button" id="print">Print my result</button><button type="button" id="blank">Print blank sheet</button></div>
+<a class="try-count" href="#clean-test">Try 10 clean pellets ↓</a>
 <small id="extra" style="margin-top:10px">Choose a worksheet or return to the DiaNook guide with your result.</small>
 </aside></div>
+<section class="pane" id="clean-test" tabindex="-1" aria-labelledby="ten-heading">
+<div class="line"><h2 id="ten-heading">How many pellets stayed behind?</h2><button type="button" class="reset" id="clear-ten">Clear test</button></div>
+<p id="ten-intro">Use a clean, dry scoop over an empty container. Start each round with the same 10 whole, unused pellets. If any spill or break, repeat with 10 intact pellets. For fine grains, skip the count and use the notes on the printout.</p>
+<div class="ten-grid">
+<div><label for="count-a">A · Your usual sift</label><p id="ten-a">Sift as you normally would. Count the pellets left in the basket.</p>
+<div class="ten-row"><input type="text" inputmode="numeric" id="count-a" autocomplete="off" aria-describedby="ten-a ten-error" placeholder="0–10"><span>left out of 10</span></div><div class="ten-dots" aria-hidden="true"></div></div>
+<div><label for="count-b">B · One gentle tilt</label><p id="ten-b">Spread the pellets in a single layer. Tilt once and count what’s left.</p>
+<div class="ten-row"><input type="text" inputmode="numeric" id="count-b" autocomplete="off" aria-describedby="ten-b ten-error" placeholder="0–10"><span>left out of 10</span></div><div class="ten-dots" aria-hidden="true"></div></div>
+</div>
+<p id="ten-error" role="alert" hidden></p>
+<output id="ten-result" for="count-a count-b" aria-live="polite" aria-atomic="true"></output>
+<div class="corner-entry">
+<div><h3>Try an empty tray</h3><p>With the rim or hood fitted, slide the scoop towards a back corner. Can you lift it out level?</p></div>
+<div><label for="tray-angle">What did you notice?</label>
+<select id="tray-angle"><option value="">I’ll check later</option><option value="level">It lifts out level</option><option value="rim">The handle hits the rim</option><option value="curve">The sides touch first</option><option value="tilt">The basket tips forward</option></select>
+<small id="tray-hint" role="status"></small></div>
+</div>
+<div class="line ten-action"><small>Counts and tray notes stay on this page and your printout. They won’t change the slot suggestion.</small><button type="button" id="print-ten">Print worksheet</button></div>
+</section>
 <nav class="dn-litter-note" aria-label="More cat care tools"><strong class="dn-litter-title">Planning your cat’s daily routine?</strong><small>Open another tool in a new tab. Your answers stay here.</small><div class="dn-litter-links"><a class="local" href="../litter/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="litter" data-main>Print a refill budget sheet ↗</a><a class="store" href="https://dianook.com/pages/cat-litter-calculator#litter-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="litter" data-main>Plan refills &amp; monthly costs ↗</a><a class="local" href="../cat/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="cat">Print a new cat checklist ↗</a><a class="store" href="https://dianook.com/pages/new-cat-checklist-australia#cat-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="cat">Check new cat essentials ↗</a><a class="local" href="../bowl/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="bowl">Print a bowl measuring sheet ↗</a><a class="store" href="https://dianook.com/pages/cat-bowl-space-planner#bowl-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="bowl">Measure a feeding space ↗</a></div></nav>
 <section id="comparison" class="pane"><h2>Compare the three slot patterns</h2>
 <p>Record the front slot first and the rear slot second. The two figures describe the same scoop. Mark which end you use to pick up small bits.</p>
 <div class="options"><article class="option" id="compare-fine"><span class="badge">Fine mineral</span><h3>3.5 mm</h3><div class="slotline"><span>Front</span><span class="track"><i style="width:35.0%"></i><em hidden></em></span><b>3.5 mm</b></div><div class="slotline"><span>Rear</span><span class="track"><i style="width:35.0%"></i><em hidden></em></span><b>3.5 mm</b></div><small class="fit"></small><small>Fine slots at both ends. Note any clean grains that stay behind with the smaller fragments.</small></article><article class="option" id="compare-mixed"><span class="badge">Mixed mineral</span><h3>4 / 6 mm</h3><div class="slotline"><span>Front</span><span class="track"><i style="width:40%"></i><em hidden></em></span><b>4 mm</b></div><div class="slotline"><span>Rear</span><span class="track"><i style="width:60%"></i><em hidden></em></span><b>6 mm</b></div><small class="fit"></small><small>Check what the narrow front catches, then tilt towards the wider rear to let loose grains through.</small></article><article class="option" id="compare-tofu"><span class="badge">Tofu &amp; cassava</span><h3>5 / 10 mm</h3><div class="slotline"><span>Front</span><span class="track"><i style="width:50%"></i><em hidden></em></span><b>5 mm</b></div><div class="slotline"><span>Rear</span><span class="track"><i style="width:100%"></i><em hidden></em></span><b>10 mm</b></div><small class="fit"></small><small>Look for pellets that pass through the wider end. Check whether any small fragments escape too.</small></article></div>
 <small id="legend">Bars compare opening widths. They are not drawn to physical scale. Use a ruler for your litter.</small></section>
 <section id="dn-example"><h2>The clean litter test</h2><p>Tip a small amount of fresh litter into a clean, dry container. Lift a thin layer and tilt the scoop gently. Circle the slot pattern closest to yours and note what stays in the basket.</p><p>Write the brand and grain width on your sheet. Take it with you when you compare scoops. Print the blank version to check a second litter.</p>
-<div id="articles"><a href="https://dianook.com/blogs/news/cat-litter-scoop-slot-size-guide?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=reading" target="_blank" rel="noopener">Read the clean litter guide ↗</a><a href="https://dianook.com/blogs/news/which-scoop-works-for-mixed-tofu-and-clay-cat-litter?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=reading" target="_blank" rel="noopener">Compare tofu and clay blends ↗</a></div></section>
+<div id="articles"><a href="https://dianook.com/blogs/news/cat-litter-scoop-slot-size-guide?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=reading" target="_blank" rel="noopener">Read the clean litter guide ↗</a><a href="https://dianook.com/blogs/news/which-scoop-works-for-mixed-tofu-and-clay-cat-litter?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=reading" target="_blank" rel="noopener">Compare tofu and clay blends ↗</a><a href="https://dianook.com/blogs/news/stainless-steel-cat-litter-scoop?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=reading" target="_blank" rel="noopener">Is a steel scoop worth it? ↗</a></div></section>
 <!-- DN field note --><div id="dn-field-note" role="region" aria-labelledby="dn-field-title"><h2 id="dn-field-title">Make a rubbing of the slots you already have</h2><p>With a clean, dry scoop, lay a thin sheet of paper across the basket. Rub the side of a pencil lightly over the front and then the back. Label the two ends before lifting the paper. Check the actual openings with a ruler in case the paper moved.</p><p>Write “clean grains left” or “bits falling through” alongside the end where it happens. Keep the sheet with your <a href="../litter/" target="_blank" rel="noopener" referrerpolicy="no-referrer">litter bag log</a> so you can see which mix you were using when you made the note.</p></div><!-- /DN field note --><nav class="dn-route" aria-label="Related pet tools"><h2>More help for your cat</h2><p>Keep the litter bag handy so you can check the material and grain size.</p><a class="dn-primary go" target="_top" href="https://dianook.com/pages/cat-litter-scoop-finder?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=scoop13&amp;utm_content=guide#scoop-plan">See the scoop guide on DiaNook →</a><div class="dn-family"><strong>For cats</strong><a href="../bowl/" target="_blank" rel="noopener" referrerpolicy="no-referrer">Cat bowl measuring sheet ↗</a><a href="../litter/" target="_blank" rel="noopener" referrerpolicy="no-referrer">Litter refill &amp; budget sheet ↗</a><a href="../cat/" target="_blank" rel="noopener" referrerpolicy="no-referrer">New cat checklist ↗</a></div><div class="dn-family"><strong>For cats and dogs</strong><a href="../brush/">Grooming brushes →</a><a href="../nails/">Nail tools →</a><a href="../keepsakes/">Whisker &amp; fur keepsakes →</a><a href="../cushion/">Photo cushions →</a></div><div class="dn-family"><strong>For dogs</strong><a href="../starter/">New dog checklist →</a><a href="../harness/">Harness fit →</a><a href="../collars/">Collar sizing →</a><a href="../walk/">Walking kit →</a><a href="../bags/">Poo bag refills →</a><a href="../">Rainwear →</a><a href="../waist/">Belly bands →</a></div></nav>
 <footer>DiaNook for guides and shopping · Cloudflare for interactive tools · GitHub for printable worksheets. Explore all 15 topics above.</footer>
 <section id="paper"></section>
@@ -150,7 +217,7 @@ const site='github',products={"fine": {"id": "68432042688621", "front": 3.5, "re
 const $=id=>document.getElementById(id), el=(tag,s)=>{const n=document.createElement(tag);if(s!==undefined)n.textContent=s;return n};
 const params=new URLSearchParams(location.search),allowed=s=>['github','cloudflare','shopify'].includes(s)?s:'';
 const embedded=window!==window.top&&!!allowed(params.get('embed'));
-const source=(embedded?allowed(params.get('embed')):allowed(location.hash.match(/^#dn-([a-z]+)$/)?.[1]))||site;
+const source=(embedded?allowed(params.get('embed')):allowed(location.hash.match(/^#dn-([a-z]+)(?:-clean-test)?$/)?.[1]))||site;
 if(embedded)document.body.classList.add('embed');
 const buttons=[...document.querySelectorAll('button[data-kind]')],sizes=Object.keys(products);
 const labels=Object.fromEntries(buttons.map(b=>[b.dataset.kind,b.textContent.trim()]));
@@ -210,8 +277,63 @@ function restore(raw){
  kind=k==='none'?'':k;$('issue').value=p;$('width').value=w==='_'?'':String(Number(w)/100);
  demo=e==='1'&&k==='blend'&&p==='caught'&&w==='700'
 }
+const tests=[$('count-a'),$('count-b')],corner=$('tray-angle');
+const angleNotes={
+ level:'If the pellets sift well too, keep your current scoop.',
+ rim:'Try lifting with the rim off. If that helps, compare handle angles.',
+ curve:'Check the gap at the front. A narrower or rounder basket may reach further.',
+ tilt:'Look at the handle angle and where it joins the basket. Compare a side view.'
+};
+for(const dots of document.querySelectorAll('#clean-test .ten-dots')){
+ for(let i=0;i<10;i++)dots.append(el('i'));
+}
+function readTen(){
+ return tests.map(field=>{
+  const s=field.value.trim();
+  return !s?null:/^(?:[0-9]|10)$/.test(s)?Number(s):NaN
+ })
+}
+function difference(a,b){
+ if(a===b)return 'Both rounds left '+a+' out of 10 in the basket.';
+ const n=Math.abs(a-b);
+ return 'One gentle tilt left '+n+(b<a?' fewer':' more')+(n===1?' pellet':' pellets')+' in the basket.'
+}
+function updateTen(widthError){
+ const counts=readTen(),bad=counts.some(Number.isNaN),[a,b]=counts;
+ tests.forEach((field,i)=>{
+  field.setAttribute('aria-invalid',String(Number.isNaN(counts[i])));
+  const dots=field.closest('.ten-row').nextElementSibling;
+  [...dots.children].forEach((dot,j)=>dot.classList.toggle('on',j<counts[i]))
+ });
+ $('ten-error').hidden=!bad;
+ $('ten-error').textContent=bad?'Use a whole number from 0 to 10 for each round, or leave it blank.':'';
+ $('ten-result').textContent=bad?'':a===null||b===null?'Enter both counts to compare. A blank box means you haven’t checked yet.':difference(a,b)+' Check separately whether clumps stay together.';
+ $('tray-hint').textContent=angleNotes[corner.value]||'';
+ $('print').disabled=$('print-ten').disabled=widthError||bad;
+ $('print-ten').textContent=widthError?'Check width above':bad?'Check counts':'Print worksheet'
+}
+function clearTen(){tests.forEach(f=>f.value='');corner.value=''}
+function printTen(out,blank){
+ const [a,b]=blank?[null,null]:readTen();
+ out.append(el('h3','How many of the same 10 clean pellets stayed behind?'),el('p','Sift over an empty container. Start again with 10 whole pellets if any spill or break. For fine litter, write notes instead.'));
+ const pair=el('div');pair.className='ten-pair';
+ for(const [label,value] of [['A. Your usual sift',a],['B. Single layer, one gentle tilt',b]]){
+  const cell=el('div');
+  cell.append(el('strong',label),el('span',(Number.isInteger(value)?value:'_____')+' left out of 10'));
+  pair.append(cell)
+ }
+ out.append(pair);
+ if(Number.isInteger(a)&&Number.isInteger(b))out.append(el('p',difference(a,b)+' Check clumps separately.'));
+ out.append(el('h3','Empty tray and handle angle'),el('p','Fit the hood or rim. Slide the clean scoop into a back corner and lift it out.'));
+ const line=el('p',!blank&&corner.value?corner.selectedOptions[0].textContent+'. '+angleNotes[corner.value]:'Circle one     Lifts level     /     Handle hits rim     /     Sides touch first     /     Tips forward');
+ line.className='write';out.append(line)
+}
+tests.forEach(input=>input.oninput=render);
+corner.onchange=render;
+$('clear-ten').onclick=()=>{clearTen();render();tests[0].focus()};
+$('print-ten').onclick=()=>{render();window.print()};
 function printCard(res,w,blank=false){
- const out=$('paper'), row=(key,value)=>{const p=el('p',key+(blank?'':value));p.className='write';out.append(p)};
+ const out=$('paper'), row=(key,value)=>{const p=el('p');p.append(el('strong',key.trim()),blank?'':value);p.className='write';out.append(p)};
  out.replaceChildren(el('h2','DiaNook · Litter scoop worksheet'),el('p','Bag / brand _____________________________     Date ______________'));
  if(demo&&!blank)out.append(el('p','SAMPLE ONLY · Replace these example details.'));
  row('Litter type     ',labels[kind]||'Not selected');
@@ -224,6 +346,7 @@ function printCard(res,w,blank=false){
  if(!blank)out.append(el('h3',res.name),el('p',res.why));
  out.append(el('h3','Quick test with clean, dry litter'),el('p','Sift a shallow scoopful over an empty container. Tilt gently once or twice. Note which pellets stay behind. Compare widths, not lengths.'));
  row('What stayed in the basket?     ','');row('What I want to check next     ','');
+ printTen(out,blank);
  out.append(el('small','Two numbers describe the front and rear of one scoop. Measurements are a guide only. This page is not a ruler.'),el('small','dianook.com/pages/cat-litter-scoop-finder'))
 }
 function render(){
@@ -244,7 +367,7 @@ function render(){
  for(const a of document.querySelectorAll('#articles a')){
   const u=new URL(a.href);
   u.search='';
-  if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'scoop13',utm_content:'reading'});
+  if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'scoop13',utm_content:'reading'});else u.searchParams.set('ref','scoop13-shopify-reading');
   if(state)u.searchParams.set('s13',state);
   a.href=u.href
  }
@@ -252,7 +375,7 @@ function render(){
   if(bad)a.removeAttribute('href');else a.href=href(state);
   a.hidden=bad
  }
- $('print').disabled=bad;
+ updateTen(bad);
  $('legend').textContent=(!bad&&w!==null?(w<=10?'Copper line · '+w+' mm sample. ':'Sample exceeds the 10 mm chart. '):'')+'Bars compare openings. This diagram is not a ruler. Shape and angle also affect sifting.';
  for(const k of sizes){
   const box=$('compare-'+k),v=products[k];
@@ -268,11 +391,15 @@ function edit(){demo=false;back='';render()}
 for(const b of buttons)b.onclick=()=>{kind=b.dataset.kind;edit()};
 $('issue').onchange=edit;$('width').oninput=edit;
 $('example').onclick=()=>{back='';demo=true;kind='blend';$('issue').value='caught';$('width').value='7';render()};
-$('reset').onclick=()=>{kind='';$('issue').value='new';$('width').value='';edit()};
+$('reset').onclick=()=>{clearTen();kind='';$('issue').value='new';$('width').value='';edit()};
 $('print').onclick=()=>{render();window.print()};
 $('blank').onclick=()=>{printCard(null,null,true);window.print()};
 window.addEventListener('afterprint',render);
+window.addEventListener('pageshow',render);
 restore(params.get('s13'));render();
+if(/^#dn-(shopify|github|cloudflare)-clean-test$/.test(location.hash)){
+ const test=$('clean-test');if(test){if(test.tagName==='DETAILS')test.open=true;requestAnimationFrame(()=>test.scrollIntoView({block:'start'}))}
+}
 const main=document.querySelector('main');main.dataset.ready='yes';
 if(embedded){
  const resize=()=>parent.postMessage({type:'dn-scoop13',height:Math.ceil(main.getBoundingClientRect().height)+12},shop);

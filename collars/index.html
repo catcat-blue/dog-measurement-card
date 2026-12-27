@@ -50,7 +50,46 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 #dn-field-note a:focus-visible{outline:3px solid #9d451d;outline-offset:3px;border-radius:3px}
 .embed #dn-field-note,.dn-embedded #dn-field-note{display:none!important}
 @media print{#dn-field-note{display:none!important}}
-</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"></head><body><main><header><b><svg viewBox="0 0 40 40" width="35" height="35" fill="#bb592e" aria-hidden="true"><g transform="rotate(-13 20 20)"><ellipse cx="6" cy="16" rx="4" ry="5.7"/><ellipse cx="15" cy="8" rx="4.2" ry="6"/><ellipse cx="26" cy="8" rx="4.2" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="5.7"/><path d="M8 30Q20 6 32 30C36 41 24 35 20 35S3 41 8 30"/></g></svg>Paw Notes</b><a href="#measure">How to measure</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
+</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"><style id="worksheet-27">
+.cn-paper{display:none}
+.sheet .measure-switch{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet .measure-switch button{display:flex;flex-flow:column;justify-content:center;align-items:center;gap:3px;height:auto;min-height:96px;width:100%;grid-column:auto;border:1px solid #d8ba9c;color:#4a372a;background:#fffef7;padding:8px 4px;line-height:1.25;font-size:16px;overflow-wrap:anywhere}
+.sheet .measure-switch button svg{width:46px;height:32px;stroke:currentColor;stroke-linecap:round;fill:none;stroke-linejoin:round;stroke-width:2}
+.sheet .measure-switch button small{font-size:13px;font-weight:500;line-height:1.25}
+.sheet .measure-switch button[aria-pressed=true]{background:#215645;color:#fffef4;border-color:#215645;box-shadow:inset 0 0 0 3px #215645,inset 0 0 0 4px #e6f0d9}
+.sheet .measure-switch button:hover{text-decoration:underline}
+.sheet :focus-visible,main header a:focus-visible{outline:3px solid #913a1d;outline-offset:3px}
+.sheet #source-hint{font-size:16px;max-width:62ch;line-height:1.45;margin:14px 0 5px}
+.measure-note{display:block;color:#654736;margin-bottom:15px;font-size:14px}
+.sheet input{font-variant-numeric:tabular-nums;padding-right:10px}
+.sheet input[aria-invalid=true]{border:2px solid #9c381a}
+.sheet .actions{flex-shrink:0}
+.sheet .actions button{height:auto;min-height:46px;padding:10px 16px}
+.sheet .actions button:disabled{cursor:default;opacity:.65}
+.sheet #clear{color:#593724;background:transparent;border:1px solid #af7b55}
+.sheet .record output{overflow-wrap:anywhere;min-width:0;line-height:1.42;max-width:56ch}
+.sheet .record output[data-caution]{color:#78361f}
+@media screen{main header a,main footer a{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:520px){.sheet .measure-switch{gap:5px}.sheet .measure-switch button{font-size:14px}.sheet .measure-switch button small{font-size:12px}.sheet .inputs input{padding-inline:8px}.sheet .record output{font-size:15px}.sheet .actions button{padding:8px 5px}}
+@media(max-width:365px){.sheet .measure-switch button{font-size:13px}.sheet .measure-switch button small{font-size:11px}.sheet .bar h2{font-size:19px}.sheet .measure-switch button svg{width:35px;height:25px}}
+@media print{
+ @page{size:A4;margin:15mm}
+ body,main{margin:0;width:100%;color:#222;background:white;font:11pt/1.4 system-ui}
+ main>:not(header,#dn-example,.cn-paper){display:none!important}
+ header{padding:0 0 3mm}
+ .cn-paper{display:block}.cn-paper h2{font-size:22pt;margin:5mm 0 3mm}
+ .cn-paper p,.cn-paper h3{margin:4mm 0;max-width:none}
+ .cn-paper table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+ .cn-paper td,.cn-paper th{border:1px solid #888;padding:3mm;overflow-wrap:anywhere}
+ .cn-paper tr{height:15mm}.cn-paper th:first-child{width:38%}
+ .cn-paper .cn-rule{border-bottom:1px solid #888;height:6mm}
+ #dn-example .dn-blanks span{padding-bottom:10mm}
+}
+.sheet .measure-switch button small,.sheet .measure-note{color:inherit;text-transform:none;letter-spacing:normal;font-weight:500}
+.sheet .measure-switch button small{font-variant-numeric:tabular-nums}
+.sheet .measure-note{color:#624431}
+@media(max-width:365px){.sheet .measure-switch button small{font-size:12px}}
+</style><style>.dn-extra27 a{display:inline-flex;align-items:center;min-height:46px;font-weight:bold;text-decoration:underline;text-underline-offset:3px}@media print{.dn-extra27{display:none}}</style></head><body><main><header><b><svg viewBox="0 0 40 40" width="35" height="35" fill="#bb592e" aria-hidden="true"><g transform="rotate(-13 20 20)"><ellipse cx="6" cy="16" rx="4" ry="5.7"/><ellipse cx="15" cy="8" rx="4.2" ry="6"/><ellipse cx="26" cy="8" rx="4.2" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="5.7"/><path d="M8 30Q20 6 32 30C36 41 24 35 20 35S3 41 8 30"/></g></svg>Paw Notes</b><a href="#measure">How to measure</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div class="hero"><div class="intro"><small>Dog collar sizing</small><h1>Printable dog collar size chart worksheet</h1><p>Measure around the neck where the collar sits. Keep the tape flat and check twice.</p></div>
 <svg viewBox="0 0 310 220" aria-hidden="true" fill="none" stroke="#55372a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g fill="#b4daca" stroke="none"><path d="M40 42q-21 19-9 23t9-23M270 87q-21 19-9 23t9-23M237 8q-21 19-9 23t9-23M68 93q-21 19-9 23t9-23M291 36q-17 16-8 19t8-19"/></g>
@@ -68,18 +107,92 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 <g fill="#e98861" stroke="none"><circle cx="48" cy="173" r="8"/><circle cx="257" cy="164" r="9"/></g></svg></div>
 
 
-<section class="sheet"><div class="bar"><h2>Neck check</h2><label class="units">Unit <select><option>cm</option><option>in</option></select></label></div><div class="inputs"><label>First reading<input type="number" inputmode="decimal" min="0.01" step="any"></label><label>Second reading<input type="number" inputmode="decimal" min="0.01" step="any"></label></div>
-<div class="record"><output aria-live="polite">Enter two measurements.</output><div class="actions"><button id="clear">Clear</button><button onclick="window.print()">Print card</button></div></div></section>
-<aside class="read"><div><small>DiaNook · Collar guide</small><h2>Between two sizes?</h2><p>Try your neck measurement in the guide. Compare widths and see which sizes overlap.</p></div><div><a href="https://dianook.com/blogs/news/dog-collar-length-vs-neck-size?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=collar04&amp;utm_content=neck">Compare collars at DiaNook →</a></div></aside><details id="measure" open><summary>Neck size or strap length?</summary><p>Measure around the neck at the collar line. If you use a collar that fits, measure the inside of the fastened loop. An open strap includes the part that overlaps at the buckle.</p><p>Strap width is the distance across the band. A 2 cm band is 20 mm wide.</p></details><div id="dn-example" class="dn-paper"><b>On your printout</b><h2>Compare a collar with the dog</h2><p>Print this page and fill in the spaces by hand.</p><div class="dn-blanks"><span>Neck (cm)</span><span>Usable adjustment range</span><span>Band width (mm)</span><span>Buckle or strap notes</span></div></div><!-- DNSEO --><!-- DN field note --><div id="dn-field-note" role="region" aria-labelledby="dn-field-title"><h2 id="dn-field-title">Which number did the shop give you?</h2><p>Write the unit straight after each figure. “38 cm neck, 20 mm strap” is easier to read at the counter than “38 / 20”. If a label says only 45 cm, ask whether that means the full strap, the fastened loop or one end of an adjustment range.</p><p>Take the card with your <a href="../walk/" target="_blank" rel="noopener" referrerpolicy="no-referrer">walking kit worksheet</a> when you shop. Setting up at home as well? Use the same tape to <a href="../bowl/" target="_blank" rel="noopener" referrerpolicy="no-referrer">check your own dishes against a feeding mat</a>.</p></div><!-- /DN field note --><nav class="dn-route" aria-label="Related pet tools"><h2>Before you choose</h2><p>Measure where the collar sits. A collar laid flat includes hardware and can be longer than the neck it fits.</p><p>Record the neck measurement in cm and inches. Keep the old collar length separate to avoid mixing them up.</p><a class="dn-primary" target="_top" href="https://dianook.com/blogs/news/dog-collar-length-vs-neck-size?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=collar04&amp;utm_content=guide">Check collar length →</a><div class="dn-family"><strong>For cats</strong><a href="../bowl/">Cat bowl measuring sheet →</a><a href="../litter/">Litter refill &amp; budget sheet →</a><a href="../scoop/">Litter scoop worksheet →</a><a href="../cat/">New cat checklist →</a></div><div class="dn-family"><strong>For cats and dogs</strong><a href="../brush/">Grooming brushes →</a><a href="../nails/">Nail tools →</a><a href="../keepsakes/">Whisker &amp; fur keepsakes →</a><a href="../cushion/">Photo cushions →</a></div><div class="dn-family"><strong>For dogs</strong><a href="../starter/">New dog checklist →</a><a href="../harness/">Harness fit →</a><a href="../walk/">Walking kit →</a><a href="../bags/">Poo bag refills →</a><a href="../">Rainwear →</a><a href="../waist/">Belly bands →</a></div><p class="dn-sites">Explore our 15 printable worksheets here on GitHub. Cloudflare has calculators and finders. Visit DiaNook for guides and shopping.</p></nav><!-- /DNSEO --><footer>Changing units clears the card.<a href="../">More measurements</a></footer></main><script>
-const fields=[...document.querySelectorAll('main input')],unit=document.querySelector('main select'),out=document.querySelector('output')
-function update(){
- const [a,b]=fields.map(f=>+f.value)
- const show=x=>unit.value==='cm'?x+' cm / '+(x/2.54).toFixed(2)+' in':x+' in / '+(x*2.54).toFixed(2)+' cm'
- out.textContent=fields.some(f=>!f.validity.valid)?'Enter positive numbers.':!a||!b?'Enter two measurements.':'1. '+show(a)+'\n2. '+show(b)+'\n'+(a===b?'Both readings agree.':'Check tape position and measure again.')
+<section class="sheet"><div class="bar"><h2>What did you measure?</h2><label class="units">Unit <select><option>cm</option><option>in</option></select></label></div><div class="measure-switch" role="group" aria-label="Measurement source">
+<button type="button" data-record="neck" aria-pressed="true"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M14 3c1 9 0 17-9 28m29-28c-1 9 0 17 9 28"/><path d="M13 10c8 4 15 4 22 0l1 7c-7 4-17 4-24 0Z" fill="currentColor" fill-opacity=".13"/><path d="m17 12-.5 3m5-2v3m5-3v3m4.5-4 .5 3"/></svg>Dog’s neck<small></small></button>
+<button type="button" data-record="loop" aria-pressed="false"><svg viewBox="0 0 48 34" aria-hidden="true"><ellipse cx="24" cy="17" rx="20" ry="13"/><ellipse cx="24" cy="17" rx="15" ry="8" stroke-dasharray="3 3"/><path d="M18 24h12v7H18z"/></svg>Inside loop<small></small></button>
+<button type="button" data-record="flat" aria-pressed="false"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 10h8v11H4zm8 2h27l5 4-5 3H12zm-7 14h38M5 24v4m38-4v4M26 16h1m5 0h1m5 0h1"/></svg>Flat strap<small></small></button>
+</div>
+<p id="source-hint">Measure your dog where the collar sits. Take the tape off, then measure the same spot again.</p>
+<small class="measure-note">Switch between measurements to keep each pair separate. Changing units clears all readings.</small>
+<div class="inputs"><label>First reading<input type="text" inputmode="decimal" autocomplete="off" id="reading1" aria-describedby="source-hint"></label><label>Second reading<input type="text" inputmode="decimal" autocomplete="off" id="reading2" aria-describedby="source-hint"></label></div>
+<div class="record"><output aria-live="polite" aria-atomic="true" for="reading1 reading2">Enter two measurements.</output><div class="actions"><button id="clear" type="button">Clear all</button><button type="button" id="print-card">Print card</button></div></div></section>
+<section class="cn-paper" aria-labelledby="cn-print">
+<h2 id="cn-print">Dog collar measurement card</h2>
+<p>Dog ________________________________ &nbsp;&nbsp; Date ___________________</p>
+<table><thead><tr><th>What I measured</th><th>First reading</th><th>Second reading</th></tr></thead>
+<tbody><tr data-row="neck"><th scope="row">Dog’s neck</th><td></td><td></td></tr>
+<tr data-row="loop"><th scope="row">Inside the fastened loop</th><td></td><td></td></tr>
+<tr data-row="flat"><th scope="row">Flat strap, end to end</th><td></td><td></td></tr></tbody></table>
+<p id="paper-neck"></p>
+<h3>At the shop</h3>
+<ol>
+<li>Use the dog’s neck reading with the size chart. Keep the measurements from your old collar for comparison.</li>
+<li>Check the full neck range of each size. If a reading is close to an end of the range, measure again in the chart’s unit.</li>
+<li>Compare band widths separately. A strap 2 cm wide is 20 mm across.</li>
+</ol>
+<p>Where are the lead and ID tag points on this model?</p>
+<div class="cn-rule"></div>
+</section>
+<aside class="read"><div><small>DiaNook · Collar guide</small><h2>Between two sizes?</h2><p>Try your neck measurement in the guide. Compare widths and see which sizes overlap.</p></div><div><a href="https://dianook.com/blogs/news/dog-collar-length-vs-neck-size?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=collar04&amp;utm_content=neck">Compare collars at DiaNook →</a></div></aside><details id="measure" open><summary>Neck size or strap length?</summary><p>Measure around the neck at the collar line. If you use a collar that fits, measure the inside of the fastened loop. An open strap includes the part that overlaps at the buckle.</p><p>Strap width is the distance across the band. A 2 cm band is 20 mm wide.</p></details><p class="dn-extra27"><a href="https://dianook.com/blogs/news/double-d-ring-dog-collar?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=collar04&amp;utm_content=rings">What are the two D-rings on a collar for? →</a></p><div id="dn-example" class="dn-paper"><b>On your printout</b><h2>Compare a collar with the dog</h2><p>Print this page and fill in the spaces by hand.</p><div class="dn-blanks"><span>Collar style and size</span><span>Usable adjustment range</span><span>Band width (mm)</span><span>Buckle or strap notes</span></div></div><!-- DNSEO --><!-- DN field note --><div id="dn-field-note" role="region" aria-labelledby="dn-field-title"><h2 id="dn-field-title">Which number did the shop give you?</h2><p>Write the unit straight after each figure. “38 cm neck, 20 mm strap” is easier to read at the counter than “38 / 20”. If a label says only 45 cm, ask whether that means the full strap, the fastened loop or one end of an adjustment range.</p><p>Take the card with your <a href="../walk/" target="_blank" rel="noopener" referrerpolicy="no-referrer">walking kit worksheet</a> when you shop. Setting up at home as well? Use the same tape to <a href="../bowl/" target="_blank" rel="noopener" referrerpolicy="no-referrer">check your own dishes against a feeding mat</a>.</p></div><!-- /DN field note --><nav class="dn-route" aria-label="Related pet tools"><h2>Before you choose</h2><p>Measure where the collar sits. A collar laid flat includes hardware and can be longer than the neck it fits.</p><p>Record the neck measurement in cm and inches. Keep the old collar length separate to avoid mixing them up.</p><a class="dn-primary" target="_top" href="https://dianook.com/blogs/news/dog-collar-length-vs-neck-size?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=collar04&amp;utm_content=neck">Check collar length →</a><div class="dn-family"><strong>For cats</strong><a href="../bowl/">Cat bowl measuring sheet →</a><a href="../litter/">Litter refill &amp; budget sheet →</a><a href="../scoop/">Litter scoop worksheet →</a><a href="../cat/">New cat checklist →</a></div><div class="dn-family"><strong>For cats and dogs</strong><a href="../brush/">Grooming brushes →</a><a href="../nails/">Nail tools →</a><a href="../keepsakes/">Whisker &amp; fur keepsakes →</a><a href="../cushion/">Photo cushions →</a></div><div class="dn-family"><strong>For dogs</strong><a href="../starter/">New dog checklist →</a><a href="../harness/">Harness fit →</a><a href="../walk/">Walking kit →</a><a href="../bags/">Poo bag refills →</a><a href="../">Rainwear →</a><a href="../waist/">Belly bands →</a></div><p class="dn-sites">Explore our 15 printable worksheets here on GitHub. Cloudflare has calculators and finders. Visit DiaNook for guides and shopping.</p></nav><!-- /DNSEO --><footer>Changing units clears the card.<a href="../">More measurements</a></footer></main><script>
+(()=>{
+const sheet=document.querySelector('.sheet'),fields=[...sheet.querySelectorAll('.inputs input')],unit=sheet.querySelector('.units select'),out=sheet.querySelector('output');
+const buttons=[...sheet.querySelectorAll('[data-record]')],hint=document.getElementById('source-hint'),printButton=document.getElementById('print-card');
+const hints={
+ neck:'Measure your dog where the collar sits. Take the tape off, then measure the same spot again.',
+ loop:'Fasten the old collar at its usual setting. Run the tape around the inside. This measures the loop, which can be larger than your dog’s neck.',
+ flat:'Lay the open collar flat and measure from end to end. The overlap and buckle vary, so you can’t subtract a fixed amount to get a neck size.'
+};
+const records={neck:['',''],loop:['',''],flat:['','']};
+let mode='neck';
+const titles={neck:'Dog’s neck',loop:'Inside loop',flat:'Flat strap'};
+function read(raw){
+ const s=raw.trim();
+ if(!s)return null;
+ if(!/^\d{1,4}(?:[.,]\d{1,4})?$/.test(s))return NaN;
+ const n=Number(s.replace(',','.'));
+ return Number.isFinite(n)&&n>=.01?n:NaN
 }
-fields.forEach(f=>f.oninput=update)
-unit.onchange=document.querySelector('#clear').onclick=()=>{fields.forEach(f=>f.value='');update()}
-window.addEventListener('pageshow',update)
+function show(n){
+ if(unit.value==='cm')return n+' cm / about '+(n/2.54).toFixed(2)+' in';
+ const cm=Number((n*2.54).toFixed(6));
+ return n+' in / '+(Number(cm.toFixed(2))===cm?cm.toFixed(2):String(cm))+' cm'
+}
+function update(){
+ const u=unit.value;
+ let anyError=false;
+ for(const button of buttons){
+  const key=button.dataset.record,pair=records[key].map(read),[x,y]=pair;
+  const bad=pair.some(Number.isNaN),blank=x===null&&y===null,same=x!==null&&x===y;
+  const note=bad?'Check entry':blank?'No readings':x===null||y===null?'One reading':same?x+' '+u:'Check again';
+  button.setAttribute('aria-pressed',String(mode===key));
+  button.querySelector('small').textContent=note;
+  anyError ||= bad;
+  const cells=document.querySelectorAll('[data-row="'+key+'"] td');
+  pair.forEach((v,i)=>{cells[i].textContent=v===null?'':Number.isNaN(v)?'Check entry':v+' '+u});
+  if(key==='neck')document.getElementById('paper-neck').textContent=same?'Neck readings agree. '+show(x)+'. Use the original unit to check the chart.':blank?'Record the neck twice in the same unit. Keep an old collar’s measurements separate.':'Measure the neck twice again before using a chart.';
+  if(mode!==key)continue;
+  hint.textContent=hints[key];
+  fields.forEach((f,i)=>f.setAttribute('aria-invalid',String(Number.isNaN(pair[i]))));
+  const advice=key!=='neck'?'Keep this as a collar measurement. Use the dog’s neck for sizing.':same?'Use the original reading for the size chart. Recheck close calls in the chart’s unit.':'';
+  const message=bad?'Use 0.01 or more with up to four digits on either side of the decimal point.':x===null||y===null?'Enter two measurements in '+(u==='in'?'inches':'centimetres')+'.':'1. '+show(x)+'\n2. '+show(y)+'\n'+(same?'Both readings agree.':'Check tape position and measure again.');
+  out.textContent=titles[key]+'\n'+message+(advice?' '+advice:'');
+  out.toggleAttribute('data-caution',bad||!blank&&!same||key!=='neck');
+ }
+ printButton.disabled=anyError;
+ if(anyError&&!records[mode].map(read).some(Number.isNaN))out.textContent+='\nCheck the marked entry before printing.';
+}
+function choose(key){
+ mode=key;
+ fields.forEach((field,i)=>field.value=records[key][i]);
+ update()
+}
+fields.forEach((field,i)=>field.oninput=()=>{records[mode][i]=field.value;update()});
+buttons.forEach(b=>b.onclick=()=>choose(b.dataset.record));
+unit.onchange=sheet.querySelector('#clear').onclick=()=>{for(const key of Object.keys(records))records[key]=['',''];choose('neck')};
+printButton.onclick=()=>window.print();
+window.addEventListener('pageshow',()=>choose(mode));
+update()
+})();
 </script><script id="dn-return">
 (()=>{if(window.top!==window)return;
  const via=/^#dn-(shopify|github|cloudflare)$/.exec(location.hash)?.[1];
