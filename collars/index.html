@@ -148,8 +148,8 @@ const titles={neck:'Dog’s neck',loop:'Inside loop',flat:'Flat strap'};
 function read(raw){
  const s=raw.trim();
  if(!s)return null;
- if(!/^\d{1,4}(?:[.,]\d{1,4})?$/.test(s))return NaN;
- const n=Number(s.replace(',','.'));
+ if(!/^\d{1,4}(?:[.,，]\d{1,4})?$/.test(s))return NaN;
+ const n=Number(s.replace(/[，,]/g,'.'));
  return Number.isFinite(n)&&n>=.01?n:NaN
 }
 function show(n){

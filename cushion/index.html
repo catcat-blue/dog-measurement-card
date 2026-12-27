@@ -113,10 +113,31 @@ for(const id of ['zoom','x','y'])$(id).oninput=framingChanged;
 const variants=[["Holland Velvet", "10 cm"], ["Holland Velvet", "20 cm"], ["Holland Velvet", "30 cm"], ["Holland Velvet", "35 cm"], ["Holland Velvet", "40 cm"], ["Holland Velvet", "45 cm"], ["Holland Velvet", "50 cm"], ["Holland Velvet", "60 cm"], ["Holland Velvet", "70 cm"], ["Holland Velvet", "80 cm"], ["Short Plush", "10 cm"], ["Short Plush", "20 cm"], ["Short Plush", "30 cm"], ["Short Plush", "35 cm"], ["Short Plush", "40 cm"], ["Short Plush", "45 cm"], ["Short Plush", "50 cm"], ["Short Plush", "60 cm"], ["Short Plush", "70 cm"], ["Short Plush", "80 cm"], ["Crystal Velvet", "10 cm"], ["Crystal Velvet", "20 cm"], ["Crystal Velvet", "30 cm"], ["Crystal Velvet", "35 cm"], ["Crystal Velvet", "40 cm"], ["Crystal Velvet", "45 cm"], ["Crystal Velvet", "50 cm"], ["Crystal Velvet", "60 cm"], ["Crystal Velvet", "70 cm"], ["Crystal Velvet", "80 cm"]];
 function choose(){const v=variants.find(r=>r[0]===$('fabric').value&&r[1]===$('size').value);$('choice').textContent=v?v[0]+' · '+v[1]:'Choose another combination.';}
 for(const [i,id] of ['fabric','size'].entries()){[...new Set(variants.map(v=>v[i]))].forEach(x=>$(id).add(new Option(x,x)));$(id).onchange=choose}
-$('size').value='40 cm';choose();draw()
+
+// dn-gear27 · restore only public fabric and size codes. Never forward files or framing.
+const dnFabrics={hv:'Holland Velvet',sp:'Short Plush',cv:'Crystal Velvet'};
+const dnPhotoPick=/^#dn-(?:(?:shopify|github|cloudflare)-)?photo-(hv|sp|cv)-(10|20|30|35|40|45|50|60|70|80)$/.exec(location.hash);
+const dnPhotoGuide='https://dianook.com/blogs/news/how-to-choose-a-photo-for-a-custom-pet-cushion';
+const dnPhotoLinks=[...document.querySelectorAll('a[href]')].filter(a=>a.origin+a.pathname===dnPhotoGuide);
+function dnSharePick(){
+ const code=Object.keys(dnFabrics).find(k=>dnFabrics[k]===$('fabric').value);
+ const size=$('size').value.split(' ')[0];
+ const pick=code+'-'+size;
+ if(!/^(hv|sp|cv)-(10|20|30|35|40|45|50|60|70|80)$/.test(pick))return;
+ for(const link of dnPhotoLinks)link.hash='dn-photo-'+pick;
+ if(window!==window.parent)window.parent.postMessage({type:'dn-photo-choice',pick},'https://dianook.com')
+}
+for(const id of ['fabric','size'])$(id).addEventListener('change',dnSharePick);
+if(dnPhotoPick){
+ $('fabric').value=dnFabrics[dnPhotoPick[1]];
+ $('size').value=dnPhotoPick[2]+' cm';
+ dnSharePick()
+}else $('size').value='40 cm';
+choose();draw()
+
 </script><script id="dn-return">
 (()=>{if(window.top!==window)return;
- const via=/^#dn-(shopify|github|cloudflare)$/.exec(location.hash)?.[1];
+ const via=/^#dn-(shopify|github|cloudflare)(?:-photo-(hv|sp|cv)-(10|20|30|35|40|45|50|60|70|80))?$/.exec(location.hash)?.[1];
  if(!via)return;
  function adjust(a){
   if(!a?.href)return;

@@ -85,21 +85,43 @@ const $=id=>document.getElementById(id);
 
 const chart=[['S',48,60,37],['M',56,70,48],['L',65,80,50],['XL',77.47,99.06,56]];
 function find(n,inch=false){return chart.filter(([s,a,b])=>inch&&s==='XL'?n>=30.5&&n<=39:n*(inch?2.54:1)>=a&&n*(inch?2.54:1)<=b)}
+let exampleEntry=null
+function finishExample(restore){
+ if(exampleEntry&&restore){
+  $('unit').value=exampleEntry.unit
+  $('chest').value=exampleEntry.reading
+ }
+ exampleEntry=null
+ $('example').textContent='Try 58 cm'
+ $('example').setAttribute('aria-pressed','false')
+}
 function update(){
  $('chest').placeholder=$('unit').value==='1'?'58':'23';
  const k=+$('style').value,n=+$('chest').value,valid=$('chest').validity.valid&&n>0,options=find(n,$('unit').value!=='1');
  $('vest').hidden=!k;$('web').hidden=!!k;
  $('answer').textContent=!valid?($('chest').validity.valid?'Enter a chest measurement or try the example.':'Use a positive chest measurement of at least 0.01 '+($('unit').value==='1'?'cm.':'in.')):!options.length?'No listed size matches. Check the tape position and measure again.':options.map(([s,a,b,f])=>s+'   ·   '+(s==='XL'?'30.5–39 in (77.47–99.06 cm)':a+'–'+b+' cm')+' chest   ·   '+f+' cm front strap').join('\n')+(options.length>1?'\nCompare the front strap with a harness that fits.':'');
+ if(exampleEntry)$('answer').textContent='Example only · 58 cm. Enter your own measurement to check fit.\n'+$('answer').textContent;
  const first=$('one').value.trim(),second=$('two').value.trim();
  $('patch').textContent=first?first+(second?'\n'+second:''):k===1?'IN TRAINING':'SERVICE DOG';
  $('patch').style.fontSize=Math.max(11,Math.min(25,270/Math.max(1,first.length,second.length)))+'px';
  $('count').textContent=second&&!first?'Enter a first line to preview both lines.':first.length+'/20 · '+second.length+'/30';
  
 }
-$('style').onchange=()=>{;update()};$('unit').onchange=()=>{$('chest').value='';update()};
-$('example').onclick=()=>{$('unit').value='1';$('chest').value='58';update()};
-for(const id of ['chest','one','two','pack'])$(id).oninput=update;
-$('clear').onclick=()=>{for(const id of ['chest','one','two'])$(id).value='';$('unit').selectedIndex=$('style').selectedIndex=$('pack').selectedIndex=0;;update()};
+$('style').onchange=()=>{finishExample(true);;update()};$('unit').onchange=()=>{finishExample(false);$('chest').value='';update()};
+$('example').setAttribute('aria-pressed','false')
+$('example').onclick=()=>{
+ if(exampleEntry)finishExample(true)
+ else {
+  exampleEntry={unit:$('unit').value,reading:$('chest').value}
+  $('unit').value='1';$('chest').value='58'
+  $('example').textContent='Back to my entry'
+  $('example').setAttribute('aria-pressed','true')
+ }
+ update()
+};
+$('chest').oninput=()=>{finishExample(false);update()}
+for(const id of ['one','two','pack'])$(id).oninput=update;
+$('clear').onclick=()=>{finishExample(false);for(const id of ['chest','one','two'])$(id).value='';$('unit').selectedIndex=$('style').selectedIndex=$('pack').selectedIndex=0;;update()};
 update()
 </script><script id="dn-return">
 (()=>{if(window.top!==window)return;
@@ -120,4 +142,67 @@ update()
   else for(const el of r.addedNodes)if(el.nodeType===1){if(el.matches('a'))adjust(el);el.querySelectorAll('a[href]').forEach(adjust)}
  }}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 })();
-</script></body></html>
+</script><script id="dn-length27">
+(()=>{
+ const selector='#chest',bad=new WeakSet(),pending=new WeakSet()
+ const field=n=>n instanceof HTMLInputElement&&n.type==='number'&&n.matches(selector)
+ function clear(n){
+  if(bad.delete(n))n.setCustomValidity('')
+  pending.delete(n)
+ }
+ function invalidate(n){
+  n.value=''
+  n.setCustomValidity('Use one decimal point or comma. No units. Press Backspace to start again.')
+  bad.add(n)
+  n.dispatchEvent(new Event('input',{bubbles:true}))
+  n.reportValidity()
+ }
+ document.addEventListener('blur',e=>{if(field(e.target))clear(e.target)},true)
+ document.addEventListener('keydown',e=>{
+  if(field(e.target)&&['Backspace','Delete','Escape'].includes(e.key))clear(e.target)
+ },true)
+ // Treat a paste as one complete reading. Read only the text already delivered to this measurement input.
+ document.addEventListener('paste',e=>{
+  const n=e.target
+  if(!field(n)||!e.cancelable||!e.clipboardData)return
+  const raw=e.clipboardData.getData('text/plain')
+  if(!raw)return
+  e.preventDefault()
+  clear(n)
+  const text=raw.trim().replace(/[，,]/g,'.')
+  if(!/^(?:[0-9]+(?:[.][0-9]+)?|[.][0-9]+)$/.test(text)){invalidate(n);return}
+  n.value=text
+  n.dispatchEvent(new Event('input',{bubbles:true}))
+ },true)
+ document.addEventListener('beforeinput',e=>{
+  const n=e.target
+  if(!field(n)||!e.cancelable||e.isComposing)return
+  if(e.inputType.startsWith('delete')){clear(n);return}
+  const raw=e.data
+  if(raw===null)return
+  if(bad.has(n)){
+   if(raw.length>1||e.inputType==='insertFromPaste')clear(n)
+   else{e.preventDefault();n.reportValidity();return}
+  }
+  if(/^[0-9]+$/.test(raw)){pending.delete(n);return}
+  const text=raw.trim().replace(/[，,]/g,'.')
+  if(!text||!/^(?:[0-9]*[.])?[0-9]*$/.test(text)||
+     (text==='.'&&(n.value.includes('.')||pending.has(n)))){
+   e.preventDefault();invalidate(n);return
+  }
+  if(text.endsWith('.'))pending.add(n)
+  if(text===raw)return
+  e.preventDefault()
+  if(text.length>1&&!text.endsWith('.')){
+   n.value=text
+   n.dispatchEvent(new Event('input',{bubbles:true}))
+   return
+  }
+  // A number field hides its caret and suppresses a trailing dot in .value.
+  // Native insertion preserves the selected range and undo stack. Fail closed if unavailable.
+  try{if(document.execCommand('insertText',false,text))return}catch{}
+  invalidate(n)
+ },true)
+})()
+</script>
+</body></html>

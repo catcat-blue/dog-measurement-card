@@ -90,7 +90,7 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 <g fill="#e98861" stroke="none"><circle cx="48" cy="173" r="8"/><circle cx="257" cy="164" r="9"/></g></svg></div>
 
 
-<section class="sheet"><div class="bar"><h2>Waist check</h2><label class="units">Unit <select><option>cm</option><option>in</option></select></label></div><div class="inputs"><label>First reading<input type="number" inputmode="decimal" min="0.01" step="any"></label><label>Second reading<input type="number" inputmode="decimal" min="0.01" step="any"></label></div>
+<section class="sheet"><div class="bar"><h2>Waist check</h2><label class="units">Unit <select aria-describedby="dn-unit-note27"><option>cm</option><option>in</option></select></label></div><small id="dn-unit-note27" class="units" style="margin:5px 0 10px">Changing units clears the readings. Enter decimals without exponents.</small><div class="inputs"><label>First reading<input type="number" inputmode="decimal" min="0.01" step="any"></label><label>Second reading<input type="number" inputmode="decimal" min="0.01" step="any"></label></div>
 <div class="record"><output aria-live="polite">Enter two measurements.</output><div class="actions"><button id="clear">Clear</button><button onclick="window.print()">Print card</button></div></div></section>
 <!-- DN wash jump -->
 <a id="wd-jump" href="#wash-day">Skip to the wash day card ↓</a>
@@ -123,7 +123,7 @@ const fields=[...document.querySelectorAll('main input')],unit=document.querySel
 function update(){
  const [a,b]=fields.map(f=>+f.value)
  const show=x=>unit.value==='cm'?x+' cm / '+(x/2.54).toFixed(2)+' in':x+' in / '+(x*2.54).toFixed(2)+' cm'
- out.textContent=fields.some(f=>!f.validity.valid)?'Enter positive numbers.':!a||!b?'Enter two measurements.':'1. '+show(a)+'\n2. '+show(b)+'\n'+(a===b?'Both readings agree.':'Check tape position and measure again.')
+ out.textContent=fields.some(f=>!f.validity.valid||/[eE]/.test(f.value)||!Number.isSafeInteger(Math.trunc(Number(f.value)*2.54)))?'Enter positive numbers in decimal form.':!a||!b?'Enter two measurements.':'1. '+show(a)+'\n2. '+show(b)+'\n'+(a===b?'Both readings agree.':'Check tape position and measure again.')
 }
 fields.forEach(f=>f.oninput=update)
 unit.onchange=document.querySelector('#clear').onclick=()=>{fields.forEach(f=>f.value='');update()}
@@ -177,4 +177,67 @@ window.addEventListener('pageshow',update)
   }
 })()
 </script>
-<!-- /DN wash scripts --></body></html>
+<!-- /DN wash scripts --><script id="dn-length27">
+(()=>{
+ const selector='.sheet .inputs input',bad=new WeakSet(),pending=new WeakSet()
+ const field=n=>n instanceof HTMLInputElement&&n.type==='number'&&n.matches(selector)
+ function clear(n){
+  if(bad.delete(n))n.setCustomValidity('')
+  pending.delete(n)
+ }
+ function invalidate(n){
+  n.value=''
+  n.setCustomValidity('Use one decimal point or comma. No units. Press Backspace to start again.')
+  bad.add(n)
+  n.dispatchEvent(new Event('input',{bubbles:true}))
+  n.reportValidity()
+ }
+ document.addEventListener('blur',e=>{if(field(e.target))clear(e.target)},true)
+ document.addEventListener('keydown',e=>{
+  if(field(e.target)&&['Backspace','Delete','Escape'].includes(e.key))clear(e.target)
+ },true)
+ // Treat a paste as one complete reading. Read only the text already delivered to this measurement input.
+ document.addEventListener('paste',e=>{
+  const n=e.target
+  if(!field(n)||!e.cancelable||!e.clipboardData)return
+  const raw=e.clipboardData.getData('text/plain')
+  if(!raw)return
+  e.preventDefault()
+  clear(n)
+  const text=raw.trim().replace(/[，,]/g,'.')
+  if(!/^(?:[0-9]+(?:[.][0-9]+)?|[.][0-9]+)$/.test(text)){invalidate(n);return}
+  n.value=text
+  n.dispatchEvent(new Event('input',{bubbles:true}))
+ },true)
+ document.addEventListener('beforeinput',e=>{
+  const n=e.target
+  if(!field(n)||!e.cancelable||e.isComposing)return
+  if(e.inputType.startsWith('delete')){clear(n);return}
+  const raw=e.data
+  if(raw===null)return
+  if(bad.has(n)){
+   if(raw.length>1||e.inputType==='insertFromPaste')clear(n)
+   else{e.preventDefault();n.reportValidity();return}
+  }
+  if(/^[0-9]+$/.test(raw)){pending.delete(n);return}
+  const text=raw.trim().replace(/[，,]/g,'.')
+  if(!text||!/^(?:[0-9]*[.])?[0-9]*$/.test(text)||
+     (text==='.'&&(n.value.includes('.')||pending.has(n)))){
+   e.preventDefault();invalidate(n);return
+  }
+  if(text.endsWith('.'))pending.add(n)
+  if(text===raw)return
+  e.preventDefault()
+  if(text.length>1&&!text.endsWith('.')){
+   n.value=text
+   n.dispatchEvent(new Event('input',{bubbles:true}))
+   return
+  }
+  // A number field hides its caret and suppresses a trailing dot in .value.
+  // Native insertion preserves the selected range and undo stack. Fail closed if unavailable.
+  try{if(document.execCommand('insertText',false,text))return}catch{}
+  invalidate(n)
+ },true)
+})()
+</script>
+</body></html>

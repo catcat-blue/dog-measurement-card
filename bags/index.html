@@ -51,7 +51,7 @@
 <label>Start date<input type="date" id="start" min="2000-01-01" max="2099-12-31" required></label>
 <label>Order ahead (days)<input id="buffer" type="number" min="0" max="90" value="7" required></label></div>
 <small>Allow time for delivery. Seven days is an editable reminder interval, not a shipping estimate. Use whole numbers.</small>
-<button id="example">Try a busy week</button><button class="alt" id="reset">Reset</button></section></div>
+<button id="example">Try six bags a day</button><button class="alt" id="reset">Reset</button></section></div>
 <aside aria-live="polite"><h2>My refill plan</h2><strong id="days"></strong><p id="due"></p><p id="remind"></p><p id="usage"></p><p id="brief"></p><p id="total"></p>
 <a class="go" target="_top" id="open" href="https://dianook.com/blogs/news/dog-poo-bag-holders-pouch-or-dispenser?utm_source=github&utm_medium=referral&utm_campaign=bags08&utm_content=plan">Compare holders with my plan →</a><button class="alt" id="print">Print plan</button></aside></div>
 <section id="options"><h2>Before you head out</h2><div id="cards"></div><small id="note"></small></section>
@@ -78,11 +78,11 @@ function render(){
  const {full,span,need,short,packs,rate,due,order,end,spare}=calc(w,u,s,m,date,b)
  const past=date<today,base=new Date(date+'T00:00:00Z')
  $('days').textContent=full+' full day'+(full===1?'':'s')+(date===today?' left':' from '+fmt(base))
- $('strip').textContent=past?'Earlier plan · Check today’s stock':full+(date===today?' days left · ':' days from '+fmt(base)+' · ')+(short?short+' bags short':'Enough bags')
+ $('strip').textContent=past?'Earlier plan · Check today’s stock':full+(full===1?' day':' days')+(date===today?' left · ':' from '+fmt(base)+' · ')+(short?short+(short===1?' bag short':' bags short'):'Enough bags')
  $('due').textContent='First day short of bags · '+fmt(due)
  $('remind').textContent=past?'Earlier estimate. Count your bags again and use today’s date before ordering.':short?'Order reminder · '+(iso(order)<=today?'Now':fmt(order)):'Your supply covers this plan. No top-up needed.'
  $('usage').textContent=rate+' per day × '+span+' days = '+need+' bags through '+fmt(new Date(+end-day))+'. Starting stock · '+s+'.'
- $('brief').textContent=short?short+(short===1?' more bag needed. ':' more bags needed. ')+packs+' × 150-bag set'+(packs===1?'':'s')+' would leave '+spare+' spare.':spare+' bags left at the end.'
+ $('brief').textContent=short?short+(short===1?' more bag needed. ':' more bags needed. ')+packs+' × 150-bag set'+(packs===1?'':'s')+' would leave '+spare+' spare.':spare+(spare===1?' bag left at the end.':' bags left at the end.')
  $('total').textContent=past?'Update the start date and bag count for a current top-up.':git?'Pack one spare roll before a longer walk.':packs?'Green sets · '+money(packs*data[0].vs[0][2])+' before shipping. Select quantity '+packs+' on the product page. Each set includes a dispenser.':'Estimated top-up · A$0.00'
  const params=new URLSearchParams(fields.map(k=>[k,k==='start'?$(k).value:String($(k).valueAsNumber)]))
  $('open').href='https://dianook.com/blogs/news/dog-poo-bag-holders-pouch-or-dispenser?utm_source=github&utm_medium=referral&utm_campaign=bags08&utm_content=plan&'+params+'#bag-plan'

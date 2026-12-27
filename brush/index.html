@@ -35,7 +35,15 @@
 #dn-field-note a:focus-visible{outline:3px solid #9d451d;outline-offset:3px;border-radius:3px}
 .embed #dn-field-note,.dn-embedded #dn-field-note{display:none!important}
 @media print{#dn-field-note{display:none!important}}
-</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"></head><body><main><header><img src="https://cdn.shopify.com/s/files/1/0855/9824/0877/files/07_15118e52-bead-4a8f-bc4c-afa90d0d19c2.png?v=1795764357&width=270" alt="Cat-shaped brush"><a href="../">DiaNook · Coat care</a><h1>Printable pet brushing log and brush quiz</h1><p>Dry pins or a fine mist? Start with what your pet will tolerate.</p></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
+</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"><style id="dn-gear27-log">
+#records .dn-log-copy{display:none}
+@media print{
+ #records .entry{display:none}
+ #records .dn-log-copy{display:grid;grid-template-columns:1.2em 7.75em 9em minmax(0,1fr);gap:7px;min-height:34px;align-items:center;break-inside:avoid;padding:5px 0;border-bottom:1px solid #aab6a8;font:12px/1.3 Arial,sans-serif;color:#182e26}
+ #records .dn-log-copy span{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+ #records .dn-log-copy span:first-child{font-weight:bold}
+}
+</style></head><body><main><header><img src="https://cdn.shopify.com/s/files/1/0855/9824/0877/files/07_15118e52-bead-4a8f-bc4c-afa90d0d19c2.png?v=1795764357&width=270" alt="Cat-shaped brush"><a href="../">DiaNook · Coat care</a><h1>Printable pet brushing log and brush quiz</h1><p>Dry pins or a fine mist? Start with what your pet will tolerate.</p></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div id="quiz"><section><h2>Meet your brushing buddy</h2>
 <label>Pet<select id="pet"><option value="cat">Cat</option><option value="dog">Dog</option></select></label>
 <label>Coat<select id="coat"><option value="short">Short or smooth</option><option value="long">Medium or long</option><option value="dense">Dense, double or curly</option><option value="unsure">Not sure</option></select></label>
@@ -77,7 +85,38 @@ for(let i=1;i<=7;i++){
  $('records').append(row)
 }
 $('print').onclick=()=>window.print()
-load(fields.map(k=>q.get(k)))
+
+// Printed form controls can lose the last words of a long note. Use wrapping text for print.
+{
+ const journal=[]
+ for(const row of $('records').querySelectorAll('.entry')){
+  const [date,response,note]=row.querySelectorAll('input,select')
+  const copy=document.createElement('div');copy.className='dn-log-copy';copy.setAttribute('aria-hidden','true')
+  const cells=[...Array(4)].map(()=>copy.appendChild(document.createElement('span')))
+  cells[0].textContent=row.querySelector('b').textContent
+  row.after(copy)
+  const update=()=>{
+   cells[1].textContent=date.value?date.value.split('-').reverse().join('/'):'Date'
+   cells[2].textContent=response.value
+   cells[3].textContent=note.value||'Brush and notes'
+  }
+  for(const event of ['input','change'])row.addEventListener(event,update)
+  journal.push(update);update()
+ }
+ window.addEventListener('beforeprint',()=>journal.forEach(fn=>fn()))
+}
+
+// dn-gear27 · refresh a full-size tool using only the five public quiz choices.
+const dnBrushPick=/^#dn-(?:shopify|github|cloudflare)-brush-(cat|dog)\.(short|long|dense|unsure)\.(loose|fly|mats)\.(no|yes)\.(release|round|soft)$/.exec(location.hash);
+function dnBrushChanged(){
+ if(!src||window===window.parent)return;
+ const pick=fields.map(k=>$(k).value).join('.');
+ if(/^(cat|dog)\.(short|long|dense|unsure)\.(loose|fly|mats)\.(no|yes)\.(release|round|soft)$/.test(pick))window.parent.postMessage({type:'dn-brush-choice',pick},'https://dianook.com')
+}
+for(const id of [...fields,'try','reset'])$(id).addEventListener(fields.includes(id)?'change':'click',dnBrushChanged)
+load(dnBrushPick?dnBrushPick.slice(1):fields.map(k=>q.get(k)))
+dnBrushChanged()
+
 </script><script id="dn-guide-state">
 (()=>{
  if(document.body.classList.contains('embed'))return;
@@ -88,12 +127,12 @@ load(fields.map(k=>q.get(k)))
    (['utm_source','utm_medium','utm_campaign'].every(k=>url.searchParams.get(k)===original.searchParams.get(k)) ||
     (windowVia() && (url.searchParams.get('utm_campaign')===original.searchParams.get('utm_campaign')||!url.searchParams.has('utm_campaign'))));
  }
- function windowVia(){return typeof location!=='undefined'&&/^#dn-(shopify|github|cloudflare)$/.test(location.hash)}
+ function windowVia(){return typeof location!=='undefined'&&/^#dn-(shopify|github|cloudflare)(?:-brush-(cat|dog)\.(short|long|dense|unsure)\.(loose|fly|mats)\.(no|yes)\.(release|round|soft))?$/.test(location.hash)}
  const links=Array.from(document.querySelectorAll('a[href^="https://dianook.com/"]'))
   .filter(a=>a!==result&&sameGuide(new URL(a.href))).map(a=>[a,a.href]);
  function sync(){
   const current=new URL(result.href);
-  const ready=!result.hidden&&sameGuide(current)&&fields.every(k=>current.searchParams.has(k));
+  const ready=(!result.hidden||current.searchParams.get('need')==='mats')&&sameGuide(current)&&fields.every(k=>current.searchParams.has(k));
   for(const [link,base] of links){
    const target=new URL(base);
    if(ready){
@@ -108,7 +147,7 @@ load(fields.map(k=>q.get(k)))
 })();
 </script><script id="dn-return">
 (()=>{if(window.top!==window)return;
- const via=/^#dn-(shopify|github|cloudflare)$/.exec(location.hash)?.[1];
+ const via=/^#dn-(shopify|github|cloudflare)(?:-brush-(cat|dog)\.(short|long|dense|unsure)\.(loose|fly|mats)\.(no|yes)\.(release|round|soft))?$/.exec(location.hash)?.[1];
  if(!via)return;
  function adjust(a){
   if(!a?.href)return;

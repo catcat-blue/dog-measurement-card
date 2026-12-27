@@ -15,6 +15,8 @@ button,.go{display:inline-flex;align-items:center;justify-content:center;cursor:
 :focus-visible{outline:3px solid #a74a21;outline-offset:3px}label{font-size:15px;font-weight:650}input,select{font-size:16px;width:100%;font-weight:400}
 .limit{width:180px}.limit input{margin-top:5px}.headrow>div{flex:1;min-width:min(100%,220px)}
 progress{width:100%;display:block;height:10px;margin:10px 0}small{font-size:14px;display:block;color:var(--muted)}#demoNote,.alert,.over{color:var(--brick);font-weight:650}
+#draft button:disabled{opacity:.65;cursor:default}#groups input[aria-invalid=true],#budget[aria-invalid=true]{border:2px solid var(--brick)}
+#groups .pick[aria-disabled=true] em{color:var(--brick);font-weight:600;text-decoration:none}
 .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);align-items:start;gap:18px;margin:18px 0}.group+.group{margin-top:16px}
 .group h2{display:flex;gap:10px;align-items:center}.group h2 span{font:700 14px system-ui;color:var(--pine);background:#dcebdc;padding:8px;border-radius:13px}.group:nth-child(2) h2 span{background:#ffe4cb}.group:nth-child(3) h2 span{background:#e8e1f4}
 .item{padding:17px 0;border-bottom:1px solid #e7e8de}.item:last-child{border:none;padding-bottom:0}.choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(162px,42%);gap:10px;align-items:center}
@@ -65,22 +67,59 @@ footer{margin:20px 2px 4px;color:#53665d;font-size:14px}footer strong{color:var(
 #dn-field-note a:focus-visible{outline:3px solid #9d451d;outline-offset:3px;border-radius:3px}
 .embed #dn-field-note,.dn-embedded #dn-field-note{display:none!important}
 @media print{#dn-field-note{display:none!important}}
-</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"></head>
+</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"><noscript><style id="dn-hand-style">
+/* Browser printing and a readable blank sheet when scripting is disabled. */
+body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px solid #c9d9cc;border-radius:20px;padding:clamp(13px,3vw,24px);margin:14px auto;max-width:48rem;overflow-wrap:anywhere;font:16px/1.45 system-ui,sans-serif}
+#dn-hand27 h2{font:600 clamp(24px,4vw,31px)/1.2 Georgia,serif;letter-spacing:normal;margin:0 0 .45em}
+#dn-hand27 h3{font:700 17px/1.25 system-ui,sans-serif;margin:1.15em 0 .32em;color:inherit}
+#dn-hand27 p{margin:8px 0;font-size:inherit;line-height:inherit;max-width:none}
+#dn-hand27 .hand-intro{padding:12px 14px;border-radius:14px;background:#f7ecd8;color:#603710}
+#dn-hand27 .hand-intro p{margin:4px 0}
+#dn-hand27 .hand-top{color:#526757;letter-spacing:.09em;font-size:12px;margin:18px 0 6px;font-weight:700;text-transform:uppercase}
+#dn-hand27 .hand-line{padding:8px 0 13px;border-bottom:1px solid #91a99c}
+#dn-hand27 table{width:100%;table-layout:fixed;border-collapse:collapse;font:14px/1.35 system-ui,sans-serif;color:inherit}
+#dn-hand27 th,#dn-hand27 td{border:1px solid #b1c5b7;padding:7px 5px;vertical-align:middle;text-align:left;font:inherit}
+#dn-hand27 thead th{font-weight:700;background:#edf4ea}
+#dn-hand27 .hand-list th:first-child{width:47%}
+#dn-hand27 .hand-grid tbody td{height:2rem}
+@media screen and (max-width:390px){#dn-hand27 .hand-grid th{font-size:13px;padding-inline:2px}#dn-hand27 .hand-grid th:first-child{width:24%}}
+#dn-hand27 .hand-fine{margin:16px 0 0;font-size:14px;color:#4b5e51}
+#dn-hand27 .hand-ruler{height:4mm;box-sizing:border-box;width:50mm;border:1px solid #264238;border-top:none;margin:8px 0}
+#dn-hand27 .hand-cut{box-sizing:border-box;border:1px dashed #264238;max-width:100%;aspect-ratio:125 / 110;width:125mm;margin:12px auto;display:grid;place-content:center;text-align:center;font:600 17px/1.4 Georgia,serif}
+#dn-hand27 .hand-cut span{display:block;font:14px/1.4 system-ui,sans-serif}
+@media screen{main>.card,main>.grid,main>.mini,header a[href="#budgetBox"]{display:none!important}}
+@page{size:A4;margin:13mm}
+@media print{
+ body main>:not(#dn-hand27),body main #paper,body main #dn-hand27 .hand-intro{display:none!important}
+ body main #dn-hand27{display:block!important;box-sizing:border-box;margin:0;padding:0;max-width:none;background:white;border:0;border-radius:0;color:#142c25;font:11pt/1.35 Arial,sans-serif}
+ #dn-hand27 h2{font:600 21pt/1.2 Georgia,serif;margin:0 0 3mm}
+ #dn-hand27 h3{font:700 12pt/1.3 Arial,sans-serif;margin:4mm 0 1.4mm}
+ #dn-hand27 p{margin:2mm 0}
+ #dn-hand27 .hand-line{padding:2mm 0 3mm;border-bottom:1px solid #758a80}
+ #dn-hand27 .hand-top{font-size:9pt;margin:0 0 2mm}
+ #dn-hand27 .hand-fine{font-size:9pt;margin:4mm 0}
+ #dn-hand27 table{font:10.5pt/1.3 Arial,sans-serif}
+ #dn-hand27 th,#dn-hand27 td{padding:2.4mm 2mm;border-color:#8b9c90}
+ #dn-hand27 .hand-grid tbody td{height:11mm}
+ #dn-hand27 .hand-cut{height:110mm;width:125mm;max-width:none;margin:5mm auto}
+ #dn-hand27 .hand-ruler{margin:2mm 0}
+}
+</style></noscript></head>
 <body><main>
 <header><b>DiaNook <span aria-hidden="true">·</span> Paw Notes</b><a href="#budgetBox">My budget ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><span aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</span></nav>
 <div class="hero"><div><div class="eyebrow">Australia · One-off supplies</div><h1>Printable new dog checklist and budget sheet</h1><p>Print a blank shopping list or fill it in first. Tick off the supplies you have, compare prices and take a copy on your first shopping trip.</p></div>
 <svg viewBox="0 0 220 200" aria-hidden="true"><ellipse cx="109" cy="174" rx="92" ry="11" fill="#e6be90"/><circle cx="112" cy="87" r="83" fill="#ffefd5"/><g stroke="#563928" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M62 131Q52 103 74 92L147 94Q164 100 160 142L150 168H69Z" fill="#d99252"/><path d="M62 112Q111 134 156 112L154 127Q105 145 62 126Z" fill="#438167"/><circle cx="110" cy="139" r="10" fill="#f6c050"/><path d="M48 81Q47 21 108 20Q171 20 170 79Q181 120 109 121Q43 119 48 81Z" fill="#dc9b57"/><path d="M88 23Q112 17 124 24Q114 52 132 66Q159 82 142 106Q104 135 76 104Q59 75 90 64Q106 53 88 23" fill="#fff5de" stroke="none"/><path d="M69 33Q44 14 25 53T35 105Q52 114 59 80Z M151 32Q178 14 195 53T185 105Q168 114 161 80Z" fill="#904c30"/><g fill="#4d3324"><circle cx="79" cy="63" r="5"/><circle cx="141" cy="63" r="5"/><path d="M98 78Q109 72 122 78Q118 90 110 90T98 78"/></g><path d="M110 90Q100 102 89 93M110 90Q120 102 131 93" fill="none"/><path d="M103 98Q110 120 119 98" fill="#e88076" stroke-width="2"/><path d="M47 171Q44 142 66 145T90 171Z M132 171Q129 142 152 145T175 171Z" fill="#ffedd0"/><path d="M18 129Q4 104 33 119Q55 104 49 127L36 144Z" stroke="none" fill="#d76543"/></g></svg></div>
 <div class="card"><div class="headrow"><div><h2>What do you already have?</h2><p>Go down the list with the person bringing your dog home. Mark what’s covered and leave the rest to price.</p></div><label class="limit">Budget (AUD, optional)<input id="budget" type="number" min="0" max="100000" step=".01" inputmode="decimal" placeholder="e.g. 200"></label></div>
 <div class="actions"><button id="sample" class="primary">Try a sample list</button><button id="reset">Clear list</button><button id="blank">Print blank sheet</button></div>
-<p id="demoNote" hidden>Sample only. Replace the example prices and sizes with your own before shopping.</p>
-<div class="actions" id="draft"><button type="button" id="save">Save on this device</button><button type="button" id="resume" hidden>Load saved list</button><button type="button" id="forget" hidden>Delete saved list</button></div>
+<p id="demoNote" hidden>Sample list. Check each price, size and choice before using it as your own. Your saved copy stays unchanged.</p>
+<div class="actions" id="draft"><button type="button" class="primary" id="fixList" hidden>Check amount</button><button type="button" class="primary" id="confirmList" hidden>Use these as my choices</button><button type="button" id="save">Save on this device</button><button type="button" id="resume" hidden>Load saved list</button><button type="button" id="forget" hidden>Delete saved list</button></div>
 <small role="status" id="savedNote">Optional. Save a copy in this browser on this site only. Anyone using it can see your list.</small>
 <progress id="progress" value="0" max="13" aria-label="Items reviewed"></progress><small id="review"></small><a id="quickSum" href="#budgetBox" hidden>View budget ↓</a></div>
-<noscript>Enable JavaScript to calculate a budget. You can still use the guides below.</noscript>
+<noscript id="dn-hand27"><div class="hand-intro"><p><strong>Print the blank sheet</strong></p><p>Open your browser menu and choose Print, or press Ctrl + P on Windows or Command + P on Mac. Select A4 and Actual size. Choose Save as PDF to keep a copy.</p><p>JavaScript is off. Use the sheet by hand or enable JavaScript for interactive results.</p></div><p class="hand-top">DiaNook · Paw Notes</p><h2>New dog shopping list</h2><p>Tick what you have. Write the cost of anything you still need in Australian dollars. Leave unknown prices blank and mark items that can wait.</p><p class="hand-line">Dog ____________________　Collection date _______________</p><p>Check whether your harness comes with a lead before adding the cost of a separate one.</p><table class="hand-list"><thead><tr><th scope="col">Ready at home</th><th scope="col">Notes</th><th scope="col">AUD</th></tr></thead><tbody><tr><th scope="row">□ First supply of food</th><td></td><td></td></tr><tr><th scope="row">□ Water bowl</th><td></td><td></td></tr><tr><th scope="row">□ Food bowl</th><td></td><td></td></tr><tr><th scope="row">□ Bed or blanket</th><td></td><td></td></tr><tr><th scope="row">□ First toy</th><td></td><td></td></tr></tbody></table><table class="hand-list"><thead><tr><th scope="col">First walks</th><th scope="col">Notes</th><th scope="col">AUD</th></tr></thead><tbody><tr><th scope="row">□ Collar</th><td></td><td></td></tr><tr><th scope="row">□ ID tag</th><td></td><td></td></tr><tr><th scope="row">□ Harness</th><td></td><td></td></tr><tr><th scope="row">□ Lead</th><td></td><td></td></tr><tr><th scope="row">□ Poo bags</th><td></td><td></td></tr></tbody></table><table class="hand-list"><thead><tr><th scope="col">Optional extras</th><th scope="col">Notes</th><th scope="col">AUD</th></tr></thead><tbody><tr><th scope="row">□ Rain cape</th><td></td><td></td></tr><tr><th scope="row">□ Brush</th><td></td><td></td></tr><tr><th scope="row">□ Nail file</th><td></td><td></td></tr></tbody></table><p class="hand-line">Budget A$ ______　　 Items A$ ______　　 Delivery A$ ______</p><p class="hand-line">Money left or extra needed A$ ______　　 Still to price ______</p><p class="hand-fine">DiaNook · dianook.com/pages/new-dog-checklist-australia</p></noscript>
 <div class="grid"><div id="groups"></div>
 <aside id="budgetBox" tabindex="-1"><h2>My starter budget</h2><div role="status" aria-live="polite"><strong id="total">—</strong><dl><div><dt>DiaNook items</dt><dd id="store">—</dd></div><div><dt>My estimates</dt><dd id="own">—</dd></div><div><dt>Still to price</dt><dd id="count">—</dd></div></dl>
 <p id="remaining"></p><small id="todo"></small></div>
-<div class="out"><a class="go" target="_top" id="open" href="https://dianook.com/pages/new-dog-checklist-australia?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=starter11&amp;utm_content=guide#starter-plan">Take my list to DiaNook →</a><small id="transfer">Opens your choices and budget on DiaNook. No sign-in needed.</small></div>
+<div class="out"><a class="go" target="_top" id="open" href="https://dianook.com/pages/new-dog-checklist-australia?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=starter11&amp;utm_content=guide#starter-plan">Review on DiaNook →</a><small id="transfer">Opens your choices and budget on DiaNook. No sign-in needed.</small></div>
 <button id="print">Print my list / Save PDF</button>
 <small>AUD prices checked 26 Dec 2026. One of each selected item. Excludes delivery, discounts, registration, vet care and ongoing costs. Check fit, stock and the final price before ordering.</small>
 <details><summary>Items in this subtotal</summary><ul id="list"></ul></details>
@@ -138,8 +177,18 @@ function draftActions(note){
 function unavailable(){
  $('savedNote').textContent='Saving is unavailable in this browser. Print your list to keep a copy instead.';
 }
+$('confirmList').onclick=()=>{
+ if(!isSample()||!current)return;
+ $('demoNote').hidden=true;
+ render();
+ $('save').focus()
+};
+$('fixList').onclick=()=>{
+ const next=document.querySelector('#budget[aria-invalid=true],#groups input[aria-invalid=true]');
+ if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'center'})}
+};
 $('save').onclick=()=>{
- if(!current)return;
+ if(!current||isSample())return;
  try{localStorage.setItem(draftKey,current);draft=current;draftActions('Saved in this browser on this site only. Save again after changes. Anyone using this browser may see the copy.')}catch{unavailable()}
 };
 $('resume').onclick=()=>{
@@ -251,7 +300,9 @@ function render(){
   const unresolved=st==='u'||((st==='m'||st==='d')&&amount===null);
   if(unresolved)pending.push(r.title);
   else reviewed++;
-  if(st==='m'){bad=bad||!r.estimate.validity.valid||(r.estimate.value!==''&&amount===null);est+=amount??0}
+  const invalidPrice=st==='m'&&(!r.estimate.validity.valid||(r.estimate.value!==''&&amount===null));
+  r.estimate.setAttribute('aria-invalid',String(invalidPrice));
+  if(st==='m'){bad=bad||invalidPrice;est+=amount??0}
   if(v)subtotal+=v.price;
   if(amount!==null)list.push(element('li',r.title+' · '+money(amount)));
   const desc=v?short(v):unresolved?'To price':statuses[st];
@@ -275,7 +326,15 @@ function render(){
  }
  $('transfer').textContent=invalid?'Check the amounts above before taking your list to DiaNook.':'Your choices and amounts are included in the link. Anyone with the link can read them.';
  current=invalid?'':state;
- $('save').disabled=invalid;
+ $('budget').setAttribute('aria-invalid',String(badCap));
+ $('fixList').hidden=!invalid;
+ if(invalid){
+  const item=rows.find(r=>r.estimate.getAttribute('aria-invalid')==='true');
+  $('fixList').textContent=badCap?'Check budget amount':'Check price · '+(item?.title||'My estimate');
+ }
+ $('confirmList').hidden=!isSample();
+ $('confirmList').disabled=invalid||!isSample();
+ $('save').disabled=invalid||isSample();
  $('print').disabled=invalid;
  paper(details,total,cap,pending.length);
 

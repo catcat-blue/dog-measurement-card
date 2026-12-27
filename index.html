@@ -33,7 +33,7 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 .dn-route .dn-family a:is(:hover,:focus-visible){background:#e0eddc;border-color:#7b9d83}
 @media(max-width:500px){.dn-pets>:is(a,span){flex:1;min-width:0;padding:6px 3px;font-size:13px;gap:4px}.dn-pets svg{width:20px;height:20px}}
 .embed .dn-pets,.dn-embedded .dn-pets{display:none!important}
-@media print{.dn-pets{display:none!important}}
+@media print{.dn-pets{display:none!important}main>p:has(>a:only-child){display:none!important}}
 </style><style id="dn-field-note-css">
 #dn-field-note{display:block;box-sizing:border-box;min-width:0;margin:24px 0 18px;padding:clamp(16px,3vw,28px);background:#fff8eb;color:#3c352e;border:1px solid #e4d6bc;border-radius:18px;overflow-wrap:anywhere;text-align:left}
 #dn-field-note h2{margin:0 0 10px;font-size:clamp(21px,3vw,26px);line-height:1.25;letter-spacing:-.015em;color:#234f40;text-wrap:balance}
@@ -61,8 +61,8 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 <g stroke="#5b876a"><path d="M35 219q0-24 12-41M269 219q0-23-11-51"/><path d="M36 208q-18-2-19-17 18 2 19 17m3-7q5-16 19-15-3 12-19 15m230 6q9-19 22-17-4 16-22 17m-2-9q-17-3-20-14 15 0 20 14" fill="#91b793"/></g>
 <g fill="#e98861" stroke="none"><circle cx="48" cy="173" r="8"/><circle cx="257" cy="164" r="9"/></g></svg></div>
 
-<section class="sheet"><div class="bar"><h2>My pup’s sizes</h2><label class="units">Unit <select><option value="cm">cm</option><option value="in">in</option></select></label></div>
-<div class="inputs"><label>Chest<input type="number" inputmode="decimal" min="0.01" step="any" class="measure"></label><label>Back<input type="number" inputmode="decimal" min="0.01" step="any" class="measure"></label><label>Neck<input type="number" inputmode="decimal" min="0.01" step="any" class="measure"></label></div>
+<section class="sheet"><div class="bar"><h2>My pup’s sizes</h2><label class="units">Unit <select aria-describedby="dn-unit-note27"><option value="cm">cm</option><option value="in">in</option></select></label></div>
+<small id="dn-unit-note27" class="units" style="margin:5px 0 10px">Changing units clears the readings. Enter decimals without exponents.</small><div class="inputs"><label>Chest<input type="number" inputmode="decimal" min="0.01" step="any" class="measure"></label><label>Back<input type="number" inputmode="decimal" min="0.01" step="any" class="measure"></label><label>Neck<input type="number" inputmode="decimal" min="0.01" step="any" class="measure"></label></div>
 <div class="record"><output aria-live="polite">Enter a measurement above.</output><div class="actions"><button type="button" id="reset">Clear</button><button type="button" onclick="window.print()">Print card</button></div></div></section>
 <aside class="read"><div><small>Rainy walks · Fit guide</small><h2>Rain cape or four-leg coat?</h2><p>Chest fits but the back looks too long? See how the same measurements compare in two styles, with S and XL examples.</p></div><div><a rel="noreferrer" href="https://dianook.com/blogs/news/dog-raincoat-vs-rain-cape?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fit01&amp;utm_content=measurement-card">Read the DiaNook fit guide ↗</a><span>Compare two size charts</span></div></aside>
 <details id="measure"><summary>How to measure your dog</summary><ol><li>With your dog standing, loop a flexible tape around the widest part of the chest behind the front legs. Keep the tape level.</li><li>For the back, measure from the base of the neck to the start of the tail. Leave the tail out of the measurement.</li><li>Measure the neck where a collar normally sits. Record the measured circumference separately from any extra room a particular design may need.</li></ol></details>
@@ -70,7 +70,7 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 <script>
 function convert(n,u){return (u==='cm'?n:n*2.54).toFixed(2)+' cm  /  '+(u==='in'?n:n/2.54).toFixed(2)+' in'}
 const fields=[...document.querySelectorAll('main input.measure')],unit=document.querySelector('main select'),result=document.querySelector('main output');
-function refresh(){result.textContent=fields.map((el,i)=>el.validity.badInput||!el.validity.valid?'Enter a positive number':el.value?['Chest','Back','Neck'][i]+'  ·  '+convert(+el.value,unit.value):'').filter(Boolean).join('\n')||'Enter a measurement above.'}
+function refresh(){result.textContent=fields.map((el,i)=>el.validity.badInput||!el.validity.valid||/[eE]/.test(el.value)||!Number.isSafeInteger(Math.trunc(Number(el.value)*2.54))?'Enter a positive number in decimal form':el.value?['Chest','Back','Neck'][i]+'  ·  '+convert(+el.value,unit.value):'').filter(Boolean).join('\n')||'Enter a measurement above.'}
 fields.forEach(el=>el.oninput=refresh);unit.onchange=document.querySelector('#reset').onclick=()=>{fields.forEach(el=>el.value='');refresh()};
 window.addEventListener('pageshow',refresh);
 document.querySelector('header a').onclick=()=>document.querySelector('#measure').open=true;
@@ -93,4 +93,67 @@ document.querySelector('header a').onclick=()=>document.querySelector('#measure'
   else for(const el of r.addedNodes)if(el.nodeType===1){if(el.matches('a'))adjust(el);el.querySelectorAll('a[href]').forEach(adjust)}
  }}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 })();
-</script></body></html>
+</script><script id="dn-length27">
+(()=>{
+ const selector='main input.measure',bad=new WeakSet(),pending=new WeakSet()
+ const field=n=>n instanceof HTMLInputElement&&n.type==='number'&&n.matches(selector)
+ function clear(n){
+  if(bad.delete(n))n.setCustomValidity('')
+  pending.delete(n)
+ }
+ function invalidate(n){
+  n.value=''
+  n.setCustomValidity('Use one decimal point or comma. No units. Press Backspace to start again.')
+  bad.add(n)
+  n.dispatchEvent(new Event('input',{bubbles:true}))
+  n.reportValidity()
+ }
+ document.addEventListener('blur',e=>{if(field(e.target))clear(e.target)},true)
+ document.addEventListener('keydown',e=>{
+  if(field(e.target)&&['Backspace','Delete','Escape'].includes(e.key))clear(e.target)
+ },true)
+ // Treat a paste as one complete reading. Read only the text already delivered to this measurement input.
+ document.addEventListener('paste',e=>{
+  const n=e.target
+  if(!field(n)||!e.cancelable||!e.clipboardData)return
+  const raw=e.clipboardData.getData('text/plain')
+  if(!raw)return
+  e.preventDefault()
+  clear(n)
+  const text=raw.trim().replace(/[，,]/g,'.')
+  if(!/^(?:[0-9]+(?:[.][0-9]+)?|[.][0-9]+)$/.test(text)){invalidate(n);return}
+  n.value=text
+  n.dispatchEvent(new Event('input',{bubbles:true}))
+ },true)
+ document.addEventListener('beforeinput',e=>{
+  const n=e.target
+  if(!field(n)||!e.cancelable||e.isComposing)return
+  if(e.inputType.startsWith('delete')){clear(n);return}
+  const raw=e.data
+  if(raw===null)return
+  if(bad.has(n)){
+   if(raw.length>1||e.inputType==='insertFromPaste')clear(n)
+   else{e.preventDefault();n.reportValidity();return}
+  }
+  if(/^[0-9]+$/.test(raw)){pending.delete(n);return}
+  const text=raw.trim().replace(/[，,]/g,'.')
+  if(!text||!/^(?:[0-9]*[.])?[0-9]*$/.test(text)||
+     (text==='.'&&(n.value.includes('.')||pending.has(n)))){
+   e.preventDefault();invalidate(n);return
+  }
+  if(text.endsWith('.'))pending.add(n)
+  if(text===raw)return
+  e.preventDefault()
+  if(text.length>1&&!text.endsWith('.')){
+   n.value=text
+   n.dispatchEvent(new Event('input',{bubbles:true}))
+   return
+  }
+  // A number field hides its caret and suppresses a trailing dot in .value.
+  // Native insertion preserves the selected range and undo stack. Fail closed if unavailable.
+  try{if(document.execCommand('insertText',false,text))return}catch{}
+  invalidate(n)
+ },true)
+})()
+</script>
+</body></html>
