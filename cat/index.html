@@ -151,7 +151,7 @@ main .sheet29 button:hover{box-shadow:0 1px 5px #24493342}
  .print29 div{padding:4mm 0 8mm;min-height:25mm;border-bottom:1pt solid #555;break-inside:avoid}
  .print29 strong{display:block;margin-bottom:2mm}
 }
-</style></head>
+</style><style>#dn-next31{display:flex;flex-wrap:wrap;align-items:center;gap:10px;grid-column:1/-1;clear:both;margin:26px 0 6px;border:1px solid #d8e1d2;border-radius:19px;background:#f4f7ed;padding:16px;text-align:left;font:600 15px/1.45 system-ui;color:#28493e}#dn-next31 strong{width:100%;font-size:17px}#dn-next31 a{display:flex;align-items:center;min-height:45px;border-radius:14px;background:white;color:#234c43;border:1px solid #ccdacf;padding:10px 14px;max-width:100%;overflow-wrap:anywhere}#dn-next31 a.go31{background:#245448;color:#fff}#dn-next31 a[hidden]{display:none}#dn-next31 a:focus-visible{outline:3px solid #b35d31;outline-offset:3px}@media print{#dn-next31{display:none!important}}</style></head>
 <body><main>
 <header><b>DiaNook <span aria-hidden="true">·</span> Paw Notes</b><a href="#budgetBox">My budget ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><span aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</span><a href="../starter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div class="hero"><div><div class="eyebrow">Australia · One-off supplies</div><h1>Printable cat &amp; kitten checklist</h1><p>Print a blank shopping list or take your own plan with you. Allow for the trays you have, the first bag of litter and a quiet place to curl up.</p><a class="jump29" href="#pickup-note">Make a pick-up note ↓</a></div>
@@ -199,7 +199,47 @@ main .sheet29 button:hover{box-shadow:0 1px 5px #24493342}
 <footer><strong>One collection, three ways to use it.</strong> DiaNook has guides and shopping. Cloudflare has the interactive calculators. GitHub has printable worksheets. Explore all 15 topics in the menu above.</footer>
 <a class="mini" href="#budgetBox"><b id="miniTotal">—</b><span id="miniCaption">View budget ↓</span></a>
 <div class="printonly" id="paper"></div>
-</main>
+<div id="dn-next31" data-source="github" data-group="cat12"><strong>Next for your pet</strong><a target="_top" href="https://tools.dianook.com/scoop/">Match a litter scoop →</a><a data-new="true" target="_top" href="https://catcat-blue.github.io/dog-measurement-card/coat-log/">Weekly grooming log for cats & dogs →</a><a class="go31" href="https://dianook.com/pages/new-cat-checklist-australia" target="_top">Plan a first cat kit · Guide &amp; shop →</a><a class="go31" data-current hidden target="_top">View my selected option →</a></div><script>(()=>{
+ const dock=document.getElementById('dn-next31')
+ if(top!==self||new URLSearchParams(location.search).has('embed')){document.getElementById('dn-hub31')?.remove();dock.remove();return}
+ const qa=['dn_qa','qa','preview_theme_id'].some(k=>new URLSearchParams(location.search).has(k))
+ const via=/^#dn-(shopify|github|cloudflare)(?:-|$)/.exec(location.hash)?.[1]||dock.dataset.source
+ const theme=dock.dataset.group
+ for(const a of dock.querySelectorAll('a[href]')){
+  const u=new URL(a.href)
+  if(u.origin==='https://dianook.com'&&!qa&&via!=='shopify'){
+   for(const [k,v] of Object.entries({utm_source:via,utm_medium:'referral',utm_campaign:theme,utm_content:'guide'}))u.searchParams.set(k,v)
+  }else if(a.dataset.new)u.searchParams.set('dn_via',via)
+  else if(u.origin!=='https://dianook.com'&&((u.origin==='https://tools.dianook.com'&&via!=='cloudflare')||(u.origin==='https://catcat-blue.github.io'&&via!=='github')))u.hash='dn-'+via
+  if(qa)u.searchParams.set('dn_qa','1')
+  a.href=u.href
+ }
+ const button=dock.querySelector('[data-current]')
+ if(!button||qa)return
+ let touched=false
+ function sync(){
+  if(!touched)return
+  const matches=new Map()
+  for(const a of document.querySelectorAll('main a[href*="/products/"]')){
+   if(dock.contains(a)||a.closest('[hidden]')||!a.getClientRects().length)continue
+   const u=new URL(a.href),q=u.searchParams
+   if(u.origin!=='https://dianook.com'||!/^\/products\/[a-z0-9-]+$/.test(u.pathname)||q.has('dn_qa')||q.has('qa'))continue
+   if(!/^\d+$/.test(q.get('variant')||'')||q.getAll('variant').length!==1)continue
+   const tracked=q.get('utm_campaign')===theme&&q.get('utm_source')===via&&q.get('utm_medium')==='referral'&&!!q.get('utm_content')
+   if(!(tracked||q.get('ref')?.startsWith(theme+'-'+via+'-')))continue
+   matches.set(u.pathname+q.get('variant'),a)
+  }
+  const a=matches.size===1?[...matches.values()][0]:null
+  if(!a){button.hidden=true;button.removeAttribute('href');return}
+  if(button.href!==a.href)button.href=a.href
+  button.hidden=false
+ }
+ let frame
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(sync)}
+ for(const e of ['change','input','click','submit'])document.addEventListener(e,ev=>{if(!dock.contains(ev.target)){touched=true;schedule()}},true)
+ new MutationObserver(ms=>{if(touched&&ms.some(m=>!dock.contains(m.target)))schedule()}).observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['href','hidden','class','style']})
+})()
+</script></main>
 <script>
 'use strict';
 (()=>{

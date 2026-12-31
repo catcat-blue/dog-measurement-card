@@ -44,7 +44,7 @@ form{background:#fae6cd;border:1px solid #f1d2b0;padding:23px 26px;border-radius
 #dn-field-note a:focus-visible{outline:3px solid #9d451d;outline-offset:3px;border-radius:3px}
 .embed #dn-field-note,.dn-embedded #dn-field-note{display:none!important}
 @media print{#dn-field-note{display:none!important}}
-</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"></head><body><main><header><b><svg viewBox="0 0 40 40" width="35" height="35" fill="#bb592e" aria-hidden="true"><g transform="rotate(-13 20 20)"><ellipse cx="6" cy="16" rx="4" ry="5.7"/><ellipse cx="15" cy="8" rx="4.2" ry="6"/><ellipse cx="26" cy="8" rx="4.2" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="5.7"/><path d="M8 30Q20 6 32 30C36 41 24 35 20 35S3 41 8 30"/></g></svg>Paw Notes</b><a href="#measure">How to measure</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="./cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="./starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
+</style><link rel="alternate" type="application/atom+xml" title="DiaNook worksheet updates" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml"><style>#dn-hub31{background:#fff2dc;padding:18px;grid-column:1/-1;border-radius:16px;margin-top:18px}#dn-hub31 a{display:block;line-height:1.6;color:#274b40;font-size:16px;padding:10px 0}@media print{#dn-hub31{display:none}}</style><style>#dn-next31{display:flex;flex-wrap:wrap;align-items:center;gap:10px;grid-column:1/-1;clear:both;margin:26px 0 6px;border:1px solid #d8e1d2;border-radius:19px;background:#f4f7ed;padding:16px;text-align:left;font:600 15px/1.45 system-ui;color:#28493e}#dn-next31 strong{width:100%;font-size:17px}#dn-next31 a{display:flex;align-items:center;min-height:45px;border-radius:14px;background:white;color:#234c43;border:1px solid #ccdacf;padding:10px 14px;max-width:100%;overflow-wrap:anywhere}#dn-next31 a.go31{background:#245448;color:#fff}#dn-next31 a[hidden]{display:none}#dn-next31 a:focus-visible{outline:3px solid #b35d31;outline-offset:3px}@media print{#dn-next31{display:none!important}}</style></head><body><main><header><b><svg viewBox="0 0 40 40" width="35" height="35" fill="#bb592e" aria-hidden="true"><g transform="rotate(-13 20 20)"><ellipse cx="6" cy="16" rx="4" ry="5.7"/><ellipse cx="15" cy="8" rx="4.2" ry="6"/><ellipse cx="26" cy="8" rx="4.2" ry="6"/><ellipse cx="34" cy="17" rx="4" ry="5.7"/><path d="M8 30Q20 6 32 30C36 41 24 35 20 35S3 41 8 30"/></g></svg>Paw Notes</b><a href="#measure">How to measure</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="./cat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="./starter/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div class="hero"><div class="intro"><small>Dog measurement card</small><h1>Printable dog measurement card</h1><p>Measure your pup once. Keep a printable record in centimetres and inches.</p></div>
 <svg viewBox="0 0 310 220" aria-hidden="true" fill="none" stroke="#55372a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <g fill="#b4daca" stroke="none"><path d="M40 42q-21 19-9 23t9-23M270 87q-21 19-9 23t9-23M237 8q-21 19-9 23t9-23M68 93q-21 19-9 23t9-23M291 36q-17 16-8 19t8-19"/></g>
@@ -74,6 +74,46 @@ function refresh(){result.textContent=fields.map((el,i)=>el.validity.badInput||!
 fields.forEach(el=>el.oninput=refresh);unit.onchange=document.querySelector('#reset').onclick=()=>{fields.forEach(el=>el.value='');refresh()};
 window.addEventListener('pageshow',refresh);
 document.querySelector('header a').onclick=()=>document.querySelector('#measure').open=true;
+</script><div id="dn-hub31" class="dn-hub31"><strong>Care planners &amp; printables</strong><a href="https://catcat-blue.github.io/dog-measurement-card/coat-log/">Weekly grooming log for cats & dogs →</a><a href="https://catcat-blue.github.io/dog-measurement-card/ear-card/">Dog ear wrap measuring card →</a></div><div id="dn-next31" data-source="github" data-group="fit01"><strong>Next for your pet</strong><a target="_top" href="https://tools.dianook.com/harness/">Measure for a harness →</a><a target="_top" href="https://tools.dianook.com/walk/">Budget for walks →</a><a class="go31" href="https://dianook.com/blogs/news/dog-raincoat-vs-rain-cape" target="_top">Check raincoat fit · Guide &amp; shop →</a><a class="go31" data-current hidden target="_top">View my selected option →</a></div><script>(()=>{
+ const dock=document.getElementById('dn-next31')
+ if(top!==self||new URLSearchParams(location.search).has('embed')){document.getElementById('dn-hub31')?.remove();dock.remove();return}
+ const qa=['dn_qa','qa','preview_theme_id'].some(k=>new URLSearchParams(location.search).has(k))
+ const via=/^#dn-(shopify|github|cloudflare)(?:-|$)/.exec(location.hash)?.[1]||dock.dataset.source
+ const theme=dock.dataset.group
+ for(const a of dock.querySelectorAll('a[href]')){
+  const u=new URL(a.href)
+  if(u.origin==='https://dianook.com'&&!qa&&via!=='shopify'){
+   for(const [k,v] of Object.entries({utm_source:via,utm_medium:'referral',utm_campaign:theme,utm_content:'guide'}))u.searchParams.set(k,v)
+  }else if(a.dataset.new)u.searchParams.set('dn_via',via)
+  else if(u.origin!=='https://dianook.com'&&((u.origin==='https://tools.dianook.com'&&via!=='cloudflare')||(u.origin==='https://catcat-blue.github.io'&&via!=='github')))u.hash='dn-'+via
+  if(qa)u.searchParams.set('dn_qa','1')
+  a.href=u.href
+ }
+ const button=dock.querySelector('[data-current]')
+ if(!button||qa)return
+ let touched=false
+ function sync(){
+  if(!touched)return
+  const matches=new Map()
+  for(const a of document.querySelectorAll('main a[href*="/products/"]')){
+   if(dock.contains(a)||a.closest('[hidden]')||!a.getClientRects().length)continue
+   const u=new URL(a.href),q=u.searchParams
+   if(u.origin!=='https://dianook.com'||!/^\/products\/[a-z0-9-]+$/.test(u.pathname)||q.has('dn_qa')||q.has('qa'))continue
+   if(!/^\d+$/.test(q.get('variant')||'')||q.getAll('variant').length!==1)continue
+   const tracked=q.get('utm_campaign')===theme&&q.get('utm_source')===via&&q.get('utm_medium')==='referral'&&!!q.get('utm_content')
+   if(!(tracked||q.get('ref')?.startsWith(theme+'-'+via+'-')))continue
+   matches.set(u.pathname+q.get('variant'),a)
+  }
+  const a=matches.size===1?[...matches.values()][0]:null
+  if(!a){button.hidden=true;button.removeAttribute('href');return}
+  if(button.href!==a.href)button.href=a.href
+  button.hidden=false
+ }
+ let frame
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(sync)}
+ for(const e of ['change','input','click','submit'])document.addEventListener(e,ev=>{if(!dock.contains(ev.target)){touched=true;schedule()}},true)
+ new MutationObserver(ms=>{if(touched&&ms.some(m=>!dock.contains(m.target)))schedule()}).observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['href','hidden','class','style']})
+})()
 </script></main><script id="dn-return">
 (()=>{if(window.top!==window)return;
  const via=/^#dn-(shopify|github|cloudflare)$/.exec(location.hash)?.[1];
