@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://catcat-blue.github.io/dog-measurement-card/feed.xml</id>
   <title>DiaNook · Printable pet worksheets</title>
-  <updated>2026-12-31T16:43:41Z</updated>
+  <updated>2026-12-31T17:13:02Z</updated>
   <link rel="self" type="application/atom+xml" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml" />
   <link rel="alternate" type="text/html" href="https://catcat-blue.github.io/dog-measurement-card/" />
   <author>
@@ -114,6 +114,6 @@
     <summary>Keep chest girth and back length on one printable dog sizing card. Record both cm and inches so you can compare raincoat charts when shopping.</summary>
   </entry>
 <entry><title>Weekly grooming log for cats &amp; dogs</title><id>https://catcat-blue.github.io/dog-measurement-card/coat-log/</id><link href="https://catcat-blue.github.io/dog-measurement-card/coat-log/" /><updated>2026-12-31T06:39:00Z</updated><summary>Write down what worked, which spots caught and when your pet had enough.</summary></entry><entry><title>Dog ear wrap measuring card</title><id>https://catcat-blue.github.io/dog-measurement-card/ear-card/</id><link href="https://catcat-blue.github.io/dog-measurement-card/ear-card/" /><updated>2026-12-31T06:39:00Z</updated><summary>Take two readings and keep the right size chart next to your tape.</summary></entry>
-<entry><title>Printable dog belly band pad tally &amp; pack list | DiaNook</title><id>https://catcat-blue.github.io/dog-measurement-card/pad-card/</id><link rel="alternate" type="text/html" href="https://catcat-blue.github.io/dog-measurement-card/pad-card/" /><updated>2026-12-31T16:43:41Z</updated><summary>Keep a seven-day pad tally, carry the total into a fortnightly pack estimate and print a blank or completed shopping note for one pad size.</summary></entry>
-<entry><title>Printable litter tray measuring sheet &amp; bag list | DiaNook</title><id>https://catcat-blue.github.io/dog-measurement-card/tray-card/</id><link rel="alternate" type="text/html" href="https://catcat-blue.github.io/dog-measurement-card/tray-card/" /><updated>2026-12-31T16:43:41Z</updated><summary>Record the inside measurements of your cat litter trays, check a worked example and print your own fill volumes, bag sizes and shopping list.</summary></entry>
+<entry><title>Printable dog belly band pad tally &amp; pack list | DiaNook</title><id>https://catcat-blue.github.io/dog-measurement-card/pad-card/</id><link rel="alternate" type="text/html" href="https://catcat-blue.github.io/dog-measurement-card/pad-card/" /><updated>2026-12-31T17:13:02Z</updated><summary>Record seven days of pad changes, count packs for the next fortnight and compare two belly band size charts. Print your blank tally or shopping list.</summary></entry>
+<entry><title>Printable litter tray measuring sheet &amp; bag list | DiaNook</title><id>https://catcat-blue.github.io/dog-measurement-card/tray-card/</id><link rel="alternate" type="text/html" href="https://catcat-blue.github.io/dog-measurement-card/tray-card/" /><updated>2026-12-31T17:13:02Z</updated><summary>Print a litter tray measuring sheet and shopping list. Compare whole bags or cartons in litres and record two opening dates for your next refill.</summary></entry>
 </feed>
