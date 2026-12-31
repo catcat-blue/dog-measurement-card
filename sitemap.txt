@@ -15,3 +15,5 @@ https://catcat-blue.github.io/dog-measurement-card/litter/
 https://catcat-blue.github.io/dog-measurement-card/bowl/
 https://catcat-blue.github.io/dog-measurement-card/coat-log/
 https://catcat-blue.github.io/dog-measurement-card/ear-card/
+https://catcat-blue.github.io/dog-measurement-card/pad-card/
+https://catcat-blue.github.io/dog-measurement-card/tray-card/
