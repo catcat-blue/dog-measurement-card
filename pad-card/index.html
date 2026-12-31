@@ -253,10 +253,10 @@ body>*:not(#sheet35){display:none!important}
                 <input type="text" inputmode="numeric" id="size" aria-describedby="pack-note">
               </label>
               <label for="price">Pack A price (A$)
-                <input type="text" inputmode="decimal" id="price" placeholder="Optional">
+                <input type="text" inputmode="decimal" id="price" aria-describedby="pack-note" placeholder="Optional">
               </label>
             </div>
-            <p id="pack-note" class="hint">No packs needed? You can leave the pack size blank if you have enough pads.</p>
+            <p id="pack-note" class="hint">Enter the price of disposable refills that fit your band. Leave out the wrap and delivery. Enough pads at home? Skip the pack size.</p>
 <div class="dn36-tools">
   <button id="addB" type="button" aria-expanded="false" aria-controls="packB">+ Compare a second pack</button>
   <button id="demoMix" type="button">Try a two-pack example</button>
@@ -265,10 +265,10 @@ body>*:not(#sheet35){display:none!important}
   <div class="dn36-tools"><strong>Pack B</strong><button id="removeB" type="button">Remove pack B</button></div>
   <div class="grid">
     <label for="sizeB">Pads in pack B
-      <input type="text" inputmode="numeric" id="sizeB" disabled>
+      <input type="text" inputmode="numeric" id="sizeB" aria-describedby="pack-note" disabled>
     </label>
     <label for="priceB">Pack B price (A$)
-      <input type="text" inputmode="decimal" id="priceB" placeholder="Optional" disabled>
+      <input type="text" inputmode="decimal" id="priceB" aria-describedby="pack-note" placeholder="Optional" disabled>
     </label>
   </div>
   <label class="dn36-mix"><input type="checkbox" id="mix" disabled>Both packs contain the same size and type of pad. Check whether mixing packs costs less.</label>
@@ -612,7 +612,12 @@ const rate36 = (cents, qty) => {
     } else {
       const tied = data.options.filter(x=>x.cost === data.best.cost).length > 1
       text('heading',combo36(data.best))
-      if (data.saving > 0) line('', 'Mixing saves ' + money(data.saving) + ' compared with the cheaper single-pack option.')
+      if (data.saving > 0) {
+        const [a,b] = data.options
+        const base = a.cost === b.cost ? 'either pack on its own' : a.cost < b.cost ? 'pack A alone' : 'pack B alone'
+        const amount = money(data.saving)
+        line('', 'Mixing saves ' + amount + ' compared with buying ' + base + '. If delivery costs ' + amount + ' more for the mix, the totals are equal.')
+      }
       else if (tied) line('', 'Same lowest spend. We prefer fewer spare pads, then fewer packs.')
       else if (data.options.length === 2) line('', 'Compared separately. Mixing is off.')
     }
@@ -680,7 +685,7 @@ const rate36 = (cents, qty) => {
       el(key).removeAttribute('aria-invalid')
       el(key).removeAttribute('aria-describedby')
     }
-    el('size').setAttribute('aria-describedby', 'pack-note')
+    for (const k of ['size','sizeB','price','priceB']) el(k).setAttribute('aria-describedby', 'pack-note')
   }
 
   function showRoute() {
