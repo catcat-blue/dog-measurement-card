@@ -276,7 +276,7 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
 <div id="transfer"><a id="open" class="go wide" href="https://dianook.com/pages/cat-bowl-space-planner?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bowl15&amp;utm_content=guide#bowl-plan" target="_top">Read the size guide →</a><p class="hint" id="transferNote">Read the guide and see the raised bowl on DiaNook.</p></div>
 </section>
 
-<nav class="dn-litter-note" aria-label="More cat care tools"><strong class="dn-litter-title">What else does your cat need?</strong><small>Open another tool in a new tab. Your answers stay here.</small><div class="dn-litter-links"><a class="local" href="../cat/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="cat" data-main>Print a new cat checklist ↗</a><a class="store" href="https://dianook.com/pages/new-cat-checklist-australia#cat-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="cat" data-main>Check new cat essentials ↗</a><a class="dn-scoop-help local" href="../scoop/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="scoop">Print a litter scoop worksheet ↗</a><a class="dn-scoop-help store" href="https://dianook.com/pages/cat-litter-scoop-finder#scoop-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="scoop">Find a scoop for your litter ↗</a><a class="local" href="../litter/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="litter">Print a refill budget sheet ↗</a><a class="store" href="https://dianook.com/pages/cat-litter-calculator#litter-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="litter">Plan refills &amp; monthly costs ↗</a></div></nav>
+<nav class="dn-litter-note" aria-label="More cat care tools"><strong class="dn-litter-title">What else does your cat need?</strong><small>Open another tool in a new tab. Your answers stay here.</small><div class="dn-litter-links"><a id="matGuide34" href="https://dianook.com/blogs/news/two-cat-bowls-on-one-feeding-mat" target="_blank" rel="noopener noreferrer">Check your paper outlines against a two-bowl mat example ↗</a><a class="local" href="../cat/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="cat" data-main>Print a new cat checklist ↗</a><a class="store" href="https://dianook.com/pages/new-cat-checklist-australia#cat-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="cat" data-main>Check new cat essentials ↗</a><a class="dn-scoop-help local" href="../scoop/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="scoop">Print a litter scoop worksheet ↗</a><a class="dn-scoop-help store" href="https://dianook.com/pages/cat-litter-scoop-finder#scoop-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="scoop">Find a scoop for your litter ↗</a><a class="local" href="../litter/" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="litter">Print a refill budget sheet ↗</a><a class="store" href="https://dianook.com/pages/cat-litter-calculator#litter-plan" target="_blank" rel="noopener" referrerpolicy="no-referrer" data-tool="litter">Plan refills &amp; monthly costs ↗</a></div></nav>
 </div>
 </div>
 <section class="card" id="dn-example"><span class="tag">Paper test</span><h2>Two ways to lay out the same mat</h2><p>Take a 40 × 24 cm mat. Print two base outlines, lay them 4 cm apart and leave 2 cm at each edge. Side by side they need 33 × 15 cm including those margins. Now try them front to back. They need 30 cm of depth, 6 cm more than you have.</p></section>
@@ -309,6 +309,16 @@ const Bowl15=(()=>{
  const num=(x,u)=>x/(u==='cm'?100:10)
  const display=(x,u)=>String(num(x,u))+' '+u
  const pair=(w,d,u)=>num(w,u)+' × '+display(d,u)
+ // All dimensions are tenths of a millimetre. The outer rim is approximate and excludes tabs.
+ function rim33(p,o){
+   const w=p.spaceW-2*p.edge-(o.nx-1)*p.gap,d=p.spaceD-2*p.edge-(o.ny-1)*p.gap
+   const max=Math.max(0,Math.floor(Math.min(w/o.nx,d/o.ny)))
+   const width=1500*o.nx+2*p.edge+(o.nx-1)*p.gap
+   const depth=1500*o.ny+2*p.edge+(o.ny-1)*p.gap
+
+   const dx=p.spaceW-width,dy=p.spaceD-depth
+   return {max,width,depth,deficit:Math.max(0,-dx)+Math.max(0,-dy),spare:Math.min(dx,dy),short:w<1500*o.nx||d<1500*o.ny,close:w===1500*o.nx||d===1500*o.ny}
+ }
  function plan(v,box){
    const {spaceW:w,spaceD:d,edge:e,gap:g,ceiling,order}=v
    const option=(nx,ny)=>{
@@ -320,7 +330,11 @@ const Bowl15=(()=>{
          edgeMatch:fit&&(dx===0||dy===0||dh===0),deficit:Math.max(0,-dx)+Math.max(0,-dy),spare:Math.min(dx,dy)}
    }
    const layouts=v.count===1?[option(1,1)]:[option(2,1),option(1,2)]
-   const ranked=[...layouts].sort((a,b)=>a.deficit-b.deficit||b.spare-a.spare)
+   // Zero shortfall with spare space beats a rim touching the margin.
+   // Compare exact integer clearances, not a rounded per-bowl diameter.
+   const rank=(a,b)=>a.deficit-b.deficit||b.spare-a.spare
+   const ranked=[...layouts].sort((a,b)=>
+     (v.model==='stand'&&rank(rim33(v,a),rim33(v,b)))||rank(a,b))
    const best=layouts.find(o=>o.layout===order)||ranked[0]
    return {box,layouts,best,recommended:ranked[0]}
  }
@@ -365,7 +379,7 @@ const Bowl15=(()=>{
    if(v.count==='1')v.gap=String(num(400,v.unit))
    return v
  }
- return {dims,keys,fresh,example,check,stand,parse,num,display,pair,encode,decode}
+ return {dims,keys,fresh,example,check,rim33,stand,parse,num,display,pair,encode,decode}
 })()
 if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
 
@@ -410,6 +424,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    const state=p&&!sample&&$('carry').checked?E.encode(v):''
    const u=new URL('/pages/cat-bowl-space-planner',shop)
    const qa33=['dn_qa','qa','preview_theme_id'].some(k=>args.has(k));if(qa33)u.search='?dn_qa=1';else if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
+   const article34=new URL($('matGuide34').href)
+   article34.search=u.search
+   $('matGuide34').href=article34.href
    u.hash='bowl-plan'+(state?'~'+state:'')
    $('open').href=document.querySelector('.dn-primary').href=u.href
    put('open',state?'Take my layout to DiaNook →':'Read the bowl guide on DiaNook →')
@@ -452,21 +469,14 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    if(diff===0)return 'No spare '+axis
    return number(Math.abs(diff),u)+(diff>0?' of '+axis+' left':' short in '+axis)
  }
- // All dimensions are tenths of a millimetre. The outer rim is approximate and excludes tabs.
- function rim33(p,o){
-   const w=p.spaceW-2*p.edge-(o.nx-1)*p.gap,d=p.spaceD-2*p.edge-(o.ny-1)*p.gap
-   const max=Math.max(0,Math.floor(Math.min(w/o.nx,d/o.ny)))
-   const width=1500*o.nx+2*p.edge+(o.nx-1)*p.gap
-   const depth=1500*o.ny+2*p.edge+(o.ny-1)*p.gap
-   return {max,width,depth,short:w<1500*o.nx||d<1500*o.ny,close:w===1500*o.nx||d===1500*o.ny}
- }
+ const rim33=E.rim33
  function rimCopy33(p,o){
    const r=rim33(p,o),u=p.unit
    const target=pair(r.width,r.depth,u)
    const title=r.short?'Allow more room for the rim':r.close?'No spare room at the rim':'Check the side tabs'
    const gap=p.count===2?' and gap':''
    const note='Allow about '+target+' for '+(p.count===2?'two rims':'one rim')+' with your margins'+gap+'. Each rim is about '+number(1500,u)+' across before the tabs.'
-   const alt=p.layouts.find(a=>a!==o&&a.fit&&rim33(p,a).max>1500)
+   const alt=p.layouts.find(a=>a!==o&&a.fit&&rim33(p,a).spare>0)
    const help=(r.short||r.close)&&alt?'Try '+names[alt.layout].toLowerCase()+' for more room. ':''
    const limit=r.max?'Room for up to '+number(r.max,u)+' across '+(p.count===2?'each bowl':'the bowl')+', including tabs.':'No clear space remains with these margins'+gap+'.'
    return {title,note,limit,help,warn:r.short||r.close}
@@ -523,8 +533,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      }
      const s=b.querySelector('small')
      b.setAttribute('aria-pressed',String(o===p.best))
-     const moreRoom=o===p.recommended&&p.layouts[0].spare!==p.layouts[1].spare
      const r=p.model==='stand'&&rim33(p,o)
+     const moreRoom=o===p.recommended&&p.layouts.some(a=>(r?rim33(p,a):a).spare<(r||o).spare)
      const caption=pair(o.needW,o.needD,p.unit)+' · '+(!o.fit?'short':r.short?'rim too wide':r.close?'rim at limit':o.edgeMatch?'at limit':moreRoom?'more room':r?'base fits':'fits')
      if(s.textContent!==caption)s.textContent=caption
    }
@@ -588,7 +598,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      put('resultTitle',t.title)
      put('needLabel33',p.model==='stand'?'Base space':'Space needed');put('need',pair(o.needW,o.needD,unit));put('area',pair(p.spaceW,p.spaceD,unit))
      put('verdict',t.room);put('vertical',t.vertical)
-     put('checkNote',t.hint+(p.recommended!==o&&p.recommended.fit&&!o.fit?' Try '+names[p.recommended.layout].toLowerCase()+' instead.':''))
+     put('checkNote',t.hint+(p.recommended!==o&&p.recommended.fit&&!o.fit&&(!rim||rim33(p,p.recommended).spare>0)?' Try '+names[p.recommended.layout].toLowerCase()+' instead.':''))
      put('quick',(sample?'Example · ':'')+t.title+' · '+$('need').textContent+' ↓')
      put('announce',(sample?'Example only. ':'')+t.title+'. '+$('need').textContent+'. '+t.room+' '+t.vertical)
      sketch(p,false);showLayouts(p)
