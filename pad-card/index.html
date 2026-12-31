@@ -201,6 +201,10 @@ body>*:not(#sheet35){display:none!important}
 #pads .dn36-panel[hidden],#pads .dn36-tools button[hidden]{display:none!important}
 #pads #options36{overflow-wrap:anywhere;font-size:15px;line-height:1.5}
 #pads #options36 p{margin:8px 0}
+#pads #repeat36[hidden]{display:none!important}
+#pads #repeat36{margin:10px 0 0;padding:0 12px;border:1px solid #bfd4c4;border-radius:12px;background:#fffdf8;overflow-wrap:anywhere}
+#pads #repeat36 summary{cursor:pointer;min-height:44px;font-size:16px;font-weight:650}
+#pads #repeat36 p{font-size:15px;line-height:1.45;margin:0 0 12px}
 #pads #options36 .dn36-option{border:1px solid #c2d5c9;border-radius:12px;background:#fffdf8;padding:11px 12px}
 #pads #options36 .dn36-best{border:2px solid #29684f;padding:10px 11px}
 #pads #options36 strong{display:block}
@@ -299,6 +303,10 @@ body>*:not(#sheet35){display:none!important}
               <p class="amount" id="amount"></p>
               <p id="limit"></p>
               <div id="options36"></div>
+              <details id="repeat36" hidden>
+                <summary>Look ahead another two weeks</summary>
+                <div id="repeat36Body"></div>
+              </details>
               <p class="hint">Pad cost only. Wraps and delivery are separate.</p>
               <button type="button" class="text" id="edit">Edit my figures ↑</button>
             </section>
@@ -426,7 +434,7 @@ body>*:not(#sheet35){display:none!important}
 
 // Whole pads and integer Australian cents. Missing input never means zero.
 // Work in integer cents and whole pads. Rankings never use rounded unit prices.
-function comparePacks36(v, dual, mix) {
+function comparePacks36(v, dual, mix, fourWeeks = false) {
   const trim = x => String(x ?? '').trim()
   const cents = x => {
     if (!trim(x)) return null
@@ -447,6 +455,12 @@ function comparePacks36(v, dual, mix) {
   if (!sizeB) return {field:'sizeB', error:'Enter the pad count for pack B or remove that pack.'}
   const guard = estimatePacks({...v, price: '0'})
   if (guard.error) return guard
+  if (fourWeeks === true) {
+    a.need *= 2
+    a.gap = Math.max(0, a.need - a.held)
+    a.packs = Math.ceil(a.gap / sizeA)
+    b.packs = Math.ceil(a.gap / sizeB)
+  }
   const budget = cents(v.budget), pb = cents(v.priceB)
   const plan = (ca, cb) => {
     const cost = (ca && pa === null) || (cb && pb === null) ? null : ca * pa + cb * pb
@@ -478,6 +492,16 @@ function comparePacks36(v, dual, mix) {
   const saving = best && best.ca && best.cb ? Math.min(options[0].cost,options[1].cost) - best.cost : 0
   return {...a, ...best, best, options, pa, pb, sizeA, sizeB, saving,
           cost:best ? best.cost : null, balance:best ? best.balance : null}
+}
+
+function repeatPlan36(v, first, mix) {
+  if (mix !== true || !first.options || !first.best || !first.need ||
+      first.pa == null || first.pb == null) return null
+  const same = {...v, budget:''}
+  const second = comparePacks36({...same, stock:String(first.left)}, true, true)
+  const bulk = comparePacks36(same, true, true, true)
+  if (!second.best || !bulk.best) return null
+  return {second:second.best, bulk:bulk.best, total:first.cost + second.cost}
 }
 
 function estimatePacks({used, stock, size, price = '', budget = ''}) {
@@ -533,6 +557,31 @@ const rate36 = (cents, qty) => {
   const difference36 = balance => balance === null ? '' :
     balance < 0 ? money(-balance) + ' over budget' : balance === 0 ? 'On budget' : money(balance) + ' under budget'
   const combo36 = row => [row.ca ? count(row.ca) + ' × A' : '', row.cb ? count(row.cb) + ' × B' : ''].filter(Boolean).join(' + ')
+  function showRepeat36(first, values) {
+    const plan = repeatPlan36(values, first, el('mix').checked)
+    if (!plan) return
+    const {second, bulk, total} = plan
+    const box = el('repeat36Body')
+    const pick = row => row.packs ? combo36(row) + ' (' + money(row.cost) + ')' : 'no packs'
+    const note = (title, text) => {
+      const p = document.createElement('p')
+      if (title) {
+        const strong = document.createElement('strong')
+        strong.textContent = title
+        p.append(strong, document.createElement('br'))
+      }
+      p.append(text)
+      box.append(p)
+    }
+    note('Recheck every 14 days · ' + money(total),
+         'Now ' + pick(first) + '. In 14 days ' + pick(second) + '. ' + pads(second.left) + ' left after four weeks.')
+    note('One 28-day shop · ' + money(bulk.cost),
+         (bulk.packs ? combo36(bulk) + ' now.' : 'No new packs needed.') + ' ' + pads(bulk.left) + ' left after four weeks.')
+    note('', (total === bulk.cost ? 'Same total either way.' : 'One shop would cost ' + money(total - bulk.cost) + ' less over four weeks.') +
+         ' Assumes the same use and prices. Pads only, before delivery.' +
+         (values.budget.trim() ? ' Your spending limit applies to the first 14 days only.' : ''))
+    el('repeat36').hidden = false
+  }
   function showOptions36(data, values) {
     const box = el('options36')
     const line = (label, note, cls='') => {
@@ -618,6 +667,9 @@ const rate36 = (cents, qty) => {
 
   function clearResult() {
     el('options36').replaceChildren()
+    el('repeat36').hidden = true
+    el('repeat36').open = false
+    el('repeat36Body').replaceChildren()
     for (const id of ['caption','heading','summary','need','held','gap','buy','left','amount','limit']) text(id, '')
     delete el('limit').dataset.over
     document.getElementById('sheet35')?.replaceChildren()
@@ -665,6 +717,7 @@ const rate36 = (cents, qty) => {
     text('limit', balance === null ? '' : balance < 0 ? money(-balance) + ' over your limit.' :
       balance === 0 ? 'Exactly on budget.' : money(balance) + ' left in your budget.')
     showOptions36(data, values)
+    showRepeat36(data, values)
     el('empty').hidden = true
     el('result').hidden = false
     el('result').focus()
