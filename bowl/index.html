@@ -539,7 +539,7 @@ const Mat36=(()=>{
  function links(v,p){
    const state=p&&!sample&&$('carry').checked?E.encode(v):''
    const u=new URL('/pages/cat-bowl-space-planner',shop)
-   const qa33=['dn_qa','qa','preview_theme_id'].some(k=>args.has(k));if(qa33)u.search='?dn_qa=1';else if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
+   const qa33=['dn_qa','qa','preview_theme_id','dn_qa_device','preview_key'].some(k=>args.has(k));if(qa33)u.search='?dn_qa=1';else if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
    const article34=new URL($('matGuide34').href)
    article34.search=u.search
    $('matGuide34').href=article34.href

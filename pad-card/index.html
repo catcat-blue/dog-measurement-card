@@ -777,7 +777,7 @@ const rate36 = (cents, qty) => {
 const el=id=>document.getElementById(id);
 const dog=document.body.dataset.tool==='pad19';
 const cf=document.body.dataset.site==='cloudflare';
-const qa=['dn_qa','qa','preview_theme_id','preview','dn_test'].some(k=>new URLSearchParams(location.search).has(k))||location.protocol==='file:';
+const qa=['dn_qa','qa','preview_theme_id','dn_qa_device','preview_key','preview','dn_test'].some(k=>new URLSearchParams(location.search).has(k))||location.protocol==='file:';
 const events=new Set();
 const send=kind=>{
   if(!cf||qa||events.has(kind)||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
