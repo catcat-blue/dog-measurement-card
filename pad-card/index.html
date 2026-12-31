@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Printable dog belly band pad tally &amp; pack list | DiaNook</title>
-<meta name="description" content="Record seven days of pad changes, count packs for the next fortnight and compare two belly band size charts. Print your blank tally or shopping list.">
+<meta name="description" content="Print a seven-day belly band pad tally. Compare two pack sizes in AUD, check the cost for a fortnight and take a shopping list to the shop.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://catcat-blue.github.io/dog-measurement-card/pad-card/">
 <link rel="alternate" type="application/atom+xml" title="DiaNook pet tools" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml">
 <meta property="og:title" content="Printable dog belly band pad tally &amp; pack list | DiaNook">
-<meta property="og:description" content="Record seven days of pad changes, count packs for the next fortnight and compare two belly band size charts. Print your blank tally or shopping list.">
+<meta property="og:description" content="Print a seven-day belly band pad tally. Compare two pack sizes in AUD, check the cost for a fortnight and take a shopping list to the shop.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://catcat-blue.github.io/dog-measurement-card/pad-card/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Printable dog belly band pad tally & pack list | DiaNook", "description": "Record seven days of pad changes, count packs for the next fortnight and compare two belly band size charts. Print your blank tally or shopping list.", "url": "https://catcat-blue.github.io/dog-measurement-card/pad-card/", "inLanguage": "en-AU", "publisher": {"@type": "Organization", "name": "DiaNook", "url": "https://dianook.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Printable dog belly band pad tally & pack list | DiaNook", "description": "Print a seven-day belly band pad tally. Compare two pack sizes in AUD, check the cost for a fortnight and take a shopping list to the shop.", "url": "https://catcat-blue.github.io/dog-measurement-card/pad-card/", "inLanguage": "en-AU", "publisher": {"@type": "Organization", "name": "DiaNook", "url": "https://dianook.com/"}}</script>
 <style>:root {
   color-scheme: light;
   --ink:#193f37;
@@ -192,6 +192,26 @@ body>*:not(#sheet35){display:none!important}
 <div class="print35"><button type="button" id="apply35">Use my seven-day total</button><button type="button" data-print="blank" class="outline35">Print blank tally</button></div>
 <p id="tallymsg35" class="status35" role="status"></p>
 <p class="sample35"><b>Worked example.</b> Counts of 2, 1, 2, 2, 1, 2 and 1 add up to 11 pads. Double that for 22 next fortnight. With 4 at home, the 18 missing pads take two packs of 10. You’ll have 2 left.</p></section>
+<style>
+#pads .dn36-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px}
+#pads .dn36-tools button,#pads #print36{color:#86391d;font-size:15px;line-height:1.35;min-height:44px;text-align:left;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+#pads .dn36-panel{padding:0 14px 12px;border-radius:14px;border:1px solid #d4ded3;background:#f5f8ee;margin:6px 0 16px}
+#pads .dn36-mix{display:flex;align-items:flex-start;gap:10px;font-weight:500;margin-top:12px;line-height:1.4;cursor:pointer}
+#pads #mix{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:#215444}
+#pads .dn36-panel[hidden],#pads .dn36-tools button[hidden]{display:none!important}
+#pads #options36{overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+#pads #options36 p{margin:8px 0}
+#pads #options36 .dn36-option{border:1px solid #c2d5c9;border-radius:12px;background:#fffdf8;padding:11px 12px}
+#pads #options36 .dn36-best{border:2px solid #29684f;padding:10px 11px}
+#pads #options36 strong{display:block}
+#pads #amount,#pads #limit,#pads #heading,#pads dd{overflow-wrap:anywhere}
+@media (max-width:440px){#pads .dn36-panel .grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  #sheet35 .pack36{font-size:9pt;line-height:1.2;margin:1.6mm 0}
+  #sheet35 th,#sheet35 td{height:7mm;padding:1.6mm}
+  #sheet35 .hand35{height:9mm}
+}
+</style>
 <form id="pads" novalidate autocomplete="off">
       <fieldset disabled id="editor">
         <legend>What goes inside the band?</legend>
@@ -225,14 +245,30 @@ body>*:not(#sheet35){display:none!important}
               <label for="stock">Pads left at home
                 <input type="text" inputmode="numeric" required id="stock">
               </label>
-              <label for="size">Pads per pack
+              <label for="size">Pads in pack A
                 <input type="text" inputmode="numeric" id="size" aria-describedby="pack-note">
               </label>
-              <label for="price">Pack price (A$)
+              <label for="price">Pack A price (A$)
                 <input type="text" inputmode="decimal" id="price" placeholder="Optional">
               </label>
             </div>
             <p id="pack-note" class="hint">No packs needed? You can leave the pack size blank if you have enough pads.</p>
+<div class="dn36-tools">
+  <button id="addB" type="button" aria-expanded="false" aria-controls="packB">+ Compare a second pack</button>
+  <button id="demoMix" type="button">Try a two-pack example</button>
+</div>
+<div id="packB" class="dn36-panel" hidden>
+  <div class="dn36-tools"><strong>Pack B</strong><button id="removeB" type="button">Remove pack B</button></div>
+  <div class="grid">
+    <label for="sizeB">Pads in pack B
+      <input type="text" inputmode="numeric" id="sizeB" disabled>
+    </label>
+    <label for="priceB">Pack B price (A$)
+      <input type="text" inputmode="decimal" id="priceB" placeholder="Optional" disabled>
+    </label>
+  </div>
+  <label class="dn36-mix"><input type="checkbox" id="mix" disabled>Both packs contain the same size and type of pad. Check whether mixing packs costs less.</label>
+</div>
             <label for="budget" class="budget">Your spending limit (A$)
               <input type="text" inputmode="decimal" id="budget" placeholder="Optional">
             </label>
@@ -262,6 +298,7 @@ body>*:not(#sheet35){display:none!important}
               </dl>
               <p class="amount" id="amount"></p>
               <p id="limit"></p>
+              <div id="options36"></div>
               <p class="hint">Pad cost only. Wraps and delivery are separate.</p>
               <button type="button" class="text" id="edit">Edit my figures ↑</button>
             </section>
@@ -273,6 +310,7 @@ body>*:not(#sheet35){display:none!important}
       <summary>How is the estimate worked out?</summary>
       <p>Double last week’s count, then subtract what you already have. Divide any shortage by the number of pads in a pack and round up. You only pay for the new packs.</p>
       <p>For example, 18 more pads in packs of 10 means buying 20. If you set a budget, we show the difference without reducing your estimate.</p>
+      <p>Compare prices for the same pad size. We use whole packs and the prices you enter. When you confirm the pads are interchangeable, we also check mixed orders. The lowest price per pad can still cost more at checkout.</p>
     </details>
   <section class="shopping35"><div><h2>Take your list with you</h2><p>One pad size per sheet. Check the seven-day count before you buy.</p></div>
 <div class="print35"><button type="button" data-print="filled">Print tally &amp; pack list</button></div></section>
@@ -387,6 +425,61 @@ body>*:not(#sheet35){display:none!important}
 'use strict'
 
 // Whole pads and integer Australian cents. Missing input never means zero.
+// Work in integer cents and whole pads. Rankings never use rounded unit prices.
+function comparePacks36(v, dual, mix) {
+  const trim = x => String(x ?? '').trim()
+  const cents = x => {
+    if (!trim(x)) return null
+    const [d, f = ''] = trim(x).split(/[.,]/)
+    return Number(d) * 100 + Number((f + '00').slice(0, 2))
+  }
+  const a = estimatePacks(dual ? {...v, budget: ''} : v)
+  if (a.error) return a
+  const pa = cents(v.price)
+  if (!dual) return {...a, pa}
+  const sizeA = Number(v.size), sizeB = Number(v.sizeB)
+  const b = estimatePacks({...v, size: v.sizeB, price: v.priceB, budget: ''})
+  if (b.error) return {field: b.field + 'B', error: 'Pack B. ' + b.error}
+  if (a.gap === 0 && !trim(v.size) && !trim(v.sizeB) && !trim(v.price) && !trim(v.priceB)) {
+    return estimatePacks(v)
+  }
+  if (!sizeA) return {field:'size', error:'Enter the pad count for pack A to compare packs.'}
+  if (!sizeB) return {field:'sizeB', error:'Enter the pad count for pack B or remove that pack.'}
+  const guard = estimatePacks({...v, price: '0'})
+  if (guard.error) return guard
+  const budget = cents(v.budget), pb = cents(v.priceB)
+  const plan = (ca, cb) => {
+    const cost = (ca && pa === null) || (cb && pb === null) ? null : ca * pa + cb * pb
+    const buy = ca * sizeA + cb * sizeB
+    return {ca, cb, buy, packs:ca + cb, left:a.held + buy - a.need, cost,
+            balance:budget === null || cost === null ? null : budget - cost}
+  }
+  const options = [plan(a.packs, 0), plan(0, b.packs)]
+  const complete = pa !== null && pb !== null
+  const compare = (l,r) => l.cost - r.cost || l.buy - r.buy || l.packs - r.packs || r.ca - l.ca
+  if (mix === true && complete && a.gap > 0) {
+    // X is dearer per pad. Any full cycle of X packs can be replaced with
+    // equal coverage in Y at lower cost (or fewer packs for equal unit cost).
+    // Keep at least one of each for the mixed row. Pure plans remain eligible.
+    const xIsA = pa * sizeB > pb * sizeA || (pa * sizeB === pb * sizeA && sizeA < sizeB)
+    const x = xIsA ? sizeA : sizeB, y = xIsA ? sizeB : sizeA
+    let m = x, n = y
+    while (n) [m,n] = [n,m % n]
+    const end = Math.min(y / m, Math.max(1, Math.ceil((a.gap - y) / x)))
+    let best
+    for (let i = 1; i <= end; i++) {
+      const j = Math.max(1, Math.ceil((a.gap - i * x) / y))
+      const row = xIsA ? plan(i,j) : plan(j,i)
+      if (!best || compare(row,best) < 0) best = row
+    }
+    options.push(best)
+  }
+  const best = complete || !a.gap ? [...options].sort(compare)[0] : null
+  const saving = best && best.ca && best.cb ? Math.min(options[0].cost,options[1].cost) - best.cost : 0
+  return {...a, ...best, best, options, pa, pb, sizeA, sizeB, saving,
+          cost:best ? best.cost : null, balance:best ? best.balance : null}
+}
+
 function estimatePacks({used, stock, size, price = '', budget = ''}) {
   const read = value => String(value ?? '').trim()
   const whole = value => /^\d{1,6}$/.test(read(value))
@@ -422,7 +515,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
 ;(() => {
   const el = id => document.getElementById(id)
   const form = el('pads')
-  const keys = ['used', 'stock', 'size', 'price', 'budget']
+  const keys = ['used', 'stock', 'size', 'price', 'budget', 'sizeB', 'priceB']
   const AUD = new Intl.NumberFormat('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})
   const money = cents => 'A$' + AUD.format(cents / 100)
   const count = value => value.toLocaleString('en-AU')
@@ -430,7 +523,104 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
   const text = (id, s) => { el(id).textContent = s }
   let example = false
 
+const rate36 = (cents, qty) => {
+    if (cents === null || !qty) return 'Price not entered'
+    const n = cents / qty
+    if (n > 0 && n < 0.0001) return 'Under 0.0001¢ per pad'
+    const unit = n.toLocaleString('en-AU', {maximumFractionDigits:4})
+    return (cents * 10000 % qty ? 'About ' : '') + unit + '¢ per pad'
+  }
+  const difference36 = balance => balance === null ? '' :
+    balance < 0 ? money(-balance) + ' over budget' : balance === 0 ? 'On budget' : money(balance) + ' under budget'
+  const combo36 = row => [row.ca ? count(row.ca) + ' × A' : '', row.cb ? count(row.cb) + ' × B' : ''].filter(Boolean).join(' + ')
+  function showOptions36(data, values) {
+    const box = el('options36')
+    const line = (label, note, cls='') => {
+      const row = document.createElement('p')
+      if (cls) row.className = cls
+      if (label) {
+        const head = document.createElement('strong')
+        head.textContent = label + ' '
+        row.append(head)
+      }
+      row.append(note)
+      box.append(row)
+    }
+    if (!data.options) {
+      if (data.pa != null && Number(values.size)) line('', rate36(data.pa,Number(values.size)))
+      return
+    }
+    if (!data.gap) {
+      line('', 'No purchase needed. A · ' + rate36(data.pa,data.sizeA) + '. B · ' + rate36(data.pb,data.sizeB) + '.')
+      return
+    }
+    if (!data.best) {
+      text('heading','Compare pack counts')
+      text('buy','See options below')
+      text('left','See options below')
+      text('amount','Add both prices to find the lowest spend.')
+      line('', 'Only packs with a price show a cost. No combination has been selected.')
+    } else {
+      const tied = data.options.filter(x=>x.cost === data.best.cost).length > 1
+      text('heading',combo36(data.best))
+      if (data.saving > 0) line('', 'Mixing saves ' + money(data.saving) + ' compared with the cheaper single-pack option.')
+      else if (tied) line('', 'Same lowest spend. We prefer fewer spare pads, then fewer packs.')
+      else if (data.options.length === 2) line('', 'Compared separately. Mixing is off.')
+    }
+    text('summary',pads(data.need) + ' needed, ' + pads(data.held) + ' at home. Short by ' + pads(data.gap) + '.')
+    data.options.forEach((row,index)=>{
+      const label = index === 0 ? 'Pack A' : index === 1 ? 'Pack B' : 'Mixed packs'
+      const unit = index === 0 ? rate36(data.pa,data.sizeA) : index === 1 ? rate36(data.pb,data.sizeB) : ''
+      const chosen = data.best === row
+      const head = label + (chosen ? ' · Lowest spend' : '')
+      const content = [combo36(row), pads(row.buy), row.cost === null ? '' : money(row.cost),
+                       count(row.left) + ' left', difference36(row.balance), unit].filter(Boolean).join(' · ')
+      line(head, content, 'dn36-option' + (chosen ? ' dn36-best' : ''))
+    })
+  }
+  function packB36(open) {
+    el('packB').hidden = !open
+    el('addB').hidden = open
+    el('addB').setAttribute('aria-expanded',String(open))
+    for (const key of ['sizeB','priceB','mix']) el(key).disabled = !open
+    if (!open) {
+      el('sizeB').value = ''
+      el('priceB').value = ''
+      el('mix').checked = false
+    }
+    clearResult()
+    updateExampleButton()
+  }
+  el('addB').addEventListener('click', () => { packB36(true); el('sizeB').focus() })
+  el('removeB').addEventListener('click', () => { packB36(false); el('addB').focus() })
+  el('demoMix').addEventListener('click', () => {
+    if (el('demoMix').disabled || keys.some(k=>el(k).value.trim())) return
+    packB36(true)
+    example = true
+    const demo = {used:'11', stock:'4', size:'10', price:'8.50', sizeB:'8', priceB:'7.20', budget:'16'}
+    for (const [k,v] of Object.entries(demo)) el(k).value = v
+    el('mix').checked = true
+    markSample36()
+    updateExampleButton()
+    render()
+  })
+
+  let sample36 = null
+  function markSample36() {
+    sample36 = keys.map(k => el(k).value.trim().replace(',','.'))
+  }
+  function originalSample36() {
+    return example && sample36 && keys.every((key,i) => {
+      const value = el(key).value.trim().replace(',','.')
+      return value === sample36[i] || (!!value && !!sample36[i] && Number(value) === Number(sample36[i]))
+    })
+  }
+
   function clearResult() {
+    el('options36').replaceChildren()
+    for (const id of ['caption','heading','summary','need','held','gap','buy','left','amount','limit']) text(id, '')
+    delete el('limit').dataset.over
+    document.getElementById('sheet35')?.replaceChildren()
     el('result').hidden = true
     el('empty').hidden = false
     text('error', '')
@@ -454,7 +644,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
     clearResult()
     if (form.elements.kind.value !== 'pads') return
     const values = Object.fromEntries(keys.map(key => [key, el(key).value]))
-    const data = estimatePacks(values)
+    const data = comparePacks36(values, !el('packB').hidden, el('mix').checked)
     if (data.error) {
       text('error', data.error)
       el(data.field).setAttribute('aria-invalid', 'true')
@@ -463,7 +653,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
       return
     }
     const {need, held, gap, packs, buy, left, cost, balance} = data
-    text('caption', example ? 'Example / 14 days' : 'Shopping note / 14 days')
+    text('caption', originalSample36() ? 'Example / 14 days' : 'Shopping note / 14 days')
     text('heading', !need ? 'No pads used last week' :
       !gap ? 'You have enough pads' : count(packs) + (packs === 1 ? ' pack' : ' packs') + ' of ' + count(Number(values.size)))
     text('summary', !need ? 'There’s no recent use to project. Try again when you have a typical week’s count.' :
@@ -474,6 +664,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
     el('limit').dataset.over = String(balance < 0)
     text('limit', balance === null ? '' : balance < 0 ? money(-balance) + ' over your limit.' :
       balance === 0 ? 'Exactly on budget.' : money(balance) + ' left in your budget.')
+    showOptions36(data, values)
     el('empty').hidden = true
     el('result').hidden = false
     el('result').focus()
@@ -482,20 +673,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
 
   // The example must never overwrite a buyer’s own figures.
   function updateExampleButton() {
-    el('demo').disabled = keys.some(key => el(key).value.trim() !== '')
+    el('demo').disabled = !el('packB').hidden || keys.some(key => el(key).value.trim() !== '')
     el('demo').hidden = el('demo').disabled
+    el('demoMix').hidden = el('demoMix').disabled = el('demo').disabled
   }
   form.addEventListener('submit', event => { event.preventDefault(); render() })
   form.addEventListener('input', event => {
     if (event.target.name === 'kind') return
-    if (['used','stock','size'].includes(event.target.id)) example = false
+
     clearResult()
     updateExampleButton()
   })
   form.addEventListener('change', event => {
     if (event.target.name === 'kind') showRoute()
+    if (event.target === el('mix')) clearResult()
   })
   form.addEventListener('reset', () => {
+    sample36 = null
+    packB36(false)
     example = false
     clearResult()
     queueMicrotask(() => {
@@ -505,11 +700,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = estimatePa
     })
   })
   el('demo').addEventListener('click', () => {
-    if (keys.some(key => el(key).value.trim())) return
+    if (el('demo').disabled || keys.some(key => el(key).value.trim())) return
     example = true
     el('used').value = '11'
     el('stock').value = '4'
     el('size').value = '10'
+    markSample36()
     updateExampleButton()
     render()
   })
@@ -648,12 +844,15 @@ function draw(){
       write('h2','Check the lining first');
       write('p',mode==='wash'?'Track washable inserts and wraps separately. Use the wash planner for drying time.':'Check the wrap label before counting disposable pads.');
     }else{
-      table(['Used in 7 days','In stock','Per pack','Pack A$','Limit A$'],[['used','stock','size','price','budget'].map(k=>value(el(k)))]);
+      table(['Used in 7 days','In stock','Pads in A','A price A$','Limit A$'],[['used','stock','size','price','budget'].map(k=>value(el(k)))]);
+      if(blank)write('p','Pads in B ______     B price A$ ______     [ ] Same pad size and type','hand35');
+      else if(!el('packB').hidden)write('p','Pads in B '+(value(el('sizeB'))||'____')+' · B price A$ '+(value(el('priceB'))||'____')+(el('mix').checked?' · Same pad size and type':' · Compare separately'),'pack36');
       write('h2','Fortnight shopping note');
       if(!blank&&validResult()){
         write('p',text('caption')+' · '+text('heading'));
-        write('p','Projected '+text('need')+' · Shortfall '+text('gap')+' · Buy '+text('buy')+' · Left '+text('left'));
+        write('p','Projected '+text('need')+' · Shortfall '+text('gap')+(text('buy')==='See options below'?'':' · Buy '+text('buy')+' · Left '+text('left')));
         write('p',text('amount')+' '+text('limit'));
+        for(const row of el('options36').children)write('p',row.textContent,'pack36');
       }else{
         write('p','Double the week. Subtract stock. Divide any shortage by pack size and round up.');
         write('p','Pads short __________   Packs __________   Total A$ __________','hand35');

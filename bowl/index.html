@@ -167,7 +167,39 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
  #dn-hand27 .hand-ruler{margin:2mm 0}
 }
 </style></noscript><style id="feeding33">.rim33{display:grid;gap:6px;border-radius:16px;padding:14px 16px;background:#e9f4ed;color:#154f42;line-height:1.5;font-size:15px;margin:12px 0;overflow-wrap:anywhere}.rim33[data-warn=true]{background:#fff1d9;color:#713a20}.rim33[hidden]{display:none!important}.rim33 strong{font:700 19px/1.25 Georgia,serif}.rim33 span:last-child{font-size:14px}.rim33 a{display:inline-flex;min-height:44px;align-items:center;color:inherit}</style>
-</head><body class="github">
+<style id="style36">
+#mat36,#steps36,#mixed36,#view36,#matrix36{min-width:0;overflow-wrap:anywhere}
+#mat36{padding:15px 17px;background:#fff0d9;border:1px solid #ebd4b6;border-radius:19px;margin:12px 0 0}
+#mat36 p,#steps36 p,#mixed36 p{font-size:14px;line-height:1.5;margin:6px 0 0}
+#mat36 .choices36,#view36{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap;margin-top:10px}
+#mat36 button,#view36 button{flex:1 1 108px;min-height:44px;padding:9px;font-size:14px;background:#fffefa}
+#mat36 button:hover,#view36 button:hover{background:#f1f6ea}
+#mat36 [aria-pressed=true],#view36 [aria-pressed=true]{background:#214f42;color:#fff;border-color:#214f42}
+#mat36 [aria-pressed=true]:hover,#view36 [aria-pressed=true]:hover{background:#193c36}
+#mat36 .choices36 button small{display:block;margin-top:1px;font-size:12px;line-height:1.3}
+#mat36 .choices36 button{display:block}
+#mat36~.top{margin:7px 0 12px}
+#view36{margin-bottom:3px}
+#steps36,#mixed36{background:#fffdf5;border:1px solid #c5d5c3;border-radius:16px;padding:15px;margin-top:14px;color:#24463e}
+#steps36 strong,#mixed36 summary{font-size:16px;font-weight:720}
+#steps36 button{min-height:44px;font-size:14px;padding:9px 12px;margin-top:10px}
+#steps36 [data-issue=yes],#mixed36 [data-issue=yes]{color:#853c22}
+#mixed36 summary{cursor:pointer;line-height:1.4;min-height:44px;display:list-item;padding-block:8px}
+#mixed36:not([open]){padding-block:7px}
+#mixed36 input{min-height:44px}
+#matrix36{display:grid;gap:6px;margin-top:10px}
+#matrix36>div{display:grid;grid-template-columns:1fr auto;gap:3px 6px;background:#f6eddc;color:#29473f;border-radius:11px;padding:10px 12px}
+#matrix36>div[data-issue=yes]{background:#fcebdc}
+#matrix36>div[data-issue=no]{background:#e5f1e1}
+#matrix36 .diff36{grid-column:1/-1;font-size:14px;line-height:1.45}
+#matrix36 b{font-size:15px;font-variant-numeric:tabular-nums}
+#mat36 [hidden],#view36[hidden],#mixed36[hidden],#steps36[hidden],#steps36 button[hidden]{display:none!important}
+#rimLegend36{margin-top:6px;font-size:13px;line-height:1.5}
+#result[data-ring=yes] .legend>span:nth-child(2) i{border-radius:50%;border:2px solid #98532a;background:#ffdcac}
+@media(max-width:620px){#mat36{padding:12px}#mat36 .choices36{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#mat36 .choices36 button{width:100%}#matrix36>div{grid-template-columns:1fr}#steps36,#mixed36{padding:12px}#view36 button{flex:1 1 86px;font-size:13px;padding:7px}}
+@media(max-width:350px){#mixed36 .pair{grid-template-columns:1fr}#mat36 button{padding:7px 4px;font-size:13px}}
+@media print{#mat36,#view36,#steps36,#mixed36{display:none!important}#paper .paper36{font-size:9pt;line-height:1.25;margin:1.5mm 0}}
+</style></head><body class="github">
 <main>
 <header><span><b>DiaNook</b><small>Paw Notes</small></span><a href="#measure">Measuring tips ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/" target="_blank" rel="noopener" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/" target="_blank" rel="noopener" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <section class="hero">
@@ -204,8 +236,17 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
 <div class="hand-cut">Stand base only<br>12.5 × 11 cm<span>Front edge · 12.5 cm</span></div>
 <p>Cut along the dashed line. For two stands, print a second copy. Try them side by side and front to back on the mat.</p>
 <p>The assembled height is about 10.5 cm. Allow extra room for the wider rim, tabs and lifting the bowl out.</p><p class="hand-fine">DiaNook · dianook.com/pages/cat-bowl-space-planner</p></noscript>
+<!-- dn-mat36-v1 -->
+<section id="mat36" aria-labelledby="matTitle36">
+<strong id="matTitle36">Try a mat before you print</strong>
+<p>Compare two dishes with 2 cm borders and a 4 cm gap. Print the base outline and check the rims separately.</p>
+<div class="choices36">
+<button type="button" data-mat36="34x25" id="mat34" aria-pressed="false">34 × 25 cm<small>Two-bowl example</small></button>
+<button type="button" data-mat36="40x24" id="example" class="honey" aria-pressed="false">40 × 24 cm<small>Wide mat</small></button>
+<button type="button" data-mat36="25x40" id="matDeep36" aria-pressed="false">25 × 40 cm<small>Deep mat</small></button>
+<button type="button" id="custom36" aria-pressed="true">My own mat<small>Enter width &amp; depth</small></button>
+</div></section>
 <div class="actions top">
-<button type="button" id="example" class="honey">Try a 40 × 24 cm mat</button>
 <button type="button" id="blank">Print stand outline</button>
 <button type="button" id="reset" class="quiet">Start over</button>
 </div>
@@ -253,13 +294,30 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
 <div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
 <h2 id="resultTitle">Where will the bowl go?</h2>
 <div id="startNote"><p id="first">Enter your width and depth, or try the sample mat to see how two stands sit together.</p></div>
+<div id="view36" role="group" aria-label="Diagram layer" hidden>
+<button type="button" id="ring36" aria-pressed="true">Outer rims</button><button type="button" id="base36" aria-pressed="false">Stand bases</button>
+</div>
 <div id="picture"><svg id="sketch" role="img" viewBox="0 0 380 210" aria-label="Example layout"></svg></div>
 <div class="legend"><span><i></i>Available space</span><span><i></i><span id="itemLabel">Stand base</span></span><span id="edgeLegend"><i></i>With margins</span></div>
+<div id="rimLegend36" hidden>Approximate rims only. The dashed line includes your borders and gap. Side tabs are extra.</div>
 <div id="details" hidden>
 <div class="dimensions"><div><span id="needLabel33">Space needed</span><b id="need"></b></div><div>Your space<b id="area"></b></div></div>
 <p id="verdict"></p><p id="vertical" class="hint"></p>
 <div id="layouts" hidden><h3>Try both directions</h3><div id="directions"></div></div>
 <div class="rim33" id="rim33" hidden></div>
+<section id="steps36" aria-labelledby="pairTitle36" hidden>
+<strong id="pairTitle36"></strong><p>Width × depth with your spacing</p><div id="matrix36"></div><p id="next36"></p>
+<button type="button" id="turn36" hidden>Try the other direction</button>
+<button type="button" id="one36" hidden>Try one bowl here</button></section>
+<details id="mixed36" hidden><summary>Keeping one bowl?</summary>
+<p>Measure its full outside width and depth, including handles. For a round dish, enter its diameter twice.</p>
+<div class="pair">
+<div><label for="keepW36">First bowl width</label><div class="field"><input id="keepW36" type="text" maxlength="10" inputmode="decimal" aria-describedby="second36"><span data-unit>cm</span></div></div>
+<div><label for="keepD36">First bowl depth</label><div class="field"><input id="keepD36" type="text" maxlength="10" inputmode="decimal" aria-describedby="second36"><span data-unit>cm</span></div></div>
+</div>
+<p><b>Space left for a second bowl</b></p><div id="second36" role="status" aria-live="polite" aria-atomic="true"></div>
+<p class="hint">Flat area only. Check the height separately. This extra check prints with your layout. Your saved plan and links still use matching dishes.</p>
+</details>
 <p id="checkNote" class="note"></p>
 <div id="compareStand" hidden></div>
 <div class="notice" id="sampleCheck" hidden>
@@ -382,6 +440,35 @@ const Bowl15=(()=>{
  return {dims,keys,fresh,example,check,rim33,stand,parse,num,display,pair,encode,decode}
 })()
 if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
+// Measurements use the original planner's tenths of a millimetre throughout.
+// 1500 is the approximate rim diameter before tabs, not the base width.
+const Mat36=(()=>{
+  function rooms(p){
+    const W=p.spaceW-2*p.edge,D=p.spaceD-2*p.edge
+    const width=p.model==='stand'?1500:p.box.w,depth=p.model==='stand'?1500:p.box.d
+    const layouts=p.layouts.map(o=>{
+      const w=width*o.nx+p.edge*2+p.gap*(o.nx-1),d=depth*o.ny+p.edge*2+p.gap*(o.ny-1)
+      const dx=p.spaceW-w,dy=p.spaceD-d
+      const gapMax=o.nx===2&&dy>=0?W-2*width:o.ny===2&&dx>=0?D-2*depth:null
+      return {layout:o.layout,w,d,dx,dy,gapMax,
+        floorOK:dx>=0&&dy>=0,spare:Math.min(dx,dy),canLift:o.dh===null||o.dh>0}
+    })
+    const current=layouts.find(d=>d.layout===p.best.layout)
+    const alternative=layouts.find(d=>d!==current&&d.spare>0&&d.canLift)
+    return {layouts,current,alternative,oneWidth:width+2*p.edge,oneDepth:depth+2*p.edge,
+      singleSpare:Math.min(W-width,D-depth)}
+  }
+  // Both bowls remain aligned to the mat. No assumed rotation or tab clearance.
+  function second(p,w,d){
+    const W=p.spaceW-2*p.edge,D=p.spaceD-2*p.edge
+    if(!(w>0&&d>0))return null
+    const firstFits=w<=W&&d<=D
+    const cap=(x,y)=>({width:Math.max(x,0),depth:Math.max(y,0),possible:firstFits&&x>0&&y>0})
+    return {firstFits,across:cap(W-w-p.gap,D),deep:cap(W,D-d-p.gap)}
+  }
+  return {rooms,second}
+})()
+
 
 ;(()=>{
  const E=Bowl15,$=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,show=(id,on)=>$(id).hidden=!on
@@ -433,12 +520,167 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    put('transferNote',state?'Your measurements travel in the link. You can turn this off above.':'See the stand and the size guide without sending measurements.')
    
  }
+// Presets are labelled examples, with the same confirmation rule as #example.
+ let ring36=true,priorUnit36='cm'
+ const mixedFields36=['keepW36','keepD36']
+ const measured36=()=>{
+   const vals=mixedFields36.map(id=>E.parse($(id).value,unit))
+   if(vals.some(v=>v===null||v<10||v>30000))return null
+   return vals
+ }
+ function describe36(p,c){
+   const a=[]
+   for(const [amount,axis] of [[c.dx,'width'],[c.dy,'depth']])
+     a.push(amount<0?number(-amount,p.unit)+' short in '+axis:amount===0?'No spare '+axis:number(amount,p.unit)+' spare '+axis)
+   return a.join(' · ')
+ }
+ function move36(p,s){
+   const c=s.current,o=p.best,u=p.unit
+   const extra=p.model==='stand'?' before tabs':''
+   const room=s.alternative
+   if(o.dh!==null&&o.dh<=0)return o.dh<0?'Choose a taller spot. Changing the layout cannot add shelf height.':'The dish reaches the shelf. Leave room to lift it out.'
+   if(c.spare>0)return p.model==='stand'?'Trace the side tabs on paper. Check the full outline against the inside edge of the mat.':'Trace your full outline and check curved corners with the dish in place.'
+   if(room)return 'Try '+names[room.layout].toLowerCase()+'. That layout has '+number(room.dx,u)+' spare width and '+number(room.dy,u)+' spare depth'+extra+'.'
+   if(p.count===2&&s.singleSpare>0){
+     const gap=c.gapMax
+     const limit=gap===0?'The two outlines would have to touch at these margins. ':gap!==null&&gap>0&&gap<p.gap?
+       'Only '+number(gap,u)+' would remain between the outlines at most'+extra+'. ':''
+     return limit+'Try two separate spots. One needs '+(p.model==='stand'?'about ':'')+pair(s.oneWidth,s.oneDepth,u)+extra+' with these borders.'
+   }
+   return c.spare===0?'There is no extra room on at least one side. Allow space to lift the dish.':
+     'Keep the clearances you entered and try a larger flat area. Measure inside the raised lip.'
+ }
+ function mixed36(p){
+   show('mixed36',!!p&&p.count===2)
+   const out=$('second36')
+   out.replaceChildren()
+   if(!p||p.count!==2)return
+   const dims=measured36()
+   for(const k of mixedFields36){
+     const value=$(k).value.trim(),n=E.parse(value,unit)
+     $(k).setAttribute('aria-invalid',String(!!value&&(n===null||n<10||n>30000)))
+   }
+   const warn=msg=>{out.dataset.issue='yes';out.textContent=msg}
+   if(!dims){
+     if(mixedFields36.some(k=>$(k).getAttribute('aria-invalid')==='true'))return warn('Use '+number(10,unit)+' to '+number(30000,unit)+' in each box.')
+     out.dataset.issue='no';out.textContent='Enter both measurements to compare directions.'
+     return
+   }
+   const r=Mat36.second(p,...dims)
+   if(!r.firstFits)return warn('Your first bowl already exceeds the space inside the borders. Check the mat and bowl measurements.')
+   out.dataset.issue='no'
+   for(const k of ['across','deep']){
+     const c=r[k],b=document.createElement('p')
+     const fit=c.possible?pair(c.width,c.depth,unit)+' maximum':'No space left'
+     b.textContent=names[k]+' · '+fit
+     out.append(b)
+   }
+   const best=Math.max(...[r.across,r.deep].filter(x=>x.possible).map(x=>Math.min(x.width,x.depth)),0)
+   const hint=document.createElement('p')
+   hint.textContent=!best?'Try a separate spot for the second dish.':
+     'A round second bowl can be up to '+number(best,unit)+' across, including handles. '+
+     (best===1500?'A '+number(1500,unit)+' rim would use the entire allowance on one axis. Check projecting tabs separately.':
+       best<1500?'That is less than the DiaNook rim alone.':'Check the tabs and lifting room before you buy.')
+   out.append(hint)
+ }
+ function controls36(p){
+   if(priorUnit36!==unit){
+     for(const id of mixedFields36){
+       const parsed=E.parse($(id).value,priorUnit36)
+       $(id).value=parsed===null?'':String(E.num(parsed,unit))
+     }
+     priorUnit36=unit
+   }
+   const stand=p?.model==='stand',ring=!!stand&&ring36
+   const exampleMat=sample&&p&&stand&&p.count===2&&p.edge===200&&p.gap===400
+   for(const btn of document.querySelectorAll('[data-mat36]')){
+     const [w,d]=btn.dataset.mat36.split('x').map(Number)
+     btn.setAttribute('aria-pressed',String(!!exampleMat&&p.spaceW===w*100&&p.spaceD===d*100))
+   }
+   $('custom36').setAttribute('aria-pressed',String(!sample))
+   show('view36',!!stand)
+   $('ring36').setAttribute('aria-pressed',String(ring))
+   $('base36').setAttribute('aria-pressed',String(!ring))
+   $('result').dataset.ring=ring?'yes':'no'
+   show('rimLegend36',ring)
+   if(ring)put('itemLabel','Rim before tabs')
+   show('steps36',!!p)
+   $('matrix36').replaceChildren()
+   mixed36(p)
+   if(!p){put('next36','');return}
+   const s=Mat36.rooms(p)
+   put('pairTitle36',stand?'Rim space before tabs':'Your outside dimensions')
+   for(const x of s.layouts){
+     const row=document.createElement('div'),label=document.createElement('b'),size=document.createElement('b'),diff=document.createElement('span')
+     label.textContent=x.layout==='single'?'One bowl':names[x.layout]
+     size.textContent=(stand?'≈ ':'')+pair(x.w,x.d,unit)
+     diff.className='diff36';diff.textContent=describe36(p,x)
+     row.dataset.issue=x.spare>0?'no':'yes';row.append(label,size,diff);$('matrix36').append(row)
+   }
+   put('next36',move36(p,s))
+   const alt=s.alternative
+   show('one36',p.count===2&&s.singleSpare>0&&s.current.canLift&&s.current.spare<=0&&!alt)
+   show('turn36',!!alt&&s.current.spare<=0)
+   if(alt)put('turn36','Try '+names[alt.layout].toLowerCase())
+   put('quick',(sample?'Example · ':'')+(stand?'Rim space ≈ ':'Outline ')+pair(s.current.w,s.current.d,unit)+' ↓')
+   if(stand){
+     put('statusTag',ring?'Bowl & stand':'Base check')
+     put('checkNote',(ring?'The circles show the approximate rims, without tabs.':'The rectangles show only the stand bases.')+' Measure the widest point and allow room to lift the dishes.')
+     if(!ring)put('itemLabel','Stand base')
+   }
+ }
+ function example36(w,d){
+   const v=E.fresh()
+   Object.assign(v,{unit,count:'2',spaceW:String(E.num(w*100,unit)),spaceD:String(E.num(d*100,unit)),edge:String(E.num(200,unit)),gap:String(E.num(400,unit)),ceiling:''})
+   choose36(v,'Example · Measure inside the lip. No shelf height assumed.')
+ }
+ function choose36(v,msg){
+   const earlier=sample&&prior&&!prior.sample?prior:null
+   ring36=true
+   changeSet(v,msg,true)
+   if(earlier)prior=earlier
+ }
+ for(const button of document.querySelectorAll('[data-mat36]')){
+   if(button.id==='example')continue
+   button.onclick=()=>example36(...button.dataset.mat36.split('x').map(Number))
+ }
+ $('custom36').onclick=()=>{
+   if(sample&&prior&&!prior.sample){
+     const original=prior.v
+     write(original);sample=false;cleanDraft();note('Your previous measurements are back.');render()
+   }else if(sample){
+     const v=entries();v.spaceW=v.spaceD=v.ceiling=''
+     changeSet(v,'Measure the flat area inside the mat. Enter your width and depth.')
+   }
+   $('spaceW').focus()
+ }
+ $('ring36').onclick=()=>{ring36=true;render()}
+ $('base36').onclick=()=>{ring36=false;render()}
+ $('turn36').onclick=()=>{
+   if(!active)return
+   const next=Mat36.rooms(active).alternative
+   if(next)$('directions').querySelector('[data-layout="'+next.layout+'"]').click()
+ }
+ $('one36').onclick=()=>{
+   if(!active)return
+   changeSet({...entries(),count:'1',order:'auto'},'One bowl in this spot. Use Undo to return to the pair.',sample)
+ }
+ for(const k of mixedFields36)$(k).addEventListener('input',()=>{mixed36(active);paper(active)})
+ $('mixed36').addEventListener('toggle',()=>paper(active))
+ function clearMixed36(){
+   for(const k of mixedFields36)$(k).value=''
+   $('mixed36').open=false
+ }
  function sketch(p,example){
    const svg=$('sketch'),o=p.best,u=p.unit
-   const maxW=Math.max(p.spaceW,o.needW),maxD=Math.max(p.spaceD,o.needD)
+   const rims=ring36&&p.model==='stand'&&!example
+   const ref=rims?rim33(p,o):null
+   const needW=rims?ref.width:o.needW,needD=rims?ref.depth:o.needD
+   const boxW=rims?1500:p.box.w,boxD=rims?1500:p.box.d
+   const maxW=Math.max(p.spaceW,needW),maxD=Math.max(p.spaceD,needD)
    const scale=Math.min(335/maxW,147/maxD),sx=190,sy=103
-   const w=p.spaceW*scale,h=p.spaceD*scale,bw=p.box.w*scale,bd=p.box.d*scale
-   const nw=o.needW*scale,nd=o.needD*scale,g=p.gap*scale
+   const w=p.spaceW*scale,h=p.spaceD*scale,bw=boxW*scale,bd=boxD*scale
+   const nw=needW*scale,nd=needD*scale,g=p.gap*scale
    svg.replaceChildren()
    const add=(tag,attrs,str)=>{
      const n=document.createElementNS('http://www.w3.org/2000/svg',tag)
@@ -448,12 +690,20 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    }
    const text=(x,y,str)=>add('text',{x,y,fill:'#243e34','font-size':'14','font-family':'system-ui','font-weight':'600','text-anchor':'middle'},str)
    const box=(x,y,w,h,fill,stroke,extra={})=>add('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':1.8,...extra})
-   const mark=example?'Example':(p.model==='stand'?'Stand base':'Your outline')
-   svg.setAttribute('aria-label',mark+' on '+pair(p.spaceW,p.spaceD,u)+'. '+phrase(o.layout)+' needs '+pair(o.needW,o.needD,u)+' with your margins.')
+   const mark=example?'Example base':rims?'Rim before tabs':(p.model==='stand'?'Stand base':'Your outline')
+   svg.setAttribute('aria-label',mark+' on '+pair(p.spaceW,p.spaceD,u)+'. '+phrase(o.layout)+' needs '+pair(needW,needD,u)+' with your margins.')
    text(sx,17,(example?'Example mat':'Flat space')+' · '+pair(p.spaceW,p.spaceD,u))
    box(sx-w/2,sy-h/2,w,h,'#fffef5','#507450',{rx:Math.min(w/10,h/10,8)})
    for(let ix=0;ix<o.nx;ix++)for(let iy=0;iy<o.ny;iy++){
      const cx=sx+(ix-(o.nx-1)/2)*(bw+g),cy=sy+(iy-(o.ny-1)/2)*(bd+g)
+      if(rims){
+        add('circle',{cx,cy,r:bw/2,fill:'#ffdcac',stroke:'#98532a','stroke-width':1.7,'data-rim36':'true'})
+        if(bw>25){
+          add('circle',{cx,cy,r:bw*.36,fill:'#fff8e6',stroke:'#c18458','stroke-width':1.2})
+          text(cx,cy+5,String(1+ix+iy))
+        }
+        continue
+      }
      box(cx-bw/2,cy-bd/2,bw,bd,'#f4c892','#92512f',{rx:Math.min(5,bw/8,bd/8)})
      if(Math.min(bw,bd)>30){
        const r=Math.min(bw,bd)*.33
@@ -462,8 +712,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
        text(cx,cy+5,String(1+ix+iy))
      }
    }
-   box(sx-nw/2,sy-nd/2,nw,nd,'none',o.dx<0||o.dy<0?'#a03721':'#205044',{'stroke-dasharray':'6 4'})
-   text(sx,201,mark+' · '+pair(p.box.w,p.box.d,u))
+   box(sx-nw/2,sy-nd/2,nw,nd,'none',needW>p.spaceW||needD>p.spaceD?'#a03721':'#205044',{'stroke-dasharray':'6 4'})
+   text(sx,201,mark+' · '+(rims?'≈ '+number(1500,u):pair(p.box.w,p.box.d,u)))
  }
  function spare(diff,u,axis){
    if(diff===0)return 'No spare '+axis
@@ -476,7 +726,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    const title=r.short?'Allow more room for the rim':r.close?'No spare room at the rim':'Check the side tabs'
    const gap=p.count===2?' and gap':''
    const note='Allow about '+target+' for '+(p.count===2?'two rims':'one rim')+' with your margins'+gap+'. Each rim is about '+number(1500,u)+' across before the tabs.'
-   const alt=p.layouts.find(a=>a!==o&&a.fit&&rim33(p,a).spare>0)
+   const alt=p.layouts.find(a=>a!==o&&a.fit&&(a.dh===null||a.dh>0)&&rim33(p,a).spare>0)
    const help=(r.short||r.close)&&alt?'Try '+names[alt.layout].toLowerCase()+' for more room. ':''
    const limit=r.max?'Room for up to '+number(r.max,u)+' across '+(p.count===2?'each bowl':'the bowl')+', including tabs.':'No clear space remains with these margins'+gap+'.'
    return {title,note,limit,help,warn:r.short||r.close}
@@ -535,7 +785,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      b.setAttribute('aria-pressed',String(o===p.best))
      const r=p.model==='stand'&&rim33(p,o)
      const moreRoom=o===p.recommended&&p.layouts.some(a=>(r?rim33(p,a):a).spare<(r||o).spare)
-     const caption=pair(o.needW,o.needD,p.unit)+' · '+(!o.fit?'short':r.short?'rim too wide':r.close?'rim at limit':o.edgeMatch?'at limit':moreRoom?'more room':r?'base fits':'fits')
+     const caption=(r?'Base ':'')+pair(o.needW,o.needD,p.unit)+' · '+(!o.fit?'short':r.short?'rim needs room':r.close?'rim at limit':o.edgeMatch?'at limit':moreRoom?'more room':r?'base fits':'fits')
      if(s.textContent!==caption)s.textContent=caption
    }
  }
@@ -558,6 +808,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      block('p','Flat width __________  Depth __________  Height under shelf __________','write')
      block('p','Outside bowl width __________  Depth __________  Height __________','write')
      block('p','Edge space __________  Gap between bowls __________  Units __________','write')
+   }
+   if(p&&p.count===2&&$('mixed36').open&&measured36()){
+     const dims=measured36(),caps=Mat36.second(p,...dims)
+     const capacity=k=>caps[k].possible?pair(caps[k].width,caps[k].depth,p.unit):'no room'
+     block('p','Keeping '+pair(...dims,p.unit)+' · second bowl maximum, including handles. Side by side '+capacity('across')+' / Front to back '+capacity('deep')+'.','paper36')
    }
    const shape=block('div','DiaNook stand base only');shape.id='template'
    const line=block('b','12.5 × 11 cm');shape.append(line)
@@ -600,7 +855,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      put('verdict',t.room);put('vertical',t.vertical)
      put('checkNote',t.hint+(p.recommended!==o&&p.recommended.fit&&!o.fit&&(!rim||rim33(p,p.recommended).spare>0)?' Try '+names[p.recommended.layout].toLowerCase()+' instead.':''))
      put('quick',(sample?'Example · ':'')+t.title+' · '+$('need').textContent+' ↓')
-     put('announce',(sample?'Example only. ':'')+t.title+'. '+$('need').textContent+'. '+t.room+' '+t.vertical)
+     put('announce',(sample?'Example only. ':'')+t.title+'. '+$('needLabel33').textContent+' '+$('need').textContent+'. '+t.room+' '+t.vertical)
      sketch(p,false);showLayouts(p)
      show('compareStand',p.model==='own')
      const base=p.base.best
@@ -612,7 +867,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      put('first',bad?Object.values(errors)[0]:'Enter your measurements, or try the sample mat to see how two stands sit together.')
      put('announce',$('first').textContent);sketch(E.check(E.example()).result,true)
    }
-   rimResult33(p);links(v,p);paper(p)
+   rimResult33(p);controls36(p);links(v,p);paper(p)
  }
  function edit(e){
    if(!E.keys.includes(e.target.id))return
@@ -640,8 +895,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    const n=active?$('result'):$('inputs').querySelector('[aria-invalid=true]')
    if(n){n.focus({preventScroll:true});n.scrollIntoView({block:active?'start':'center'})}
  }
- $('example').onclick=()=>changeSet(E.example(),'Example mat · Replace the sample measurements with your own.',true)
- $('reset').onclick=()=>{changeSet(E.fresh(),'');$('spaceW').focus()}
+ $('example').onclick=()=>choose36(E.example(),'Example mat · The sample shelf is 25 cm high. Replace all measurements with your own.')
+ $('reset').onclick=()=>{ring36=true;clearMixed36();changeSet(E.fresh(),'');$('spaceW').focus()}
  $('quick').onclick=()=>{$('result').focus({preventScroll:true});$('result').scrollIntoView({block:'start'})}
  $('edit').onclick=()=>{$('spaceW').focus({preventScroll:true});$('inputs').scrollIntoView({block:'start'})}
  $('blank').onclick=()=>{paper(null);window.print()}
@@ -661,7 +916,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      show('saved',true);put('saveNote','Saved in this browser. Use the same device to load it.')
    }catch{put('saveNote','Saving is unavailable in this browser. Use Print my layout to keep a copy.')}
  }
- $('load').onclick=()=>{
+ $('load').onclick=()=>{clearMixed36();
   saved=validState()
   if(saved)changeSet(saved,'Loaded from this browser. Recheck your space if anything has moved.')
   else{show('saved',false);put('saveNote','No saved layout found.')}
