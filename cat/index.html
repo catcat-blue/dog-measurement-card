@@ -151,7 +151,8 @@ main .sheet29 button:hover{box-shadow:0 1px 5px #24493342}
  .print29 div{padding:4mm 0 8mm;min-height:25mm;border-bottom:1pt solid #555;break-inside:avoid}
  .print29 strong{display:block;margin-bottom:2mm}
 }
-</style><style>#dn-next31{display:flex;flex-wrap:wrap;align-items:center;gap:10px;grid-column:1/-1;clear:both;margin:26px 0 6px;border:1px solid #d8e1d2;border-radius:19px;background:#f4f7ed;padding:16px;text-align:left;font:600 15px/1.45 system-ui;color:#28493e}#dn-next31 strong{width:100%;font-size:17px}#dn-next31 a{display:flex;align-items:center;min-height:45px;border-radius:14px;background:white;color:#234c43;border:1px solid #ccdacf;padding:10px 14px;max-width:100%;overflow-wrap:anywhere}#dn-next31 a.go31{background:#245448;color:#fff}#dn-next31 a[hidden]{display:none}#dn-next31 a:focus-visible{outline:3px solid #b35d31;outline-offset:3px}@media print{#dn-next31{display:none!important}}</style></head>
+</style><style>#dn-next31{display:flex;flex-wrap:wrap;align-items:center;gap:10px;grid-column:1/-1;clear:both;margin:26px 0 6px;border:1px solid #d8e1d2;border-radius:19px;background:#f4f7ed;padding:16px;text-align:left;font:600 15px/1.45 system-ui;color:#28493e}#dn-next31 strong{width:100%;font-size:17px}#dn-next31 a{display:flex;align-items:center;min-height:45px;border-radius:14px;background:white;color:#234c43;border:1px solid #ccdacf;padding:10px 14px;max-width:100%;overflow-wrap:anywhere}#dn-next31 a.go31{background:#245448;color:#fff}#dn-next31 a[hidden]{display:none}#dn-next31 a:focus-visible{outline:3px solid #b35d31;outline-offset:3px}@media print{#dn-next31{display:none!important}}</style><style id="feeding33">.spots33{margin:8px 0 4px;color:#244d44;max-width:100%;overflow-wrap:anywhere}.spots33 a.read33,.spots33 button{display:inline-flex;max-width:100%;align-items:center;min-height:44px;color:#275244;font:650 14px/1.4 system-ui;box-sizing:border-box;padding:6px 8px}.spots33 a.read33{text-underline-offset:3px}.spots33 button{display:flex;background:#fff0d6;border-radius:12px;border:1px solid #d6bb89;text-align:left;white-space:normal;cursor:pointer}.spots33 [hidden]{display:none!important}@media print{.spots33{display:none!important}}</style>
+</head>
 <body><main>
 <header><b>DiaNook <span aria-hidden="true">·</span> Paw Notes</b><a href="#budgetBox">My budget ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><span aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</span><a href="../starter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <div class="hero"><div><div class="eyebrow">Australia · One-off supplies</div><h1>Printable cat &amp; kitten checklist</h1><p>Print a blank shopping list or take your own plan with you. Allow for the trays you have, the first bag of litter and a quiet place to curl up.</p><a class="jump29" href="#pickup-note">Make a pick-up note ↓</a></div>
@@ -253,8 +254,8 @@ const cat=true;
 const rows=[
  ['carrier','Cat carrier','For the journey home. Include a liner in your estimate if needed.',0],
  ['food','First supply of food','Ask what your cat is eating now. Price the first pack.',0],
- ['bowl','Food bowl','The shop option is one bowl with a stand. For a set, enter your total instead.',0],
- ['water','Water bowls','Plan places for fresh water away from the food. Enter the total for all bowls.',0],
+ ['bowl','Food bowl','One removable bowl and stand. For several sets, enter your own total.',0],
+ ['water','Water bowls','Count only extra water bowls. If you already have one, choose Already have.',0],
  ['bed','Bed or blanket','A familiar blanket can count as already covered.',0],
  ['hide','Hiding place','A quiet spot with a cardboard box can work.',0],
  ['tray','Litter trays','Enter a price per tray. We only count the extra trays you need.',1],
@@ -347,6 +348,45 @@ function decode(raw){
  if(!tokens.every((s,i)=>['u','o','l','m','d'].includes(s)&& (s!=='d'||rows[i].product)||s.startsWith('m')&&price(s.slice(1))||s.startsWith('d')&&rows[i].product?.vs.some(v=>v.id===s.slice(1))))return null;
  return {cats,owned,limit:limit==='_'?'':String(Number(limit)/100),tokens,sample:example==='1'};
 }
+function place33(row,copy){
+ const water=row.key==='water',box=element('div',undefined,'spots33')
+ const set=byKey('bowl').product.vs[0].price
+ const jump=$('dn-feeding-tip').content.cloneNode(true)
+ for(const link of jump.querySelectorAll('a')){
+   const local=link.classList.contains('local')
+   const u=new URL(link.getAttribute('href'),location.href)
+   if(local&&source!==site)u.hash='dn-'+source
+   if(!local&&source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
+   if(['dn_qa','qa','preview_theme_id'].some(k=>params.has(k))){
+     u.search='?dn_qa=1'
+   }
+   link.href=u.href
+   link.textContent=water?'Check the water spot ↗':'Check the food spot ↗'
+ }
+ box.append(element('small',water?'Tilted bowl? Leave the water below the lower rim.':'One set · about 420 mL. The rim is wider than the stand.'),jump)
+ const read=element('a',water?'Filling a tilted bowl ↗':'How to check meal size ↗','read33')
+ const url=new URL('/blogs/news/'+(water?'can-you-use-a-tilted-cat-bowl-for-water':'how-to-choose-cat-bowl-size'),shop)
+ if(['dn_qa','qa','preview_theme_id'].some(k=>params.has(k)))url.searchParams.set('dn_qa','1')
+ else if(source!=='shopify')url.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'cat12',utm_content:water?'water-guide':'meal-guide'})
+ read.href=url.href;read.target='_blank';read.rel='noopener noreferrer'
+ box.append(read)
+ if(water){
+   const use=row.one33=element('button','Estimate one set · '+money(set))
+   use.type='button'
+   use.onclick=()=>{
+     if(row.status.value!=='u'||row.estimate.value||isSample())return
+     row.estimate.value=(set/100).toFixed(2)
+     row.status.value='m';detailView(row);render();row.estimate.focus()
+   }
+   box.append(use)
+ }
+ copy.append(box)
+}
+function updateSpot33(){
+ const r=byKey('water')
+ r.one33.hidden=r.status.value!=='u'||!!r.estimate.value||isSample()
+}
+
 function draw(tokens=initial(),limit='',sample=false,cats=1,owned=0){
  if(cat){$('cats').value=cats;$('owned').value=owned}
  $('budget').value=limit;
@@ -361,7 +401,7 @@ function draw(tokens=initial(),limit='',sample=false,cats=1,owned=0){
   const item=element('div',undefined,'item'),line=element('div',undefined,'choice'),copy=element('div');
   const label=element('label',r.title);label.htmlFor='state-'+r.key;
   copy.append(label,element('small',r.note));
-  if(r.key==='bowl')copy.append($('dn-feeding-tip').content.cloneNode(true));
+  if(r.key==='bowl'||r.key==='water')place33(r,copy);
   const choice=r.status=element('select');choice.id=label.htmlFor;
   for(const k of ['u','o','d','m','l'])if(k!=='d'||p)choice.add(new Option(statuses[k],k));
   choice.value=t[0];line.append(copy,choice);
@@ -407,12 +447,12 @@ function detailView(r){
 
 function guide(state){
  const u=new URL(base);
- if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'cat12',utm_content:'guide'});
+ if(['dn_qa','qa','preview_theme_id'].some(k=>params.has(k)))u.search='?dn_qa=1';else if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'cat12',utm_content:'guide'});
  if(state)u.searchParams.set('s12',state);
  u.hash='cat-plan';return u.href
 }
 function render(){
- let subtotal=0,est=0,reviewed=0,bad=false;
+ updateSpot33();let subtotal=0,est=0,reviewed=0,bad=false;
  const pending=[],list=[],tokens=[],details=[];
  const cap=cents($('budget')),badCap=cap===null&&($('budget').value!==''||!$('budget').validity.valid);
  for(const r of rows){

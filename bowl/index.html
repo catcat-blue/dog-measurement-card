@@ -166,7 +166,8 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
  #dn-hand27 .hand-cut{height:110mm;width:125mm;max-width:none;margin:5mm auto}
  #dn-hand27 .hand-ruler{margin:2mm 0}
 }
-</style></noscript></head><body class="github">
+</style></noscript><style id="feeding33">.rim33{display:grid;gap:6px;border-radius:16px;padding:14px 16px;background:#e9f4ed;color:#154f42;line-height:1.5;font-size:15px;margin:12px 0;overflow-wrap:anywhere}.rim33[data-warn=true]{background:#fff1d9;color:#713a20}.rim33[hidden]{display:none!important}.rim33 strong{font:700 19px/1.25 Georgia,serif}.rim33 span:last-child{font-size:14px}.rim33 a{display:inline-flex;min-height:44px;align-items:center;color:inherit}</style>
+</head><body class="github">
 <main>
 <header><span><b>DiaNook</b><small>Paw Notes</small></span><a href="#measure">Measuring tips ↓</a></header><nav class="dn-pets" aria-label="New pet checklists"><a href="../cat/" target="_blank" rel="noopener" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 3 3l6 3q3-1 6 0l6-3-1 7c3 14-19 14-16 0Z"/><path d="m6 13-5-1m5 3-4 1m16-3 5-1m-5 3 4 1"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Cat checklist</a><a href="../starter/" target="_blank" rel="noopener" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7q6-6 12 0l2 7c0 8-16 8-16 0Z"/><path d="M7 6C1 3-1 19 4 15m13-9c6-3 8 13 3 9"/><path d="M9 11v1m6-1v1m-4 2h2l-1 1Z"/></svg>Dog checklist</a></nav>
 <section class="hero">
@@ -228,7 +229,7 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
 <h2><span class="no">2</span>The setup</h2>
 <label for="model">What are you measuring?</label>
 <select id="model"><option value="stand">DiaNook stand base</option><option value="own">My own measurements</option></select>
-<div class="note" id="standNote"><b>Approx. 12.5 × 11 cm at the base</b><span>10.5 cm tall with the bowl. The rim and side tabs extend past the base.</span></div>
+<div class="note" id="standNote"><b>Approx. 12.5 × 11 cm at the base</b><span>10.5 cm tall with the bowl. The rim is about 15 cm across. Allow extra room for the side tabs.</span></div>
 <div id="own" hidden>
 <p class="hint">Use the widest outside points, including handles, tabs and the stand. For a round dish with no tabs, enter the diameter twice.</p>
 <div class="pair">
@@ -255,9 +256,10 @@ body main #dn-hand27{display:block;color:#1d483c;background:#fffef9;border:1px s
 <div id="picture"><svg id="sketch" role="img" viewBox="0 0 380 210" aria-label="Example layout"></svg></div>
 <div class="legend"><span><i></i>Available space</span><span><i></i><span id="itemLabel">Stand base</span></span><span id="edgeLegend"><i></i>With margins</span></div>
 <div id="details" hidden>
-<div class="dimensions"><div>Space needed<b id="need"></b></div><div>Your space<b id="area"></b></div></div>
+<div class="dimensions"><div><span id="needLabel33">Space needed</span><b id="need"></b></div><div>Your space<b id="area"></b></div></div>
 <p id="verdict"></p><p id="vertical" class="hint"></p>
 <div id="layouts" hidden><h3>Try both directions</h3><div id="directions"></div></div>
+<div class="rim33" id="rim33" hidden></div>
 <p id="checkNote" class="note"></p>
 <div id="compareStand" hidden></div>
 <div class="notice" id="sampleCheck" hidden>
@@ -407,7 +409,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
  function links(v,p){
    const state=p&&!sample&&$('carry').checked?E.encode(v):''
    const u=new URL('/pages/cat-bowl-space-planner',shop)
-   if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
+   const qa33=['dn_qa','qa','preview_theme_id'].some(k=>args.has(k));if(qa33)u.search='?dn_qa=1';else if(source!=='shopify')u.search=new URLSearchParams({utm_source:source,utm_medium:'referral',utm_campaign:'bowl15',utm_content:'guide'})
    u.hash='bowl-plan'+(state?'~'+state:'')
    $('open').href=document.querySelector('.dn-primary').href=u.href
    put('open',state?'Take my layout to DiaNook →':'Read the bowl guide on DiaNook →')
@@ -450,13 +452,59 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    if(diff===0)return 'No spare '+axis
    return number(Math.abs(diff),u)+(diff>0?' of '+axis+' left':' short in '+axis)
  }
+ // All dimensions are tenths of a millimetre. The outer rim is approximate and excludes tabs.
+ function rim33(p,o){
+   const w=p.spaceW-2*p.edge-(o.nx-1)*p.gap,d=p.spaceD-2*p.edge-(o.ny-1)*p.gap
+   const max=Math.max(0,Math.floor(Math.min(w/o.nx,d/o.ny)))
+   const width=1500*o.nx+2*p.edge+(o.nx-1)*p.gap
+   const depth=1500*o.ny+2*p.edge+(o.ny-1)*p.gap
+   return {max,width,depth,short:w<1500*o.nx||d<1500*o.ny,close:w===1500*o.nx||d===1500*o.ny}
+ }
+ function rimCopy33(p,o){
+   const r=rim33(p,o),u=p.unit
+   const target=pair(r.width,r.depth,u)
+   const title=r.short?'Allow more room for the rim':r.close?'No spare room at the rim':'Check the side tabs'
+   const gap=p.count===2?' and gap':''
+   const note='Allow about '+target+' for '+(p.count===2?'two rims':'one rim')+' with your margins'+gap+'. Each rim is about '+number(1500,u)+' across before the tabs.'
+   const alt=p.layouts.find(a=>a!==o&&a.fit&&rim33(p,a).max>1500)
+   const help=(r.short||r.close)&&alt?'Try '+names[alt.layout].toLowerCase()+' for more room. ':''
+   const limit=r.max?'Room for up to '+number(r.max,u)+' across '+(p.count===2?'each bowl':'the bowl')+', including tabs.':'No clear space remains with these margins'+gap+'.'
+   return {title,note,limit,help,warn:r.short||r.close}
+ }
+ function rimResult33(p){
+   const panel=$('rim33')
+   panel.hidden=!p||p.model!=='stand'
+   if(panel.hidden){panel.replaceChildren();return}
+   const c=rimCopy33(p,p.best)
+   panel.dataset.warn=String(c.warn||!p.best.fit||p.best.edgeMatch)
+   const head=document.createElement('strong'),body=document.createElement('span'),tip=document.createElement('span')
+   head.textContent=!p.best.fit?'Rim allowance':c.title
+   body.textContent=c.note
+   tip.textContent=c.limit+' '+c.help+'Check the widest point and leave room to lift the dish.'
+   panel.replaceChildren(head,body,tip)
+   put('announce',$('announce').textContent+' '+head.textContent+'. '+c.note+' '+c.limit+' '+c.help)
+ }
+
  function verdict(p){
    const o=p.best,base=p.model==='stand'
    let title=!o.fit?'More room needed':o.edgeMatch?'Right on the limit':base?'The base fits on paper':'Your outline fits on paper'
    if(!o.fit&&(o.dx>=0&&o.dy>=0))title='The shelf is too low'
-   const room=spare(o.dx,p.unit,'width')+'. '+spare(o.dy,p.unit,'depth')+'.'
+   let room=spare(o.dx,p.unit,'width')+'. '+spare(o.dy,p.unit,'depth')+'.'
+   if(base){
+     const r=rim33(p,o),short=[]
+     if(p.spaceW<r.width)short.push(number(r.width-p.spaceW,p.unit)+' wider')
+     if(p.spaceD<r.depth)short.push(number(r.depth-p.spaceD,p.unit)+' deeper')
+     if(short.length)room='For the rim, allow about '+short.join(' and ')+' before the side tabs.'
+     else if(r.close)room='The rim reaches your margin. Leave extra room for the tabs.'
+     else room='At the base only · '+room
+   }
    const vertical=p.ceiling===null?'No overhead check. Leave room to lift the dish.':o.dh===null?'Bowl height missing. Only the floor area was checked.':o.dh<0?'You need '+number(-o.dh,p.unit)+' more height.':o.dh===0?'No spare height to lift the bowl.':number(o.dh,p.unit)+' left above the bowl. Check that you can lift it out.'
-   const hint=base?'This checks the stand base only. Include the rim and tabs before placing it '+(p.count===2?'beside another bowl.':'against a wall.'):'This check uses the outside dimensions you entered. Check access and curved corners in person.'
+   const hint=base?'The diagram shows the base. Check the full width including tabs before placing it '+(p.count===2?'beside another bowl.':'against a wall.'):'This check uses the outside dimensions you entered. Check access and curved corners in person.'
+   if(base&&o.fit&&!o.edgeMatch){
+     const r=rim33(p,o)
+     if(r.short)title='Base fits, rim needs more room'
+     else if(r.close)title='Base fits, rim at the limit'
+   }
    return {title,room,vertical,hint}
  }
  function showLayouts(p){
@@ -476,7 +524,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      const s=b.querySelector('small')
      b.setAttribute('aria-pressed',String(o===p.best))
      const moreRoom=o===p.recommended&&p.layouts[0].spare!==p.layouts[1].spare
-     const caption=pair(o.needW,o.needD,p.unit)+' · '+(!o.fit?'short':o.edgeMatch?'at limit':moreRoom?'more room':'fits')
+     const r=p.model==='stand'&&rim33(p,o)
+     const caption=pair(o.needW,o.needD,p.unit)+' · '+(!o.fit?'short':r.short?'rim too wide':r.close?'rim at limit':o.edgeMatch?'at limit':moreRoom?'more room':r?'base fits':'fits')
      if(s.textContent!==caption)s.textContent=caption
    }
  }
@@ -493,7 +542,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      block('p',(sample?'EXAMPLE · ':'')+'Flat space '+pair(p.spaceW,p.spaceD,u)+'   /   '+p.count+' × '+pair(p.box.w,p.box.d,u)+'   /   '+(p.model==='stand'?'stand base':'own measurements'))
      block('p','Each edge '+number(p.edge,u)+(p.count===2?'   /   gap '+number(p.gap,u):'')+'   /   '+phrase(o.layout)+' needs '+pair(o.needW,o.needD,u)+'.')
      block('p',t.title+'. '+t.room+' '+t.vertical)
-     block('p',t.hint)
+     if(p.model==='stand')block('p',rimCopy33(p,o).note+' Check the tabs and lifting room.')
+     else block('p',t.hint)
    }else{
      block('p','Flat width __________  Depth __________  Height under shelf __________','write')
      block('p','Outside bowl width __________  Depth __________  Height __________','write')
@@ -531,11 +581,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
    else if(saved)put('saveNote',E.encode(saved)===E.encode(v)?'Saved on this device.':'Your saved layout is different. Load it or save to replace it.')
    if(p){
      const o=p.best,t=verdict(p)
-     $('result').dataset.state=o.fit?(o.edgeMatch?'edge':'fits'):'short'
+     const rim=p.model==='stand'&&rim33(p,o)
+     $('result').dataset.state=!o.fit||rim.short?'short':o.edgeMatch||rim.close?'edge':'fits'
      put('itemLabel',p.model==='stand'?'Stand base':'Your outline')
      put('statusTag',p.model==='stand'?'Base check':'Measured outline')
      put('resultTitle',t.title)
-     put('need',pair(o.needW,o.needD,unit));put('area',pair(p.spaceW,p.spaceD,unit))
+     put('needLabel33',p.model==='stand'?'Base space':'Space needed');put('need',pair(o.needW,o.needD,unit));put('area',pair(p.spaceW,p.spaceD,unit))
      put('verdict',t.room);put('vertical',t.vertical)
      put('checkNote',t.hint+(p.recommended!==o&&p.recommended.fit&&!o.fit?' Try '+names[p.recommended.layout].toLowerCase()+' instead.':''))
      put('quick',(sample?'Example · ':'')+t.title+' · '+$('need').textContent+' ↓')
@@ -551,7 +602,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Bowl15;
      put('first',bad?Object.values(errors)[0]:'Enter your measurements, or try the sample mat to see how two stands sit together.')
      put('announce',$('first').textContent);sketch(E.check(E.example()).result,true)
    }
-   links(v,p);paper(p)
+   rimResult33(p);links(v,p);paper(p)
  }
  function edit(e){
    if(!E.keys.includes(e.target.id))return
