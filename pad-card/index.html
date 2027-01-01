@@ -170,6 +170,35 @@ body>*:not(#sheet35){display:none!important}
 #sheet35 .ink35{font-size:9pt;line-height:1.25}
 }
 </style>
+<style>
+#dn38-plan{grid-column:1/-1;min-width:0;max-width:100%;padding:clamp(12px,3vw,18px);border:1px solid #d3e1d2;background:#f2f7ef;color:#1f473b;border-radius:18px;line-height:1.48;font:normal 16px/1.48 system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+#dn38-plan[hidden],#dn38-plan .dn38-result span:empty,#dn38-plan p:empty{display:none!important}
+#dn38-plan *{box-sizing:border-box;min-width:0}
+#dn38-plan .dn38-top{display:flex;gap:10px;align-items:center;font-size:17px}
+#dn38-plan svg{flex:0 0 32px}
+#dn38-plan .dn38-result{margin:10px 0 5px;padding:12px 14px;border-radius:13px;background:#fffdf9;color:#234838}
+#dn38-plan .dn38-title,#dn38-plan .dn38-note,#dn38-plan .dn38-when{display:block;line-height:1.45}
+#dn38-plan .dn38-note,#dn38-plan .dn38-when{font-size:15px;margin-top:6px}
+#dn38-plan .dn38-when{color:#8c3f21;font-weight:600}
+#dn38-plan [data-soon]{box-shadow:inset 3px 0 #b65e38}
+#dn38-plan details{margin:0;padding:0;background:none;border:0;border-bottom:1px solid #d4e2d3;border-radius:0}
+#dn38-plan summary,#dn38-plan button,#dn38-plan a{color:#20563e;display:flex;align-items:center;min-height:44px;text-align:left;padding:7px 0;cursor:pointer;line-height:1.4;font-size:15px;font-weight:650;gap:8px}
+#dn38-plan summary{list-style:none;justify-content:space-between}
+#dn38-plan summary::-webkit-details-marker{display:none}
+#dn38-plan summary:after{content:'+';font-size:20px}
+#dn38-plan details[open]>summary:after{content:'−'}
+#dn38-plan .dn38-fields,#dn38-plan .dn38-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:9px;margin:5px 0}
+#dn38-plan .dn38-days{grid-template-columns:repeat(auto-fit,minmax(min(100%,62px),1fr))}
+#dn38-plan label{display:block;font:600 14px/1.5 system-ui,sans-serif;color:#214a39}
+#dn38-plan input{display:block;width:100%;max-width:100%;margin:5px 0 0;min-height:45px;border-radius:10px;border:1px solid #749282;background:#fff;color:#173f34;font:400 16px/1.3 system-ui,sans-serif;padding:7px}
+#dn38-plan input[aria-invalid=true]{border:2px solid #ab421f}
+#dn38-plan p{margin:4px 0 10px;line-height:1.5;font-size:15px}
+#dn38-plan button,#dn38-plan a{color:#873b20;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}
+#dn38-plan .dn38-warning{font-weight:600;color:#883918}
+#dn38-plan .dn38-guide{margin:0}
+#dn38-plan :focus-visible{outline:3px solid #a74321;outline-offset:2px}
+@media print{#dn38-plan{display:none!important}}
+</style>
 </head>
 <body data-tool="pad19" data-site="github">
   <header>
@@ -181,13 +210,13 @@ body>*:not(#sheet35){display:none!important}
     <div class="intro">
       <p class="kicker">Dog care &nbsp; / &nbsp; Belly bands</p>
       <h1>A printable belly band pad tally</h1>
-      <p>Keep a seven-day count on paper or enter it here. Turn it into a fortnightly pack list to take shopping.</p>
+      <p>Count seven days on paper or enter them here. See the first day you may run short and print a fortnightly pack list.</p>
     </div>
     <noscript>
       <p>Double last week’s pad count and subtract your stock. If you’re short, divide the missing pads by the number in a pack and round up to a whole pack. Multiply by your pack price for the cost.</p>
     </noscript>
     <section id="worksheet" class="paper35"><p class="label35">A4 home worksheet</p><h2>Mark one count for each day</h2>
-<p>Use a separate sheet for each pad size. Enter days with no disposable pads as 0. If you already have a weekly total, skip to the calculator.</p>
+<p>Use a separate sheet for each pad size. Make day 1 the same weekday as your next start date. Enter 0 on days with no disposable pads. If you already have a weekly total, skip to the calculator.</p>
 <div class="grid35"><label>Day 1<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label><label>Day 2<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label><label>Day 3<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label><label>Day 4<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label><label>Day 5<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label><label>Day 6<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label><label>Day 7<input type="text" inputmode="numeric" class="tally35" autocomplete="off" maxlength="5"></label></div>
 <div class="print35"><button type="button" id="apply35">Use my seven-day total</button><button type="button" data-print="blank" class="outline35">Print blank tally</button></div>
 <p id="tallymsg35" class="status35" role="status"></p>
@@ -249,6 +278,28 @@ body>*:not(#sheet35){display:none!important}
               <label for="stock">Pads left at home
                 <input type="text" inputmode="numeric" required id="stock">
               </label>
+              <div id="dn38-plan" hidden>
+  <div class="dn38-top">
+    <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="30" height="26" rx="6" fill="#fffbf4"/><path d="M3 14h30 M11 3v7 M25 3v7"/><g fill="#a74b2d" stroke="none"><circle cx="13" cy="22" r="1.6"/><circle cx="16" cy="19" r="1.6"/><circle cx="20" cy="19" r="1.6"/><circle cx="23" cy="22" r="1.6"/><path d="M14 26Q18 18 22 26Q24 30 18 28Q12 30 14 26"/></g></svg>
+    <strong>When will I run short?</strong>
+  </div>
+  <div class="dn38-result" role="status" aria-atomic="true">
+    <b class="dn38-title"></b>
+    <span class="dn38-note"></span>
+    <span class="dn38-when"></span>
+  </div>
+  <details>
+    <summary>Start date &amp; delivery time</summary>
+    <div class="dn38-fields">
+      <label>First day to cover<input type="date" min="2000-01-01" max="2100-12-31"></label>
+      <label>Days to arrive<input data-days38 type="text" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
+    </div>
+    <button data-today38 type="button">Start today</button>
+    <p>Count stock before the first change on day 1. Include packing, weekends and delivery in calendar days. We allow one extra day so pads are on hand before you need them.</p>
+  </details>
+  <p>For uneven weeks, <a href="#worksheet">use the seven daily counts above</a> instead of the average.</p>
+  <p class="dn38-guide"><a href="https://dianook.com/blogs/news/when-to-reorder-dog-belly-band-pads?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pad19&amp;utm_content=guide" data-route="guide" target="_blank" rel="noopener">Four pads left? See two weekly examples ↗</a></p>
+</div>
               <label for="size">Pads in pack A
                 <input type="text" inputmode="numeric" id="size" aria-describedby="pack-note">
               </label>
@@ -737,7 +788,7 @@ const rate36 = (cents, qty) => {
   }
   form.addEventListener('submit', event => { event.preventDefault(); render() })
   form.addEventListener('input', event => {
-    if (event.target.name === 'kind') return
+    if (event.target.name === 'kind' || event.target.closest('#dn38-plan')) return
 
     clearResult()
     updateExampleButton()
@@ -775,6 +826,114 @@ const rate36 = (cents, qty) => {
   showRoute()
   updateExampleButton()
   el('editor').disabled = false
+// One stock check for disposable inserts. No estimates are sent to another page.
+function firstShort38(week,stock,pattern) {
+  if(!week)return null
+  if(!pattern)return Math.floor(stock*7/week)
+  const weeks=Math.floor(stock/week)
+  let rest=stock-weeks*week
+  for(let day=0;day<7;day++){
+    if(pattern[day]>rest)return weeks*7+day
+    rest-=pattern[day]
+  }
+  return null
+}
+function padCalendar38() {
+  const box=document.getElementById('dn38-plan')
+  const find=s=>box.querySelector(s)
+  const result=find('.dn38-result'), title=find('.dn38-title'), note=find('.dn38-note'), when=find('.dn38-when')
+  const start=find('input[type="date"]'), transit=find('[data-days38]'), msg=find('.dn38-warning')
+  const week=el('used'), stock=el('stock')
+  const daily=Array.from(document.querySelectorAll('.tally35'))
+  const apply=document.querySelector('#apply35')
+  const days=()=>daily.map(x=>x.value.trim())
+  const whole=x=>/^\d{1,6}$/.test(x)
+  const validDays=()=>daily.length===7&&days().every(n=>/^\d{1,4}$/.test(n))
+  const dates=new Intl.DateTimeFormat('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+  const local=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+  const dayMs=86400000
+  let copied=false
+  const initDate=()=>{start.value=new Date(local()).toISOString().slice(0,10)}
+  const sum=()=>days().reduce((n,v)=>n+Number(v),0)
+  const status=()=>{if(msg)msg.textContent=''}
+  function show(){
+    const rate=week.value.trim(),left=stock.value.trim(),wait=transit.value.trim()
+    const d=start.valueAsNumber
+    const today=local()
+    title.textContent=note.textContent=when.textContent=''
+    delete result.dataset.soon
+    delete box.dataset.print
+    for(const field of [start,transit])field.removeAttribute('aria-invalid')
+    const issue=(field,text)=>{field.setAttribute('aria-invalid','true');title.textContent=text}
+    if(!Number.isFinite(d)||start.value<'2000-01-01'||start.value>'2100-12-31')return issue(start,'Choose a start date from 2000 to 2100.')
+    if(wait!==''&&!/^(?:[0-9]{1,2}|[0-2][0-9]{2}|3[0-5][0-9]|36[0-5])$/.test(wait))return issue(transit,'Enter 0 to 365 whole calendar days or leave delivery blank.')
+    if(!whole(rate)||!whole(left)){
+      title.textContent=(!rate||!left)?'Enter your week’s count and stock above.':'Use whole pad counts up to six digits.'
+      return
+    }
+    if(!Number(rate)){title.textContent='No recent use to project.';note.textContent='Try a week when you used disposable pads.';return}
+    const pattern=copied&&validDays()&&sum()===Number(rate)?days().map(Number):null
+    const offset=firstShort38(Number(rate),Number(left),pattern)
+    const mode=pattern?'Repeating days 1–7':'Even daily use'
+    if(offset>365){title.textContent='More than a year of cover at this rate.';note.textContent='Recount with a more recent week before reordering.';return}
+    const date=i=>dates.format(new Date(d+i*dayMs))
+    const first=date(offset)
+    title.textContent='First day short · '+first
+    note.textContent=mode+' from '+date(0)+'. '+(offset===0?'Your starting stock falls short on day 1.':offset+' full '+(offset===1?'day':'days')+' covered before you need more.')
+    box.dataset.print=mode+' · First day short '+first
+    if(wait===''){when.textContent='Add delivery time below for an order date.';return}
+    const order=offset-Number(wait)-1, target=d+order*dayMs
+    const text='Order by '+date(order)
+    when.textContent=text+' · includes one spare day.'
+    if(target<=today){
+      result.dataset.soon='yes'
+      when.textContent+=d+offset*dayMs<today?' This plan is in the past.':target===today?' That’s today.':' That date has passed. Check a faster option or local pickup.'
+    }
+    box.dataset.print+=' · '+text+' ('+Number(wait)+' days + 1 spare)'
+  }
+  function clearPattern(){
+    if(copied){
+      copied=false
+      week.value=''
+      week.dispatchEvent(new Event('input',{bubbles:true}))
+    }
+    status()
+  }
+  week.addEventListener('input',()=>{copied=false;status();show()})
+  stock.addEventListener('input',show)
+  for(const field of [start,transit])for(const ev of ['input','change'])field.addEventListener(ev,show)
+  daily.forEach(field=>field.addEventListener('input',()=>{clearPattern();field.removeAttribute('aria-invalid');show()}))
+  if(msg)apply.addEventListener('click',()=>{
+    const bad=daily.find(x=>!/^\d{1,4}$/.test(x.value.trim()))
+    if(bad){
+      bad.setAttribute('aria-invalid','true')
+      msg.textContent='Fill all seven days with whole counts up to 9999. Enter 0 for a day with no pads.'
+      bad.focus()
+      return
+    }
+    week.value=String(sum())
+    week.dispatchEvent(new Event('input',{bubbles:true}))
+    msg.textContent='Using your daily counts · '+sum()+' pads in 7 days.'
+  })
+  apply.addEventListener('dn38applied',()=>{
+    if(validDays()&&week.value.trim()===String(sum())){copied=true;show()}
+  })
+  form.addEventListener('reset',()=>{
+    copied=false
+    status()
+    daily.forEach(x=>x.removeAttribute('aria-invalid'))
+    box.querySelectorAll('details').forEach(x=>x.open=false)
+    queueMicrotask(()=>{initDate();show()})
+  })
+  for(const key of ['demo','demoMix'])el(key).addEventListener('click',()=>{copied=false;show()})
+  window.addEventListener('pageshow',show)
+  form.addEventListener('submit',show)
+  find('[data-today38]').addEventListener('click',()=>{initDate();show()})
+  initDate()
+  show()
+  box.hidden=false
+}
+padCalendar38()
 })()
 
 ;(()=>{
@@ -860,6 +1019,7 @@ if(tally.length){
     el('used').dispatchEvent(new Event('input',{bubbles:true}));
     el('tallymsg35').textContent='Copied '+sum+' pads to the seven-day count. Add what you have at home.';
     applied=true;
+    el('apply35').dispatchEvent(new Event('dn38applied'));
     el('stock').focus();
   });
 }
@@ -905,6 +1065,8 @@ function draw(){
       table(['Used in 7 days','In stock','Pads in A','A price A$','Limit A$'],[['used','stock','size','price','budget'].map(k=>value(el(k)))]);
       if(blank)write('p','Pads in B ______     B price A$ ______     [ ] Same pad size and type','hand35');
       else if(!el('packB').hidden)write('p','Pads in B '+(value(el('sizeB'))||'____')+' · B price A$ '+(value(el('priceB'))||'____')+(el('mix').checked?' · Same pad size and type':' · Compare separately'),'pack36');
+      const note38=document.getElementById('dn38-plan').dataset.print;
+      if(!blank&&note38)write('p',note38,'pack36');
       write('h2','Fortnight shopping note');
       if(!blank&&validResult()){
         write('p',text('caption')+' · '+text('heading'));
