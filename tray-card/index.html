@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Printable litter tray measuring sheet &amp; bag list | DiaNook</title>
-<meta name="description" content="Print a litter tray measuring sheet and shopping list. Compare whole bags or cartons in litres and record two opening dates for your next refill.">
+<meta name="description" content="Print a cat litter tray measuring sheet. Compare bags, cartons and delivery in AUD, then record two opening dates to plan your next refill.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://catcat-blue.github.io/dog-measurement-card/tray-card/">
 <link rel="alternate" type="application/atom+xml" title="DiaNook pet tools" href="https://catcat-blue.github.io/dog-measurement-card/feed.xml">
 <meta property="og:title" content="Printable litter tray measuring sheet &amp; bag list | DiaNook">
-<meta property="og:description" content="Print a litter tray measuring sheet and shopping list. Compare whole bags or cartons in litres and record two opening dates for your next refill.">
+<meta property="og:description" content="Print a cat litter tray measuring sheet. Compare bags, cartons and delivery in AUD, then record two opening dates to plan your next refill.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://catcat-blue.github.io/dog-measurement-card/tray-card/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Printable litter tray measuring sheet & bag list | DiaNook", "description": "Print a litter tray measuring sheet and shopping list. Compare whole bags or cartons in litres and record two opening dates for your next refill.", "url": "https://catcat-blue.github.io/dog-measurement-card/tray-card/", "inLanguage": "en-AU", "publisher": {"@type": "Organization", "name": "DiaNook", "url": "https://dianook.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Printable litter tray measuring sheet & bag list | DiaNook", "description": "Print a cat litter tray measuring sheet. Compare bags, cartons and delivery in AUD, then record two opening dates to plan your next refill.", "url": "https://catcat-blue.github.io/dog-measurement-card/tray-card/", "inLanguage": "en-AU", "publisher": {"@type": "Organization", "name": "DiaNook", "url": "https://dianook.com/"}}</script>
 <style>:root{--pine:#194c40;--muted:#556660;--line:#dfdfd2;--light:#fffaf3;--paper:#fffefb;--mist:#e8f0e5}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -192,13 +192,27 @@ body>*:not(#sheet35){display:none!important}
 </section>
 <section class="card">
 <h2><i>3</i> Bags at the shop</h2>
+<p><strong>Only have kilograms?</strong> <a data-route="guide" href="https://dianook.com/blogs/news/cat-litter-kg-to-litres?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fill20&amp;utm_content=guide#litre-check" target="_blank" rel="noopener">Estimate litres from three 1 L pours (new tab)</a>. Confirm the full bag volume before ordering.</p>
 <p>Use one bag’s size and price. Compare two bag sizes of the same litter if you like.</p>
 <p><strong>Buying a carton?</strong> Write the carton total in one row. For four 3.5 L bags, record 14 L and the price of all four together. Count that row as one carton.</p>
 <div id="bags"></div>
 <button type="button" id="compare">+ Compare another bag</button>
+<div style="border:1px solid #bbd5c5;background:#f3f8ef;color:#204638;border-radius:16px;margin-top:18px;padding:14px">
+<label>How are you buying?<select id="postage">
+<option value="off">Compare bag prices only</option>
+<option value="one">One shop, one flat fee</option>
+<option value="two">Different shops for A and B</option>
+</select></label>
+<div id="feeBox" hidden>
+<small>Use flat rates only. Enter 0 for free delivery or pick-up. Check weight limits and free delivery thresholds with the shop.</small>
+<label><span id="feeName">Delivery per order (A$)</span><input type="text" id="feeA" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="e.g. 4.00"></label>
+<label id="feeOther" hidden>Shop B delivery (A$)<input type="text" id="feeB" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="e.g. 4.00"></label>
+<small id="feeNote"></small>
+</div>
+</div>
 <label class="budget">Shopping budget (A$, optional)<input id="budget" type="text" inputmode="decimal" placeholder="e.g. 30" autocomplete="off"></label>
 <small class="error" hidden></small>
-<small>Prices in Australian dollars, before delivery. Leave prices blank to see bag counts only.</small>
+<small>Enter bag prices in Australian dollars without delivery. Leave prices blank for bag counts only.</small>
 <a class="primary jump" href="#plan">See my plan ↓</a>
 </section>
 </div>
@@ -224,6 +238,7 @@ body>*:not(#sheet35){display:none!important}
 </div>
 <details class="card">
 <summary>How do the numbers work?</summary>
+<p><strong>Can two cheaper bags cost more at checkout?</strong> In the two-tray example you need 10.4 L. One 6 L bag at A$14 and one 5 L bag at A$12 cost A$26. With A$4 delivery from each shop that’s A$34. Two 6 L bags from the first shop cost A$32 delivered. If both sizes come from one shop for a single A$4 fee, the mixed pair wins at A$30.</p>
 
 <p>For a straight-sided tray, multiply inside length × inside width × fill depth in centimetres. Divide by 1,000 for litres. For example, 40 × 33 × 4 ÷ 1,000 gives 5.28 L. These numbers just show the maths. Choose your own depth from the pack and tray instructions.</p>
 <p>We add unrounded tray volumes and the reserve, then subtract your clean stock. We round the shortfall up to a whole millilitre before choosing whole bags. If you give both prices, we compare combinations by total spend, then less surplus, then fewer bags. We assume both sizes are in stock at the prices you entered.</p>
@@ -235,7 +250,7 @@ body>*:not(#sheet35){display:none!important}
 <p class="label35">After the first fill</p><h2>Add one scoop check to your shopping list</h2>
 <p>The bag estimate uses your figures. DiaNook sells the scoop below. Litter and trays are separate.</p>
 <div class="shop35"><article><h3>Look at a clean sample</h3><p>Note the size of the granules, especially in a mix. Narrow slots can hold back larger clean pellets. Wider slots may let small clump fragments through.</p><a href="https://catcat-blue.github.io/dog-measurement-card/scoop/">Check my litter type and scoop</a></article>
-<article><h3>Stainless steel scoop</h3><p>Note the width of a few clean pellets. Compare 3.5 mm, 4/6 mm and 5/10 mm slots. The 4/6 mm scoop has 4 mm slots at the front and 6 mm slots at the back.</p><a data-route="product" data-product="scoop" href="https://dianook.com/products/stainless-steel-cat-litter-scoop?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fill20&amp;utm_content=scoop">Compare scoop sizes ↗</a></article></div>
+<article><h3>Stainless steel scoop</h3><p>Note the width of a few clean pellets. Compare 3.5 mm, 4/6 mm and 5/10 mm slots. The 4/6 mm scoop has 4 mm slots at the front and 6 mm slots at the back.</p><a data-route="product" data-product="scoop" target="_blank" rel="noopener" href="https://dianook.com/products/stainless-steel-cat-litter-scoop?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fill20&amp;utm_content=scoop">Compare scoop sizes (new tab) ↗</a></article></div>
 <div class="more35"><a data-route="guide" href="https://dianook.com/blogs/news/cat-litter-scoop-slot-size-guide?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fill20&amp;utm_content=guide">How to choose scoop slots for your litter ↗</a><a data-route="related" href="https://dianook.com/pages/cat-litter-scoop-finder?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fill20&amp;utm_content=scoop_tool">Choose scoop slots on DiaNook ↗</a><a data-route="calculator" href="https://dianook.com/pages/first-fill-cat-litter-calculator?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=fill20&amp;utm_content=calculator">Calculate your first fill on DiaNook ↗</a></div></section>
 </main>
 <footer>DiaNook · First fill planner · Your figures stay on this page.</footer>
@@ -257,13 +272,18 @@ function requirement(cubicMM, stock, reserve) {
   const fill = Math.ceil(total / 1000); // Only round after summing all trays.
   return {fill, need: Math.max(0, fill + reserve - stock), stock, reserve};
 }
-function plans(req, bags) {
+function plans(req, bags, fees = null) {
   const {fill, need, stock} = req;
   const purchase = (a, b) => {
     const volume = a * bags[0].ml + b * (bags[1]?.ml ?? 0);
     const cost = (a && bags[0].price === null) || (b && bags[1].price === null)
       ? null : a * bags[0].price + b * (bags[1]?.price ?? 0);
-    return {a, b, volume, cost, left: stock + volume - fill};
+    const plan = {a, b, volume, cost, left: stock + volume - fill};
+    if (fees && cost !== null) {
+      plan.delivery = fees.split ? (a ? fees.a : 0) + (b ? fees.b : 0) : fees.a;
+      plan.cost += plan.delivery;
+    }
+    return plan;
   };
   if (!need) return {best:{a:0,b:0,volume:0,cost:0,left:stock-fill}, solo:[]};
   if (bags.length < 1 || bags.length > 2 || bags.some(x => !Number.isSafeInteger(x.ml) || x.ml < 100)) {
@@ -372,6 +392,14 @@ if (typeof document !== 'undefined') {
     const bags = all('#bags .group');
     $('add').hidden = trays.length >= 6;
     $('compare').hidden = bags.length === 2;
+    const delivery = $('postage').value;
+    const split = delivery === 'two';
+    $('feeBox').hidden = delivery === 'off';
+    $('feeName').textContent = split ? 'Shop A delivery (A$)' : 'Delivery per order (A$)';
+    $('feeOther').hidden = !split || bags.length < 2;
+    if ($('feeOther').hidden) $('feeB').value = '';
+    $('feeNote').textContent = !split ? 'Pay once, even if you mix the two sizes.' :
+      bags.length === 2 ? 'Pay each shop once and only if you buy its litter.' : 'Add Bag B above to compare a second shop.';
     const volumes = [];
     let problem = '';
     trays.forEach((tray, i) => {
@@ -427,7 +455,13 @@ if (typeof document !== 'undefined') {
         const price = read(q('price'),2,0,999999,name + ' needs a price from A$0 to A$9999.99, up to 2 decimals.',null);
         return {ml,price};
       }) : [];
-      const {best,solo} = plans(req,offers);
+      let fees = null;
+      const priced = offers.every(x => x.price !== null);
+      if (req.need && delivery !== 'off' && priced) {
+        const rate = (id,label) => read($(id),2,0,999999,'Enter '+label+' delivery from A$0 to A$9999.99 (up to 2 decimals). Use 0 for pick-up.');
+        fees = {split, a:rate('feeA',split ? 'Shop A' : 'the flat'), b:split && offers.length===2 ? rate('feeB','Shop B') : 0};
+      }
+      const {best,solo} = plans(req,offers,fees);
       if (!best) {
         show('Compare bag counts','Add both prices to check the lowest spend and your budget.');
       } else {
@@ -437,14 +471,27 @@ if (typeof document !== 'undefined') {
           'Your clean stock covers the trays and reserve.');
         line('Volume to buy',litres(best.volume));
         line('Clean stock after filling',litres(best.left));
-        line('Spend before delivery',best.cost === null ? 'Add a price' : money(best.cost));
+        if (fees) {
+          line('Bags', money(best.cost-best.delivery));
+          line('Delivery', money(best.delivery));
+          line('Total with delivery', money(best.cost));
+          if (split && offers.length === 2) {
+            const goods = plans(req,offers).best;
+            const other = goods.cost + (goods.a ? fees.a : 0) + (goods.b ? fees.b : 0);
+            if (other > best.cost) receipt('Save ' + money(other-best.cost) + ' after delivery compared with ' + combination(goods) + ' at ' + money(other) + '.');
+          }
+        } else if (!count) line('Total to pay',money(0));
+        else line('Spend before delivery',best.cost === null ? 'Add a price' : money(best.cost));
         if (budget !== null && best.cost !== null) {
           const gap = budget - best.cost;
           receipt(gap === 0 ? 'Exactly on budget.' : money(Math.abs(gap)) + (gap > 0 ? ' under budget.' : ' over budget.'),gap < 0 ? 'over' : '');
         }
       }
+      if (solo.length === 2 && priced) {
+        receipt('Per litre before delivery: ' + offers.map((x,i) => (i ? 'Bag B ' : 'Bag A ') + money(Math.round(x.price*1000/x.ml))).join(' · '));
+      }
       if (solo.length === 2) solo.forEach(p =>
-        receipt(combination(p) + ' alone · ' + (p.cost === null ? 'price missing' : money(p.cost)) + ' · ' + litres(p.left) + ' left'));
+        receipt(combination(p) + ' alone · ' + (p.cost === null ? 'price missing' : money(p.cost) + (fees ? ' delivered' : ' before delivery')) + ' · ' + litres(p.left) + ' left'));
     } catch (e) {
       show(req ? litres(req.need) + ' to source' : 'Check your stock',e.message,true);
     }
@@ -454,7 +501,8 @@ if (typeof document !== 'undefined') {
     $('bags').replaceChildren();
     addTray();
     addBag('A');
-    for (const id of ['stock','reserve','budget']) $(id).value = '';
+    $('postage').value = 'off';
+    for (const id of ['stock','reserve','budget','feeA','feeB']) $(id).value = '';
     if (example) {
       addTray();
       addBag('B');
@@ -484,6 +532,7 @@ if (typeof document !== 'undefined') {
   });
   document.addEventListener('change', e => {
     if (!e.target.matches('select')) return;
+    if (e.target === $('postage')) $('feeA').value = $('feeB').value = '';
     // Never carry litres from a different pack over to a kg comparison.
     if (e.target.classList.contains('unit')) e.target.closest('.group').querySelectorAll('input').forEach(x=>x.value='');
     update();
@@ -644,6 +693,11 @@ function draw(){
     const packs=Array.from(document.querySelectorAll('#bags .group')).map((b,i)=>[i?'B':'A',b.querySelector('.kg').hidden?'':value(b.querySelector('.weight')),value(b.querySelector('.volume')),value(b.querySelector('.price'))]);
     if(packs.length===1)packs.push(['B','','','']);
     table(['Pack','Weight kg','Total litres','Total A$'],packs);
+    if (blank) write('p','Flat delivery A$ ______    Second shop A$ ______    Total with delivery A$ ______','hand35');
+    else if (el('postage').value!=='off' && validResult() && text('numbers').includes('Total with delivery')) {
+      const split=el('postage').value==='two';
+      write('p',(split?'Shop A':'One shop')+' delivery A$ '+value(el('feeA'))+(!el('feeOther').hidden?'   Shop B delivery A$ '+value(el('feeB')):'')+' (per shop used)');
+    }
     write('p','For kg packs, use the measured or manufacturer-stated litres for that exact bag.','ink35');
     if(!blank&&validResult()){
       write('h2',text('headline')+' · '+text('mode'));
